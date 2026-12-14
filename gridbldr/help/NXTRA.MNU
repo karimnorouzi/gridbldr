@@ -1,0 +1,144 @@
+
+SOME EXTRA NODE ROUTINES
+
+This menu has some odd options which have been implemented over the years
+for various reasons and which you may find useful.
+
+The Edit/Node/Xtras menu options are described below:
+
+---------------------------------------------------------------------------
+Draw flownet from 2 NPROP files: Produces I/O boxes which allow you to
+choose two nodal  property files and define two independent sets of
+contouring parameters. The results are displayed simultaneously, with the
+first file contoured with solid lines, and the second file contoured with
+dotted lines.  If you choose appropriate head and stream function data
+files, the resulting plot will be a ground water flow net.
+
+---------------------------------------------------------------------------
+Save node connection info to CONNECT.LST: Writes a list of nodal
+connection data to a file called CONNECT.LST.  The file contains a single
+line for each node, which consists of the node number and a list of all
+nodes to which it is connected.  Nodes are connected if they occur in the
+same element.
+
+---------------------------------------------------------------------------
+NPROP to GMS scalar .SCL: Writes the current nodal property values as GMS
+compatible scalar data the the ascii file 'prefix.nprop_to_gms_scalar.
+npname.scl' where prefix is the current grid prefix and npname is the
+current nodal property descriptor.
+
+---------------------------------------------------------------------------
+Pressure head from NPROP - Y coordinate: Converts the current nodal
+property values to pressure head by subtracting the y-coordinate value at
+each node. This is only meaningful if the grid is a cross-section and the
+current nodal property value is hydraulic head.
+
+---------------------------------------------------------------------------
+List NPROP if node chosen:  Writes the list of node number and property
+value for the set of currently chosen nodes to the ascii file 'prefix.
+nch_nprop_list.npname' where prefix is the current grid prefix and npname
+is the current nodal property descriptor.
+
+This could be used for example, to choose the nodes along a section of the
+outer boundary corresponding to the water table, and write the list of
+node numbers and hydraulic head values to a file, which could then be read
+in as a boundary condition for another model.
+
+---------------------------------------------------------------------------
+Import GMS scalar as NPROP: Reads nodal property values for all nodes from
+a GMS formatted scalar data file whose name is of the form 'sclname.scl'
+where sclname is a descriptor.  A menu is presented which is made up of
+all files with the '.scl' extension that are found in the current
+directory.
+
+NOTE: This option overwrites the current nodal property data.
+
+---------------------------------------------------------------------------
+Import raw ascii NPROP: Reads nodal property values for all nodes from an
+ascii file whose name is 'raw_ascii.dat' and which is located in the
+current directory.
+
+NOTE: This option overwrites the current nodal property data.
+
+---------------------------------------------------------------------------
+2D node number from 3D grid node number:  Given a number of a node in a 3D
+mesh which is made up of stacked 2D meshes, this option returns the
+equivalent 2D node number. This is useful for debugging mesh-related
+problems if the 3D node number is given. The programs FRAC3DVS and
+HydroGeoSphere constructs such meshes.
+
+---------------------------------------------------------------------------
+Relax chosen nodes only: This is the same as the option Edit/Node/Relax
+except that relaxation is only applied to currently chosen nodes.
+
+---------------------------------------------------------------------------
+Overlay to TECPLOT from NPROP: Prompts for the name of an overlay file and
+then interpolates a z-coordinate for each xy-coordinate pair from the
+current nodal property function. The output is written in TECPLOT format
+to the file 'oname.tec_geometry.dat' where oname is the overlay file
+descriptor.
+
+---------------------------------------------------------------------------
+Boundaries to TECPLOT from NPROP: Interpolates a z-coordinate for each
+xy-coordinate pair for mesh outer and area boundaries from the nodal
+property function. The output is written in TECPLOT format to the file
+'prefix.bnd.tec_geometry.dat where prefix is the current grid prefix.
+
+---------------------------------------------------------------------------
+Nprop vs npoints at a node: This option is useful for determining the
+optimum number of data points to be used in the krigeing procedure. Before
+executing it, you should read in a set of field data, krige the nodal
+property values and plot the standard error of estimates.  When you then
+choose this option, you will be presented with the Krigeing parameters I/O
+box.  You can set the minimum and maximum numbers of data points to be
+used in the krigeing procedure to span a range of values to be tested. For
+example, if you had several hundred data points, you might specify a
+minimum of 5 and a maximum of 100 points to test.  When you exit the I/O
+box, you can click the mouse in a few regions with large error. For each
+mouse click, \prog\ will search for the nearest node and then interpolate
+a value using first the 5 nearest data points, then 10, then 15 etc. up to
+100.  Each interpolated value is written in Tecplot format to the file
+'krig.npoints.dat', along with the number of data points used to generate
+it and the standard error of estimate.  You may find that 20 points for
+example, is the optimum number of data points to use in the krigeing
+procedure, and that increasing it does not significantly change the
+interpolated value or reduce the standard error of estimate.
+
+---------------------------------------------------------------------------
+Nprop to TECPLOT file _.tec.dat:  This option can be used to write the
+current 2D triangular mesh and nodal property values (as the z-coordinate)
+in Tecplot format to the file 'prefix.npname.tec.dat' where prefix is the
+current grid prefix and npname is the current nodal property descriptor.
+
+This is the same as option as File/Export/Tecplot.
+
+---------------------------------------------------------------------------
+Set origin at xmin,ymin BEWARE!!!: This option translates the grid in the
+xy-plane so that the minimum x and y coordinates become zero.
+
+---------------------------------------------------------------------------
+List XYZ if node chosen: Writes a list of node number and xyz-coordinates
+for the set of currently chosen nodes to the ascii file 'prefix.nch_xyz
+_list' where where prefix is the current grid prefix.
+
+---------------------------------------------------------------------------
+Relax NPROP surface: This option can be used to smooth the current nodal
+property function.  For each node, it calculates the average nodal
+property value of all connected nodes and then sets the current nodal
+property to that value.
+
+---------------------------------------------------------------------------
+Pond NPROP: This option is used to generate a guess of initial head values
+for a surface water flow problem. Before using this option you must read a
+set of nodal properties (i.e. surface elevations), and choose the nodes
+which are to provide outlets for surface water flow (e.g. the outer
+boundary). It determines a drain elevation for each sub-basin in the
+watershed. If the nodal property of a node in a sub-basin is less than the
+sub-basin drain elevation, then the nodal property is set equal to the
+drain elevation.
+
+---------------------------------------------------------------------------
+Pond NPROP as quads: As above except node connections are computed for
+triangle pairs (i.e. quadrilateral elements).
+
+*** End of file ***

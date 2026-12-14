@@ -1,0 +1,16 @@
+
+SEGMENT NUMBER INPUT
+
+This input box allows you to enter a segment number from the keyboard.
+Any valid integer in the range from -2,147,483,648 to 2,147,483,647 can be
+entered, however, values less than 1 will be set to 1 and values greater
+than NSEG (current number of segments) will be set to NSEG.
+
+If you try to enter an invalid character, such as the letter 'a', or an
+integer value outside the range, input will be blocked and you may hear a
+beep.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

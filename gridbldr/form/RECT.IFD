@@ -1,0 +1,57 @@
+IFD1   ( 9/Mar/2007 10:31:11)
+[fields]
+       1     2     1    48 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506     2     3    48 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     501     3     6    20 DU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       2    25     6    22 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     502     3     8    20 DU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       3    25     8    22 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505     3    10    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       6    25    10    22 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503     3    13    20 DU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       4    25    13    22 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504     3    15    20 DU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       5    25    15    22 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     507     3    17    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       7    25    17    22 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     601     9    22     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    22    22     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    35    22     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     508    20    20     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       8    25    20    22 SP ----- DEF  DEF  -------   0 DEF  DEF 
+[boxes]
+[ranges]
+[values]
+       1      Rectangular Grid Generation Parameters     
+     506                                                 
+       2  X minimum            
+       3  X maximum            
+       6  Number of nodes in X 
+       4  Y minimum            
+       5  Y maximum            
+       7  Number of nodes in Y 
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+     508           3           1           3           2           1
+Yes
+ No
+ Nu
+       8  Number along Y first 
+[help]
+       2    24    48 ----- DEF  DEF     0 DEF  DEF 
+     506      Enter a descriptive title for the grid     
+     501         Minimum X needed to define grid         
+     502         Maximum X needed to define grid         
+     505    Grid will have this many columns of nodes    
+     503         Minimum Y needed to define grid         
+     504         Maximum Y needed to define grid         
+     507      Grid will have this many rows of nodes     
+     601          Exit the form and keep changes         
+     602              Get help on this form              
+     603       Exit form without keeping changes         
+[window]
+      50      24
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

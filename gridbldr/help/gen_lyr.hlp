@@ -1,0 +1,8 @@
+
+INPUT FOR LAYERED GRIDS
+
+The domain is defined by a number of control points and layers.  A control
+point is like a borehole in a cross-section, for which layer elevations
+are known.
+
+*** End of file ***

@@ -1,0 +1,17 @@
+
+ENTERING X-, Y-COORDINATES
+
+This input box allows you to enter X-, Y-coordinates from the keyboard.
+Any valid real numbers are acceptable. Some examples are;
+
+    1000.75           F format
+    1.00075E+03       E format
+    1000              Decimal optional
+
+If you try to enter an invalid character, such as the letter 'a', you will
+hear a beep.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

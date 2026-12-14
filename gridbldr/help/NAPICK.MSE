@@ -1,0 +1,16 @@
+
+PICKING AN AREA OF NODES
+
+The mouse is now active and waiting for you to pick an area. For general
+purpose help with mouse window interaction you are referred to the Main
+menu option Help.
+
+The mouse buttons have the following effect:
+
+LEFT: Pick an area.  The nodes in the area will be toggled.  A menu
+appears which allows you to choose what to do with the nodes on the
+boundary of the area.  The options are Toggle, Chosen or Not chosen.
+
+RIGHT: Abort the procedure without picking any more areas.
+
+*** End of file ***

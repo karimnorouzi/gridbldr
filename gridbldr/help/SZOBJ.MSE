@@ -1,0 +1,22 @@
+
+SIZING AN OBJECT
+
+The mouse is now active and waiting for you to change the size of an
+object. For general purpose help with mouse window interaction you are
+referred to the Main menu option Help.
+
+As you move the mouse, a yellow reference image will change in size,
+showing the potential new size of the object.  The image is generally a
+rectangle which initially just encloses the object.  Normally, moving the
+mouse from side to side changes the size of the object in the X-direction,
+while up and down movements change the size in the Y-direction.  One
+exception to this is when you change the size of a plan-view grid, in
+which case the X:Y scaling ratio is maintained.
+
+The mouse buttons have the following effect:
+
+LEFT: Make the object the same size as the reference image.
+
+RIGHT: Abort the procedure without changing the size of the object.
+
+*** End of file ***

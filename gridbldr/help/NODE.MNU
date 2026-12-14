@@ -1,0 +1,96 @@
+
+EDITING NODE DATA
+
+This menu has several options for examining or manipulating node data.
+
+The Edit/Node menu options are described below:
+
+---------------------------------------------------------------------------
+Info: This option shows information about a chosen node. You have the
+choice of picking nodes with the mouse or by entering the node number from
+the keyboard. In each case, a window will appear which shows the node
+number, X and Y coordinate, node property value.
+
+---------------------------------------------------------------------------
+
+Move node: This option lets you move nodes using the mouse.
+
+---------------------------------------------------------------------------
+Optimize: The scheme of Collins (1978) is used to calculate the optimum
+node numbering scheme from the point of view of minimizing the grid
+bandwidth.  This reduces the storage requirements of the coefficient
+matrix used by many conventional solution techniques for the solution of
+finite element problems.
+
+Optimization will make all node data files associated with the grid
+obsolete, so you will be issued a warning and then prompted to confirm the
+optimization.
+
+---------------------------------------------------------------------------
+Relax: For any node not on a boundary this procedure calculates the
+centroid of its adjoining nodes and moves it to that point.  This process
+is repeated until no node moves more than a preset tolerance. This will
+often result in a more uniform mesh (ie. more equilateral triangles) than
+what was originally generated.
+
+---------------------------------------------------------------------------
+Pick: This option leads to a menu which allows you to choose any subset of
+nodes.  Nodal property values can then be assigned to these nodes.
+
+---------------------------------------------------------------------------
+Assign:  This option allows you to assign a uniform property value to all
+of the currently chosen nodes.
+
+---------------------------------------------------------------------------
+Krige: This option leads to a submenu which allows you to generate node
+property values for all the chosen nodes, using universal kriging and a
+set of user supplied field data.  Further submenus allow you to read and
+manipulate field data, and generate and fit various forms of
+semivariograms to the data.
+
+---------------------------------------------------------------------------
+Transform: This option leads to a submenu which allows you to modify the
+current set of node property values by adding, subtracting, multiplying or
+dividing them by a constant or the values contained in another file.
+
+---------------------------------------------------------------------------
+
+Get nprop: This option allows you to read a new set of node property
+values from a disk file.  A menu is constructed of names of previously
+defined sets of values which were saved to disk. You can choose the
+appropriate set from this menu.
+
+---------------------------------------------------------------------------
+
+Save nprop: This option allows you to save the current node property
+values to a disk file.  You will be asked if you want to create a new
+file, the alternative being to overwrite an existing file.  If the current
+number of saved sets is equal to MAXPROP, you must overwrite an existing
+file.
+
+---------------------------------------------------------------------------
+
+Contour: Produces a contour plot of the current node property values. This
+is particularly useful if you have generated a continuously variable
+function by kriging.  An I/O box appears which allows you to modify the
+contouring parameters.
+
+---------------------------------------------------------------------------
+
+Fill: Produces a colour fill plot the element node values. Where large
+regions of the grid have been assigned the same node property value, it is
+useful to colour fill them to show the property distribution. An I/O box
+appears which allows you to modify the fill parameters.
+
+---------------------------------------------------------------------------
+
+Name: An I/O box allows you to modify the position, size and appearance of
+the node property label
+
+---------------------------------------------------------------------------
+
+Xtras: Leads to a submenu with some options which have been implemented
+for various reasons and which you may find useful.
+
+
+*** End of file ***

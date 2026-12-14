@@ -1,0 +1,70 @@
+
+EXPORT MENU
+
+The File/Export menu options are described below:
+
+
+---------------------------------------------------------------------------
+GMS Mesh .2DM: This option can be used to write the current 2D triangular
+mesh in a format which is compatible with the Department of Defense
+Groundwater Modelling System (GMS) software to the ascii file 'prefix.2dm'
+where prefix is the current grid prefix.
+
+---------------------------------------------------------------------------
+GMS Quad .2DM: This option is intended to be used only in conjunction with
+the Generate/Rectangular/Within .GEN option.  It writes the current 2D
+triangular mesh as quadrilateral elements in a format which is compatible
+with the Department of Defense Groundwater Modelling System (GMS) software
+to the ascii file 'prefix.as_quads.2dm' where prefix is the current grid
+prefix.
+
+---------------------------------------------------------------------------
+Tecplot: This option writes the current 2D triangular mesh in a format
+which is compatible with Tecplot software to the file
+'prefix.npname.tec.dat' where prefix is the current grid prefix and pname
+is the current nodal property descriptor.
+
+---------------------------------------------------------------------------
+GB with cutoff: This option can be used to write a subregion of the
+current grid to a file which can then be imported back into Grid Builder
+using the File/Import/Lists .IMP option. The subregion is determined by
+comparing a user defined cutoff value with current nodal property value at
+each node. If all three nodes in an element are greater then the cutoff
+value then that element is included in the new grid. The data is written
+to the file 'prefix_subgrid.imp' where prefix is the current grid prefix.
+The nodal property values for the new grid are also written to the file
+'prefix_subgrid.nprop.npname' where prefix is the current grid prefix and
+npnameis the current nodal property descriptor. Care must be taken when
+choosing the nodal property and cutoff value or the new grid may be
+discontinuous.
+
+---------------------------------------------------------------------------
+GB quad with cutoff: This option is intended to be used only in
+conjunction with the Generate/Rectangular/Within .GEN option.  As above,
+except the current 2D triangular mesh is written as quadrilateral
+elements.
+
+---------------------------------------------------------------------------
+OB as .dig file:  This option writes out the x and y coordinates of the
+outer boundary in the file 'prefix_ob.dig' where prefix is the current
+grid prefix.  This file can be imported back into Grid Builder using the
+Generate/Irregular/Import/Digitized .DIG option.
+
+---------------------------------------------------------------------------
+All to ASCII format:   This option writes a copy of each file with the
+current grid prefix to an ascii file whose name is made of the original
+name with the string 'ascii_' preceding the file extension.  For example,
+'mygrid.xyc' is written in ascii format to the file 'mygrid.ascii_xyc' and
+'mygrid.nprop.nodal property' is written in ascii format to the file
+'mygrid.ascii_nprop.nodal property'
+
+---------------------------------------------------------------------------
+GB with chosen elements: This option can be used to write a subregion of
+the current grid to a file which can then be imported back into Grid
+Builder using the File/Import/Lists .IMP option.  The subregion is defined
+by the current set of chosen elements. The data is written to the file
+'prefix_subgrid.imp' where prefix is the current grid prefix. Care must be
+taken when choosing the nodal property and cutoff value or the new grid
+may be discontinuous.
+
+*** End of file ***

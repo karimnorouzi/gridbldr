@@ -1,0 +1,28 @@
+
+fred
+
+PICKING A FILE
+
+This menu allows you to pick a file with the appropriate extension.  It is
+entered automatically when a file name is required for reading information
+from disk.  The entries in the menu are the files in the current directory
+which match the appropriate extension.  For example, if you are loading an
+old grid data file,  all files with a .GRD extension will be shown in the
+menu.
+
+You can pick a file using one of the following methods:
+
+(i) Click on the file name with the mouse.
+
+(ii) Highlight it using the up and down cursor or spacebar keys and choose
+    it by pressing return/enter.
+
+(iii) Type the first letter of the file name.  If the first letter is not
+    unique, you will jump to the first file in the menu which begins
+    with that letter, and that file will be read.
+
+If you want to get a file from a different directory or drive, press the
+escape key to get out of the current file get operation and change the
+directory using the Tool menu option Directory.
+
+*** End of file ***

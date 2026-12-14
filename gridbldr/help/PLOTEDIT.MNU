@@ -1,0 +1,65 @@
+
+EDITING THE PLOT COMPONENTS
+
+This menu allows you to alter the default plot which appears on the screen
+and is dumped to a plotter or disk file.
+
+The Tool Plot menu options are described below:
+
+SIZE:  This option allows you to change the size of the grid using the
+mouse.  The positions of the other plot components will be adjusted
+accordingly. The size of text however, does not change.
+
+---------------------------------------------------------------------------
+
+MOVE: This option allows you to move the grid and all other plot objects
+at the same time using the mouse.
+
+---------------------------------------------------------------------------
+
+FLAGS:  Leads to a menu which allows you to set the flags which control
+what is currently being plotted on the screen.
+
+---------------------------------------------------------------------------
+
+AREAS:  Allows you to modify which area boundaries get plotted.
+
+---------------------------------------------------------------------------
+
+X-AXIS:  Allows you to modify the appearance and placement of the X-axis.
+
+---------------------------------------------------------------------------
+
+Y-AXIS:  Allows you to modify the appearance and placement of the Y-axis.
+
+---------------------------------------------------------------------------
+
+TITLE:  Allows you to modify the appearance and placement of the 3 plot
+titles.
+
+---------------------------------------------------------------------------
+
+OUR_NAME:  Allows you to modify the appearance and placement of the
+company name.
+
+---------------------------------------------------------------------------
+
+DATE:  Allows you to modify the appearance and placement of the date.
+
+---------------------------------------------------------------------------
+
+COLOURS: Leads to a menu which allows you to change the colour of
+individual objects.
+
+---------------------------------------------------------------------------
+
+PALETTE:  Leads to a menu which allows you to change the colour palette
+used for colour fills.
+
+---------------------------------------------------------------------------
+
+GENERAL: This option leads to an I/O box which allows you to change
+character size factor for all plotted text, the size of plotted nodes and
+the general numeric format for numbers presented in I/O boxes.
+
+*** End of file ***

@@ -1,0 +1,16 @@
+
+FIXING A NODE IN A NEW POSITION
+
+The mouse is now active and waiting for you to fix the node in the new
+location.  For general purpose help with mouse window interaction you are
+referred to the Main menu option Help.
+
+The mouse buttons have the following effect:
+
+FIX:  The LEFT mouse button fixes the node at the location indicated by
+the rubber line (and the coordinates shown in the mouse window).
+
+KEYBOARD:  The RIGHT mouse button allows you to enter the X and Y
+coordinates of the new position from the keyboard.
+
+*** End of file ***

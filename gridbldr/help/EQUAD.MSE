@@ -1,0 +1,17 @@
+
+PICKING A POLYGONAL REGION OF ELEMENTS
+
+The mouse is now active and waiting for you to pick the vertices of a
+polygon. For general purpose help with mouse window interaction you are
+referred to the Main menu option Help.
+
+The mouse buttons have the following effect:
+
+LEFT: Defines a vertex of the polygon. After the first vertex is defined,
+a rubber line will appear which connects the current mouse location and
+the last vertex.  Click the mouse at the first vertex to close the polygon
+and the elements whose centroids are inside the polygon will be picked.
+
+ABORT: Abort the procedure without picking any elements.
+
+*** End of file ***

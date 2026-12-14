@@ -1,0 +1,14 @@
+
+SUPPLYING A FILE PREFIX
+
+This I/O box has a single editable field which allows you to enter a
+problem prefix.  Each problem has it's own unique prefix which is used to
+identify files associated with that problem.  The prefix can be up to 8
+characters in length and must not contain a period.  If the prefix you
+supply is already in use, you will be prompted to confirm an overwrite of
+the old file information.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

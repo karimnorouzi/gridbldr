@@ -1,0 +1,73 @@
+IFD1   (25/Mar/2000 13:43:55)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     3    50 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     509     3     7    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+     505     3    11    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+     503     3    17    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+     601     9    21     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     506    14    13     9 MU ----- DEF  DEF  -------   5 BBLA BWHI
+     507    18    19    17 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     508    20     5     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+     504    20     9     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+     502    20    15     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+     602    24    21     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+       7    25     5    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       8    25     7    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       3    25     9    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       4    25    11    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       6    25    13    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       5    25    15    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       2    25    17    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     603    39    21     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[boxes]
+[ranges]
+[values]
+       1              Field Data Plot Parameters             
+     501                                                   
+     601      21   OK  
+     506          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+     507      27    Move legend   
+     504           2           1           2           2           1
+   
+   
+     502           2           1           2           2           1
+Yes
+No 
+     602      22  HELP 
+       7  Show markers?              
+       8  Marker size                
+       3  Show data values?          
+       4  Data value size            
+       6  Data value format          
+       5  Show legend?               
+       2  Legend size                
+     603      23  QUIT 
+[help]
+       2    23    52 ----- DEF  DEF     0 DEF  DEF 
+     501           This is text for field data name          
+     505          Size factor for field data values          
+     503           Size factor for field data name           
+     601              Exit the form and keep changes         
+     506        Format for field data value appearance       
+     507    Click here to move field data name with mouse    
+     504    Controls whether field data values are plotted   
+     502      Controls whether field data name is plotted    
+     602                  Get help on this form              
+     603           Exit form without keeping changes         
+[window]
+      54      23
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

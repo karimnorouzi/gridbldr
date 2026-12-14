@@ -1,0 +1,85 @@
+IFD1   ( 3/Jul/1996 02:43:10)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505     3     3    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       4    25     3    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506    20     5     3 MU ----- DEF  DEF  -------   6 BBLA BWHI
+       7    25     5    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     7    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       2    25     7    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     502    14     9     9 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       5    25     9    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503    14    11     9 MU ----- DEF  DEF  -------   6 BBLA BWHI
+       3    25    11    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504    14    13     9 MU ----- DEF  DEF  -------   6 BBLA BWHI
+       6    25    13    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     601     9    16     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    24    16     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    39    16     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1          Boundary Condition Plot Parameters         
+       4  Node plot size             
+     506           2           1           2           1           1
+   
+   
+       7  Plot boundary values?      
+       2  Boundary node value size   
+     502          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+       5  1st-type value format      
+     503          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+       3  2nd-type value format      
+     504          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+       6  3rd-type value format      
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       2    18    52 ----- DEF  DEF     0 DEF  DEF 
+     505           Size factor for plotting nodes            
+     506     Controls whether boundary values are plotted    
+     501         Size factor for boundary node labels        
+     502         Format for first-type node labels           
+     503          Format for second-type node labels         
+     504         Format for third-type node labels           
+     601              Exit the form and keep changes         
+     602                  Get help on this form              
+     603           Exit form without keeping changes         
+[window]
+      54      18
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

@@ -1,0 +1,23 @@
+
+GENERATING IRREGULAR GRIDS
+
+The options in this menu allow you to define the grid boundaries.
+
+The Generate/Irregular menu options are described below:
+
+PLAN VIEW: GRID BUILDER will maintain an isotropic relationship between
+the X and Y axes so that the grid outline is not distorted.
+
+---------------------------------------------------------------------------
+
+CROSS-SECTION: Normally, cross-sectional grids are vertically exaggerated
+for presentation purposes.  This option allows you to generate a grid with
+different scaling factors for the X and Y axes.  You can also control the
+target element size in each direction.
+
+---------------------------------------------------------------------------
+
+IMPORT: This options leads to a submenu which allows you to import
+boundary data from various sources.
+
+*** End of file ***

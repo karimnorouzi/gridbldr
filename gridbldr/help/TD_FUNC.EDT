@@ -1,0 +1,45 @@
+
+TIME-DEPENDENT I/O BOX
+
+This I/O box allows you to edit the currently chosen time-dependent
+boundary condition function.  The function number and title are shown on
+the first line.
+
+Below this line is a two column array, with the first column containing
+times and the second column containing multipliers.  The active edit field
+is highlighted in yellow.
+
+Initially, a function will contain the pair of values 0.000, 1.000.  This
+indicates at time 0.000 the multiplier is 1.000.  The multiplier is used
+in conjunction with the nodal boundary value to create the time-dependent
+function.
+
+The following keys can be used to manipulate the function values.
+
+DOWN ARROW or RETURN - Moves to the right if you are in the time column or
+down and to the left if you are in the multiplier column.  If you are at
+the last multiplier, it moves you to the first time.  Try holding down
+this key to move quickly through the list.
+
+UP ARROW - Moves to the left if you are in the multiplier column or up and
+to the right if you are in the time column.  If you are at the first time,
+it moves you to the last multiplier.
+
+INSERT - If you are on the last line of the function, this will add an
+extra line.  The new values will be equal to last time + 1.000 and the
+last multiplier.  If you are on any line but the last line, the new line
+is inserted after the highlighted line and the new values will be an
+average of the two adjacent lines.  You will be positioned on the new
+line.
+
+DELETE -  This key always deletes the highlighted line, unless it is the
+only line in the function.  After the delete, you next line will become
+the highlighted line, unless you delete the last line, in which case the
+previous line will become the highlighted line.
+
+ESCAPE - This key exits the edit window and keeps any changes.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

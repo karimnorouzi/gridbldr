@@ -1,0 +1,18 @@
+
+CHANGING DIRECTORIES
+
+This input box allows you to enter a path to a new directory.  You must
+specify the complete path name. The single field displays the current
+directory path. For example;
+
+    d:\my\demos
+
+points to the subdirectory `demos' inside the directory `my' on drive d:.
+You can modify it so it points to any valid directory, presumably
+containing GRID BUILDER related files.  If you enter an invalid directory
+or press Escape at this prompt no action is taken.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

@@ -1,0 +1,22 @@
+
+PICKING AREAS
+
+This menu offers various options for choosing areas in the grid.  The area
+picked will have their chosen/unchosen status toggled to the opposite
+state. Initially, all area will be white (not chosen). You can pick these
+options in any order and as many times as you desire.
+
+The Pick Area menu options are described below:
+
+FLIP: This toggles every area in the grid.  Areas which were previously
+chosen are now not chosen and vice versa.
+
+---------------------------------------------------------------------------
+
+OFF: This turns off all area toggles.  No areas are chosen.
+
+---------------------------------------------------------------------------
+
+AREA: This option allows you to toggle individual areas using the mouse.
+
+*** End of file ***

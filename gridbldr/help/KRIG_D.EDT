@@ -1,0 +1,36 @@
+
+CALCULATING THE RESIDUAL OF FIELD DATA
+
+This I/O box allows you to modify the parameters which will be used to
+calculate the residual of the field data.  The residual is calculated by
+taking the difference between the drift calculated at a data point
+location, and the data value.  Since the drift is calculated by Krigeing a
+value at a field data location, the input parameters for this procedure
+are very similar to those for used for Krigeing values at node or element
+locations, so you can refer to the on-line help there for more detail.
+
+Many authors (eg. Olea 1982, see manual for complete reference) recommend
+fitting the semivariogram function to the residual of the field data as
+opposed to the raw field data. The recommended procedure is as follows:
+
+(1) Fit a function to the experimental semivariogram of the original
+    data.  This is needed to compute the residual.
+
+(2) Compute the residual of the field data assuming first-, second- or
+    third-order drift.
+
+(3) Fit a function to the experimental semivariogram of the residual of
+    the field data.  When you exit the Variogram Type menu this I/O box
+    will appear automatically.  When you exit it, the new residual will
+    be computed and plotted.
+
+(4) Repeat step 3 if the function no longer fits the new residual.
+
+Eventually, the residuals calculated using the best-fit function will not
+change (ie. the procedure will converge).  The finction should now be the
+correct one for Krigeing node or element values with this field data.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

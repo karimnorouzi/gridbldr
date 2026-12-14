@@ -1,0 +1,45 @@
+IFD1   (29/Jul/1996 14:24:07)
+[fields]
+       1     2     1    56 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506     3     3    55 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     501     3     5    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       2    25     5    32 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     502     3     7    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       3    25     7    32 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503     3     9    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       4    25     9    32 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505     3    11    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       7    25    11    32 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     507     3    13    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       6    25    13    32 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     601     9    15     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    27    15     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    44    15     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1            Wedge Grid Generation Parameters             
+     506                                                        
+       2  Inner radius                   
+       3  Outer radius                   
+       4  Arc                            
+       7  Number of nodes on edge NNEDGE 
+       6  Number of nodes on arc NNARC   
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       1    17    57 ----- DEF  DEF     0 DEF  DEF 
+     506          Enter a descriptive title for the grid          
+     501           Radial distance to inner edge of grid          
+     502           Radial distance to outer edge of grid          
+     503          Degrees of arc defining wedge (1 to 90)         
+     505        Grid will have this many columns of nodes         
+     507          Grid will have this many rows of nodes          
+     601              Exit the form and keep changes              
+     602                  Get help on this form                   
+     603           Exit form without keeping changes              
+[window]
+      58      17
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

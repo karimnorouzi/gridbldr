@@ -1,0 +1,24 @@
+
+PICKING ELEMENTS BY PROPERTY VALUE
+
+This menu allows you to choose individual elements based on their current
+nodal property values.
+
+The Edit/Element/Pick/Value menu options are described below:
+
+---------------------------------------------------------------------------
+
+GREATER THAN CONSTANT - This option allows you to choose elements whose
+property values are greater than the constant.
+
+---------------------------------------------------------------------------
+
+LESS THAN CONSTANT - This option allows you to choose elements whose
+property values are less than the constant.
+
+---------------------------------------------------------------------------
+
+EQUAL TO CONSTANT - This option allows you to choose elements whose
+property values are equal to the constant.
+
+*** End of file ***

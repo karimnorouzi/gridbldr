@@ -1,0 +1,70 @@
+
+ADJUSTING HARDCOPY OUTPUT
+
+This input box allows you to change the relationship between the screen
+plot and the harcopy output.
+
+Some of the fields are described in more detail below:
+
+DRIVER TYPE: A menu from which you can select one of the following output
+formats:
+
+                Normal Postscript                PS
+                Encapsulated Postscript          EPS
+                HP-GL                            HPGL
+                Raster image (.PCX)              RAST
+                Autocad (.DXF)                   DXF
+
+The current format is shown as the default.  The startup default format
+can be changed by setting the environment variable INTHCD in the GRID.BAT
+file to one of the codes shown above (eg. set it equal to PS for Normal
+Postscript).
+
+Most packages will read Postscript formatted output (eg. CorelDraw,
+version 4.0 and 5.0 for sure), but Raster image files are adequate in many
+applications and are much smaller in size.
+
+When the HP-GL driver is used in conjunction with a plotter, the placement
+of the plotted output on the page is dependent on how the paper is loaded
+and how the plot limits are defined.  The options described below can be
+used to keep your plot centered on the screen and still have it positioned
+correctly on the output page.  For good colour output, one of the other
+formats is recommended.
+
+ORIENTATION: A menu from which you can select one of the following output
+orientations:
+
+                Landscape          LAND
+                Portrait           PORT
+
+The startup default format can be changed by setting the environment
+variable INTHCO in the GRID.BAT file to one of the codes shown above (eg.
+set it equal to LAND for Landscape).
+
+SIZE FACTOR: Changes the size of hardcopy output relative to the screen.
+Values can be any positive number greater than zero.  This is initially
+set to 1 which gives roughly equal sized plotter and screen output.
+Doubling this parameter would double the size of plotted output. Halving
+it would halve the size of plotted output.
+
+Not recommended for expanding sibregions of the plot.  For this purpose,
+use the Zoom option on the Tool Menu.
+
+HORIZONTAL SHIFT:  Shifts the plotted output to the right (positive) or
+left (negative) by the specified number of inches.
+
+VERTICAL SHIFT:  Shifts the plotted output up (positive) or down
+(negative) by the specified number of inches.
+
+The parameter defaults for the last three items are stored in a global
+file and are used each time you run GRID BUILDER and create a new grid.
+However, any changes made to the numbers here are stored with each grid.
+If you wish to alter the default values you can do so by editing the file
+GRIDBLDR.CNF in the GRID BUILDER directory with a word processing program.
+Make sure the edited file is saved in ASCII format (no formatting
+instructions added by word processor).
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

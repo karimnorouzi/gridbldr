@@ -1,0 +1,29 @@
+GRID GENERATION OPTIONS
+
+This menu allows you to choose which type of grid to generate.  There are
+currently 3 options which are described below;
+
+IRREGULAR: This grid is defined by an irregular outer boundary and can be
+subdivided into subareas.  Boundaries can be input with a mouse or read
+from a file.  You can construct this file by hand or use digitized output.
+Subareas of irregular grids can be made into holes (ie. not filled with
+elements).
+
+---------------------------------------------------------------------------
+
+RECTANGLE: This is a simple grid defined by a range and number of nodes in
+the X- and Y-directions.
+
+---------------------------------------------------------------------------
+
+WEDGE: This is a radial grid (subsection of a circle) which is essentially
+a deformed rectangle.  It is defined by an inner and outer radius, numbers
+of nodes along the radius and edge and number of degrees of arc.
+
+---------------------------------------------------------------------------
+
+LAYERED: This is essentially a deformed rectangular mesh.  It is defined
+by 2 or more control points and layers.  Control points are vertical lines
+where you can define layer top and bottom elevations.
+
+*** End of file ***

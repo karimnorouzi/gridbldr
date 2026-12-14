@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygridbldr"
+version = "1.0.0"
+description = "Python port of GRID BUILDER - 2D finite-element mesh generation for HydroGeoSphere"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "pygridbldr contributors" }]
+keywords = ["mesh", "triangulation", "finite-element", "hydrology", "HGS"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Hydrology",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pykrige",       # kriging + variogram fitting (core.krige)
+    "shapely",       # robust polygon interior-point helpers (generator)
+    "rasterio",      # ArcGIS ASCII raster I/O (core.raster)
+    "meshio",        # VTK/msh/xdmf mesh export (core.meshio_io)
+]
+
+[project.optional-dependencies]
+gui = ["PyQt5"]
+gmsh = ["gmsh"]        # preferred interior-triangulation engine
+triangle = ["triangle"]  # Shewchuk via the python 'triangle' package
+analysis = ["meshio", "matplotlib"]   # velocity/quiver, VTK/mesh export
+test = ["pytest"]
+all = [
+    "PyQt5", "gmsh", "triangle", "shapely", "meshio", "matplotlib",
+    "pykrige", "scipy", "rasterio", "pytest",
+]
+
+[project.scripts]
+pygridbldr = "gridbldr.gui.app:main"
+pygridbldr-core = "gridbldr.gui.app:main"
+
+[project.urls]
+Homepage = "https://example.invalid/pygridbldr"
+
+[tool.setuptools]
+packages = [
+    "gridbldr",
+    "gridbldr.core",
+    "gridbldr.gui",
+]
+
+[tool.setuptools.package-data]
+gridbldr = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"

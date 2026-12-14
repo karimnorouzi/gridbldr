@@ -1,0 +1,45 @@
+
+KRIGEING PARAMETERS
+
+This I/O box allows you to modify the parameters which will be used to
+krig values for nodes or elements from the current field data set.
+
+In order to krige a value at a point, a function is usually fit to the
+experimental semivariogram.  By default, this program assumes that this
+function is a straight line with a slope of 1.0, a nugget of zero and a
+sill of 1.e10.  The sill is assumed to be larger than any expected value
+for real data.  This is usually adequate for generating an uneven surface
+(eg. top of an aquifer) for a finite-element model when few data points
+are available.  However, if more data are available, you should find the
+function which best fits your experimental semivariogram using the
+Variogram option in the Field Data menu.
+
+For your convenience, the number of field data values in the current set
+is shown. If there are a lot of field data points, you will probably have
+to limit the number which are used to krig each point, or else the
+procedure will take too long.  You can do so by varying the following
+parameters. The search distance in the X and Y direction defines a
+rectangle which can be used to limit the field data points which will be
+considered for kriging. The minimum and maximum number of points (let's
+call them KMIN and KMAX for discussion) for kriging affects the search in
+the following manner. If the number of field data points in the search
+rectangle is greater than KMAX then the nearest KMAX field data points are
+selected.   If the number of field data points in the search rectangle is
+less than KMIN then the nearest KMIN field data points are selected,
+regardless of whether they lie outside the search rectangle.
+
+As you reduce the number of field data points used to krig a value, the
+procedure will speed up, but at the cost of a noisier node or element
+value function.
+
+The last part of the I/O box allows you to modify the parameters for
+computing the drift of the resulting node or element value function.  For
+this to be meaningful, you should first find the function which best fits
+your experimental semivariogram using the Variogram option in the Field
+Data menu.  The variance parameter defaults to the value determined for
+the sill of the function.  This is usually adequate.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

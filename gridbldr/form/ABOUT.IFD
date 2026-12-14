@@ -1,0 +1,20 @@
+IFD1   (20/Jun/2003 14:19:29)
+[fields]
+       1     5     2    32 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       2     3     8    35 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       3     5     5    35 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     5     4    35 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       5    19    10     4 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[boxes]
+[ranges]
+[values]
+       1           GRID BUILDER          
+       2      (c) Rob McLaren 1990-2002     
+       3  triangular finite-element models  
+     501   Pre- and post-processor for 2D   
+       5      21  OK 
+[window]
+      40      10
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

@@ -1,0 +1,37 @@
+
+CHECK MENU
+
+These options check the grid for the following potential problems.  The
+Check menu options are described below:
+
+---------------------------------------------------------------------------
+Closest nodes:  When executed, the two nodes which have the shortest
+separation distance (i.e. which are potentially too close together) are
+shown, one blue and one yellow. A submenu allows you to examine
+increasingly widely separated nodes.
+
+---------------------------------------------------------------------------
+Zero area elements: Looks for elements with area less than or equal to
+zero.  If there are any such elements, a message window will indicate this
+and a list of the element numbers will be written to the file prefix.chk.
+
+---------------------------------------------------------------------------
+4 node connections: Nodes which are only connected to 4 neighbours can be
+deleted if they do not define a break in a boundary.  The 4 elements
+connected to the node will be reduced to 2 elements.
+
+Such nodes are flagged with filled blue circles as the procedure is
+carried out, and the final results can be viewed using the option
+Tool/Refresh.
+
+---------------------------------------------------------------------------
+Relax grid: Evenly distribute all nodes in the grid by moving each node to
+the centroid of the nodes to which it is connected. Nodes lying on a
+boundary (outer or inner) are never moved.  In some cases, particularly
+around sharp corners on an interior boundary, this operation may result in
+a corrupt grid (elements may overlap).  Also, smoothing of a rectangular
+or wedge grid may give undesirable results. Therefore, you are strongly
+advised to save any grid information prior to smoothing, unless you are
+sure that the results will be satisfactory.
+
+*** End of file ***

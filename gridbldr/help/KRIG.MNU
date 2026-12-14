@@ -1,0 +1,47 @@
+
+KRIGEING
+
+Krigeing is used to interpolate a value at a point given a set of observed
+values.  For example, if you had a set of ground surface elevations at
+various points in the field, you could use that data to generate a set of
+elevations at each node or element centroid of your finite element grid.
+If you accessed this menu from the Edit/Node menu, then values are kriged
+at nodes.  If you accessed this menu from the Edit/Element menu, then
+values are kriged at element centroids.
+
+The Edit/Node/Krige and Edit/Element/Krige menu options are described
+below:
+
+FIELD DATA: This leads to a submenu which allows you to create or read an
+existing set of field data and then edit it as necessary.  You can also
+find the best-fit semvariograms for use in krigeing.
+
+---------------------------------------------------------------------------
+
+GO: This starts the krigeing procedure for the chosen nodes.  A small
+window is opened which shows the number of points remaining for which
+values must be kriged.
+
+---------------------------------------------------------------------------
+
+RESULT: This option spawns the contour parameters I/O box with the results
+of the krigeing procedure as the function to be contoured.
+
+---------------------------------------------------------------------------
+
+ERROR: Contour the standard estimate of the error from the krigeing
+procedure.  This option is only active if the drift was computed by
+setting the switch in the Krigeing parameters I/O box.
+
+Areas of the grid which have large error estimates indicate locations
+where additional field data points would be most advantageous.
+
+---------------------------------------------------------------------------
+
+DRIFT: Contour the drift from the krigeing procedure.  This option is only
+active if the drift was computed by setting the switch in the Krigeing
+parameters I/O box.
+
+The drift is most often used to show general trends in the data.
+
+*** End of file ***

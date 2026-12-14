@@ -1,0 +1,17 @@
+
+OVERLAYS
+
+This menu has only one option which allows you to read an overlay file
+(extension .ovr). The file contains a list of X-, Y-coordinate pairs which
+are plotted on screen as a reference.  Such files can be built by hand or
+constructed from Autocad .DXF files using the fortran utility program
+DXFREAD.FOR.  The file must have the following structure:
+
+TITLE      ! up to 80 characters .true.     ! .true. for plan view,
+.false. for cross-section Xend Yend  ! These two values are used to signal
+the end of input X Y        !  first set of X and Y pairs X Y . . . Xend
+Yend  ! signals end of first set X Y        !  second set of X and Y pairs
+X Y . . . Xend Yend  ! signals end of second set
+
+Each set of X and Y pairs is joined to form a continuous line. *** End of
+file ***

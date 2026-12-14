@@ -1,0 +1,19 @@
+
+MODIFYING THE LINEAR SEMIVARIOGRAM PARAMETERS
+
+This I/O box allows you to modify the parameters which affect the shape
+and position of the linear semivariogram function.
+
+There are three editable fields which allow you to change the slope of the
+linear semivariogram, the nugget (y-intercept, initially zero) and the
+sill (cutoff value, ie. funcion rises until it hits the sill).
+
+There are also three push buttons labelled Slope, Nugget and Sill which
+allow you to modify the values interactively with the mouse. Just click
+the mouse on the appropriate push-button, then move it up and down to
+modify the function.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

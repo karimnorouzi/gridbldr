@@ -1,0 +1,51 @@
+IFD1   (15/Aug/1996 13:41:36)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     3    20 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       2    25     3    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505     3     5    20 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       4    25     5    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     502     3     7    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       5    25     7    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503     3     9    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       3    25     9    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504     3    11    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       6    25    11    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     601     9    13     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    24    13     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    39    13     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1             Plotter Adjustment Parameters           
+     501           5           1           5           5           1
+                    
+                    
+                    
+                    
+                    
+       2  Driver type                
+     505           2           1           2           2           1
+Landscape           
+Portrait            
+       4  Orientation                
+       5  Size factor                
+       3  Horizontal shift           
+       6  Vertical shift             
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       2    15    52 ----- DEF  DEF     0 DEF  DEF 
+     501     Determines how graphical output is formatted    
+     505      Determines how graphical output is oriented    
+     502         Used to change size of plot (0 to 1)        
+     503       Horizontal shift in inches (-8.5 to 8.5)      
+     504         Vertical shift in inches (-11 to 11)        
+     601              Exit the form and keep changes         
+     602                  Get help on this form              
+     603           Exit form without keeping changes         
+[window]
+      54      15
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

@@ -1,0 +1,19 @@
+
+MOVING AN OBJECT
+
+The mouse is now active and waiting for you to move an object to a new
+location.  For general purpose help with mouse window interaction you are
+referred to the Main menu option Help.
+
+As you move the mouse, a yellow reference image will follow it, showing
+the potential new location of the object.  The image depends on what
+object is being moved and could be a line (eg. X-axis), text (eg. problem
+title) or a rectangle (eg. grid or colour bar).
+
+The mouse buttons have the following effect:
+
+LEFT: Paste the object in the location indicated by the reference image.
+
+RIGHT: Abort the procedure without moving the object.
+
+*** End of file ***

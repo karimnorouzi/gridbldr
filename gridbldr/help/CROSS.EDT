@@ -1,0 +1,26 @@
+
+GENERATING AN IRREGULAR CROSS-SECTIONAL GRID
+
+This input box allows you to enter some default parameters which are
+necessary to generate a cross-sectional grid.
+
+The numeric fields allow you to enter the minimum and maximum coordinates
+and the desired element length in the X- and Y-directions.
+
+Desired element lengths are used as a guide when the grid is generated and
+final element sizes may vary somewhat.  These values can be modified later
+if desired.
+
+Lengths are dimensionless and could represent any unit of measure (e.g.
+feet or metres).  There are no restrictions (e.g. positive values only)
+but beware that some finite-element models may have their own
+peculiarities.
+
+Once you enter these values, the screen will be cleared and a set of
+anisotropic (ie. cross-section with vertical exaggeration) axes will be
+drawn. At that stage, you can define the outer boundary using the mouse.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

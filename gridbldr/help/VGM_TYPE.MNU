@@ -1,0 +1,12 @@
+
+SEMIVARIOGRAM FUNCTION TYPE MENU
+
+This menu allows you to choose the type of function which will be used to
+generate the best-fit semivariogram. Each option leads to an I/O box which
+allows you to modify the function parameters.  The function is plotted
+with the semivariance of the field data to determine goodness-of-fit.
+
+Each item leads to an I/O box which allows you to modify the funtion
+parameters. See the help available for each I/O box for further details.
+
+*** End of file ***

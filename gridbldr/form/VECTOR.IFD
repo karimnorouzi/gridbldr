@@ -1,0 +1,70 @@
+IFD1   (29/Jul/1996 13:58:21)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       7     2     3     7 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       8     9     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       9    29     3     5 SP ----- DEF  DEF  -------   0 DEF  DEF 
+      10    34     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     5    50 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     505    20     7     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       3    25     7    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506     3     9    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       4    25     9    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     510    17    11     6 MU ----- DEF  DEF  -------   5 BBLA BWHI
+      14    25    11    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     507     3    13    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+      11    25    13    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     513    12    15    11 MU ----- DEF  DEF  -------   5 BBLA BWHI
+      17    25    15    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     508     3    17    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+      12    25    17    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     509     3    19    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+      13    25    19    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     601     9    22     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    24    22     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    39    22     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1                Vector Plot Parameters               
+       7  From: 
+       8                     
+       9  to: 
+      10                     
+     501                                                   
+     505           2           1           2           2           1
+   
+   
+       3  Plot vectors?              
+       4  Vector length factor       
+     510           2           1           2           2           1
+      
+      
+      14  Scale vectors how?         
+      11  Arrowhead size factor      
+     513           2           1           2           2           1
+           
+           
+      17  Scale arrowheads how?      
+      12  Number of vectors in X     
+      13  Number of vectors in Y     
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       2    24    52 ----- DEF  DEF     0 DEF  DEF 
+     501           This is text for vector data name         
+     505        Controls whether vectors are plotted         
+     506          Size factor for vector lengths             
+     510         Log or linear scale for vector length       
+     507          Size factor for vector arrow heads         
+     513     Uniform arrow heads or scale to velocity?       
+     508        Controls vector density in X-direction       
+     509       Controls vector density in Y-direction        
+     601              Exit the form and keep changes         
+     602                  Get help on this form              
+     603           Exit form without keeping changes         
+[window]
+      54      24
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

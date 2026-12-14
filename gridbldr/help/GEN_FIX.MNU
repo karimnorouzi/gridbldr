@@ -1,0 +1,40 @@
+
+FIXING GRID BOUNDARY NODES
+
+This menu which allows you to interactively eliminate boundary nodes which
+are too close together.  This often occurs when making a cut or when
+importing digitized boundary data.  When you enter this menu, the shortest
+boundary segment in the grid is found, and the two nodes at the ends of
+the segment are coloured, one blue and one yellow.
+
+The Gen_edit Fix menu options are described below:
+
+INFO:  For the blue and yellow nodes, show the node number, X- and
+Y-coordinate and the distance separating them.  Press any key to remove
+the window.
+
+---------------------------------------------------------------------------
+BLUE: Keep the blue node and delete the yellow node.
+
+---------------------------------------------------------------------------
+YELLOW: Keep the yellow node and delete the blue node.
+
+---------------------------------------------------------------------------
+AVERAGE: Create a new node halfway between the blue and yellow nodes and
+delete the blue and yellow nodes.
+
+---------------------------------------------------------------------------
+SKIP: Leave the blue and yellow nodes as they are.
+
+---------------------------------------------------------------------------
+ZOOM: Zoom in on the region around the blue and yellow nodes.  This
+happens automatically.  You do not have to zoom in using the mouse.
+
+---------------------------------------------------------------------------
+UNDO: Restore the boundaries as they were prior to the last fix.
+
+Once you choose deal with this segment, the next shortest segment will be
+found and the process is repeated.  You can cycle through all the boundary
+segments or press \esc\ at any time to return to the {\sf Gen\_Edit} menu.
+
+*** End of file ***

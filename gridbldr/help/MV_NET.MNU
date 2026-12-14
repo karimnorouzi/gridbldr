@@ -1,0 +1,21 @@
+
+MOVING THE FLOW NET TITLES
+
+The flow net titles are made up of the first and second function title
+lines. This menu allows you to move the titles individually or together.
+
+---------------------------------------------------------------------------
+
+ALL - This option allows you to move the titles using the mouse.
+
+---------------------------------------------------------------------------
+
+FIRST - This option allows you to move the first function title line using
+the mouse.  You can only access this option if the plot flag is set for
+the first title line.
+
+---------------------------------------------------------------------------
+
+SECOND - As above for the first function title line.
+
+*** End of file ***

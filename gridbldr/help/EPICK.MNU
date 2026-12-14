@@ -1,0 +1,83 @@
+
+PICKING ELEMENTS
+
+This menu offers various options for setting the 'chosen' status of the
+elements in the grid.  Initially, all elements will be chosen, as
+indicated by a yellow filled circle at the element centroid.  Unchosen
+elements have grey filled circles.
+
+You can use these options in any order and as many times as you desire.
+When defining a region such as a rectangle whose elements are to be
+affected, only those elements whose centroid falls within the region will
+be affected.
+
+The way the elements are affected (i.e. chosen, not chosen or toggled) is
+determined by the pick mode currently in effect, which is set by the
+option Tools/Pick mode.
+
+The Edit/Element/Pick menu options are described below:
+
+---------------------------------------------------------------------------
+Flip: This option reverses the current state of chosen elements (i.e.
+mirror image of original chosen element distribution).
+
+---------------------------------------------------------------------------
+Off: This option turns off all chosen elements.
+
+NOTE: Using Off and Flip in succession turns on all chosen elements.
+
+---------------------------------------------------------------------------
+Element: This option allows you to pick individual elements using the
+mouse.
+
+---------------------------------------------------------------------------
+Rectangle: This option allows you to pick a rectangular region of elements
+using the mouse.
+
+---------------------------------------------------------------------------
+Polygon: This option allows you to pick a multi-sided region of elements
+using the mouse.
+
+---------------------------------------------------------------------------
+Circle: This option allows you to pick a circular region of elements using
+the mouse.
+
+---------------------------------------------------------------------------
+Area: This option allows you to pick an area (as defined for irregular
+grids at grid generation time) of elements using the mouse.  You may find
+it helpful to draw the area boundaries with the Tool menu Plot Flags
+option first.
+
+---------------------------------------------------------------------------
+Value: This option propmts you for a test value and then picks elements
+based on their current element property value in relation to the test
+value.  A submenu allows you to choose whether to pick elements whose
+element property value is greater than, less than or equal to the test
+value.
+
+---------------------------------------------------------------------------
+Get chosen: This option allows you to read a file containing chosen
+element data.  You can either replace the existing set of chosen elements
+or combine the two sets by using the chosen element in the file to toggle
+the current configuration.
+
+---------------------------------------------------------------------------
+Save chosen: This option allows you to store the current set of chosen
+elements.
+
+---------------------------------------------------------------------------
+Totals: This option calculates the total area of the currently chosen
+elements in user units.  The results are presented in a message window.
+
+---------------------------------------------------------------------------
+Bad: This option picks elements with zero or negative area.
+
+---------------------------------------------------------------------------
+List chosen: This option prompts for a file name and then writes the list
+of currently chosen node numbers to the file in ascii format.
+
+---------------------------------------------------------------------------
+If = nprop:  This option prompts for a test value and picks elements if
+all 3 nodes have that as their current nodal property value.
+
+ *** End of file ***

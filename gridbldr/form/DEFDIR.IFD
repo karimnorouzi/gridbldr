@@ -1,0 +1,25 @@
+IFD1   ( 3/Jul/1996 02:35:42)
+[fields]
+       1     2     1    48 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506     3     3    46 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     601     9     5     6 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     602    22     5     6 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     603    35     5     6 BU ----- BLA  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1            Change Directory Input Box           
+     506                                               
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       2     7    48 ----- DEF  DEF     0 DEF  DEF 
+     506           Enter directory name here             
+     601          Exit the form and keep changes         
+     602              Get help on this form              
+     603       Exit form without keeping changes         
+[window]
+      50       7
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

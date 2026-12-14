@@ -1,0 +1,19 @@
+GENERATING A RECTANGULAR GRID
+
+This input box allows you to enter the parameters necessary to generate a
+rectangular grid.
+
+This is the simplest grid generating option available.  Simply enter the
+desired minimum and maximum values for the X and Y axes and the desired
+number of nodes along each axis. Although you can enter up to 999 nodes
+along each axis, be aware that it can take a long time to generate and
+manipulate a grid with more than a few tens of thousands of nodes.
+
+These lengths are dimensionless and could represent any unit of measure
+(eg. feet, metres etc.). Once you enter these values, the screen will be
+cleared and a set of axes and a rectangular grid will be drawn.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

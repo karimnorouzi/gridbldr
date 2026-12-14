@@ -1,0 +1,37 @@
+
+CHANGING THE VECTOR PLOT PARAMETERS
+
+This I/O box allows you to change the parameters which affect how element
+vectors are plotted.
+
+The range of vector magnitudes is shown immediately under the box title.
+
+The vector data name (stored with the data and used as part of the
+reference vector label) is shown next, and can be modified. It can be up
+to 50 characters long.
+
+The first section of the I/O box contains parameters which affect how the
+individual element vectors and arrowheads are plotted.  Linear scaling is
+the default in which the plotted vector length is a direct function of
+vector magnitude.  Log scaling cause plotted vector length to be a
+function of the base 10 log of the vector magnitude.  Log scaling tends to
+homogenize the vector lengths and can be useful in showing groundwater
+flow direction when the vector magnitudes vary over a large range. You can
+scale the arrowheads by velocity (ie. plotted arrowhead size is a function
+of vector magnitude) or make them uniform. Uniform scaling is again useful
+in showing groundwater flow direction when the vector magnitudes vary over
+a large range. The number of vectors in X and Y define a grid which
+controls the density of plotted vectors. At each grid point, the element
+in which it lies is determined, and the vector is drawn at the element
+centroid.
+
+The rest of the I/O box parameters affect the reference vector, which, as
+the name implies, is used for reference when determining a vector's
+magnitude given it's length. The reference vector value is used to
+determine the length of the plotted vector according to the current
+scaling parameters as defined above, and to label the reference vector.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

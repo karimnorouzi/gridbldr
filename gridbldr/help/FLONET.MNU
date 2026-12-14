@@ -1,0 +1,27 @@
+
+FLONET MENU
+
+The options in this menu allow you to produce a plot of a groundwater flow
+net using head and streamfunction solutions obtained from a separate flow
+model.  It was designed to be used with the FLOW2D 2D groundwater flow
+model, but could be useful for other similar models.
+
+The Edit/Node/Flonet menu options are described below:
+
+GET: This option allows you to choose two nodal property files.  After the
+first file is read, the I/O box which allows you to enter the contouring
+parameters appears.  This procedure is repeated for the second file. Once
+this is complete the property values will be contoured on the screen, with
+solid lines for the first set and dotted lines for the second set.
+
+---------------------------------------------------------------------------
+
+MODIFY: This option allows you to change the contouring parameters for
+each file.
+
+---------------------------------------------------------------------------
+
+MOVE TITLES: This option allows you to move the flonet titles individually
+or as a group.
+
+*** End of file ***

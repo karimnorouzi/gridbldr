@@ -1,0 +1,34 @@
+
+CHANGING THE COLOUR PALETTE
+
+This menu can be used to modify which part of the colour palette is used
+to do colour fills.  Colour fills are used for showing node and element
+property values and for drawing colour-filled contours.
+
+The screen is redrawn when you enter this menu.  The complete colour
+palette is shown as an array of coloured, numbered boxes.  The number of
+colours displayed depends on the current graphics mode, but is usually 16
+or 256.  On the right side is a vertical bar which shows the current
+portion of the palette which is being used to do colour fills.  At the
+bottom of the bar is the colour number of the first colour in the palette
+and at the top is the colour number of the last colour.
+
+The following options modify which portion of the colour palette is used:
+
+---------------------------------------------------------------------------
+Manual: Specify the palette start and end colour numbers manually.
+
+---------------------------------------------------------------------------
+Reverse: Reverses the start and end numbers of the current palette.
+
+---------------------------------------------------------------------------
+Greyscale: Set the palette start and end numbers to corresponds to the
+greyscale portion of the default palette. If you load a custom palette
+these numbers may no longer be meaningful.
+
+---------------------------------------------------------------------------
+Tecplot .MAP: Reads colour palette information which is in Tecplot's
+colourmap format. These files can be produced by Tecplot. There are a few
+samples palettes in the CMAPS directory.
+
+*** End of file ***

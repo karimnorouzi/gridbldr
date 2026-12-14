@@ -1,0 +1,10 @@
+
+CONTROL POINT INPUT
+
+This I/O box will be repeated for each control point.  The control point
+defines a vertical line at a specific x-coordinate, for which we specify a
+base elevation and top elevation for each layer.  The element length
+determines how many elements will be generated horizontally between this
+control point and the next.
+
+*** End of file ***

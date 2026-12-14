@@ -1,0 +1,35 @@
+
+MODIFYING THE CONTOURING PARAMETERS
+
+This I/O box allows you to change the way the node or element property
+values are contoured. The range (minimum and maximum values) of the
+current property value data are shown at the top of the I/O box.  The
+value for the number of intervals is determined from the contouring
+parameters.
+
+You can enter values in the Contour from, to and by input fields. Default
+values, computed from the data range, are usually shown when you first
+enter the I/O box, but can be regenerated if necessary using the 'Default
+contours' button.
+
+If the range is very small or very large, the default format may not be
+appropriate, and the 'Format for I/O box values' menu can be used to
+change the numeric format of the function range and contouring parameters
+presented in the I/O box.  Once you choose a new format, click the mouse
+in any input field to update the display.  The new format will be
+maintained until you re-start the program, at which time it will be
+re-initialized to the default format.
+
+By default, contour lines are drawn and colour fills are not.  In this
+case, contour lines are shaded according to value.  If colour fills are
+turned on, contour lines are drawn in white.
+
+The remainder of the I/O box controls the contour label and colour bar
+plot options. The number of contour labels is independent of the contour
+increment, but they start and end at the contour minimum and maximum
+respectively.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

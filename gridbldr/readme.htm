@@ -1,0 +1,209 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>Manual is up</title>
+</head>
+
+<body>
+
+<h1>GRID BUILDER Installation Notes</h1>
+<h2>Contents</h2>
+<ul>
+  <li><a href="#Introduction">Introduction</a></li>
+  <li><a href="#Known Limitatons">Known Limitations</a></li>
+  <li><a href="#Window's PC's">Windows PC's</a></li>
+  <li><a href="#Documentation">Documentation</a></li>
+  <li><a href="docs/readme/version_history.htm">Version History</a></li>
+  <li><a href="#Uninstalling FRAC3DVS">Uninstalling GRID BUILDER</a></li>
+  <li><a href="#Support">Support</a></li>
+</ul>
+<h2><a name="Introduction">Introduction</a></h2>
+<p>This document provides you with guidance in the initial installation and
+execution of the GRID BUILDER program on your Windows-based PC.&nbsp; For detailed instructions on
+generating finite-element meshes you should refer to the GRID BUILDER
+User's Guide described in the <a href="#Documentation">documentation</a>
+section.&nbsp;</p>
+<h2><a name="Known Limitatons">Known Limitations</a></h2>
+<p>The following list describes known limitations of the current GRID BUILDER
+installation programs and documentation.&nbsp; If you become aware of any we
+haven't listed please <a href="mailto:mclaren@uwaterloo.ca">contact us</a>.</p>
+<ol>
+  <li>Various grid array sizes, as reported by Tool Info menu option.</li>
+</ol>
+<h2><a name="Window's PC's">Window's PC's</a></h2>
+<p>By default, the installation program copies the executable, FORTRAN source,
+example data and PDF-formatted documentation files into the
+directory tree located at C:\Program_Files\gridbldr</p>
+<p> The supplied executable programs&nbsp; have been compiled and run using
+Compaq Visual Fortran Version 6.6 on a variety of Microsoft Windows based PC's.&nbsp;&nbsp; System
+requirements are somewhat problem dependent but a good initial start would be:</p>
+<ul>
+  <li>Pentium III or IV processor, &gt; 800 Hertz, the faster the better</li>
+  <li>512 Megabytes(Mb) or more of RAM memory&nbsp;</li>
+  <li>a fast display adapter and a large colour monitor&nbsp;</li>
+  <li>several gigabytes of hard disk space&nbsp;</li>
+  <li>Microsoft Windows 2000 Professional operating system recommended but Win
+    9x, XP or NT are acceptable.</li>
+  <li>Although source is supplied the Interacter graphics library is required
+  for compilation by the user. </li>
+</ul>
+<p>
+It also adds the following 2 lines to the autoexec.bat file:</p>
+<ul>
+  <li>[gridbldr]</li>
+  <li>set PATH=%PATH%;C:\Program_Files\GridBldr</li>
+  <li>set gbdir=C:\Program_Files\GridBldr<br>
+&nbsp;</li>
+</ul>
+<p>
+The second line adds
+the directory path to the
+default search path so that the executables can be run
+from within any subdirectory.&nbsp; The third sets up a variable used by GRID
+BUILDER.&nbsp;&nbsp;</p>
+<p>If this is the first time you have installed GRID BUILDER on your computer, you
+will have to re-boot it before these variables will take effect.</p>
+<h3>Running GRID BUILDER</h3>
+<p>The method I prefer is to open a Command Prompt (also known as a DOS
+prompt).&nbsp; Here is an example from a Windows XP platform:&nbsp;</p>
+<p>
+<img border="0" src="docs/readme/command_prompt.jpg" width="668" height="331"></p>
+<p>If the PATH variable has been set properly, you can run an executable by
+typing it's prefix.&nbsp; For example,&nbsp; the executable for GRID BUILDER can be found in the file C:\Program_Files\grdbldr\gb.exe,
+so in order to run it we would type the following at the C:\&gt; prompt:</p>
+<p>&nbsp;&nbsp;&nbsp; gb</p>
+<p>If GRID BUILDER is installed properly, you should now see the following:</p>
+<p><img border="0" src="docs/readme/gb_start.jpg" width="700" height="534"></p>
+<p>
+At this point,&nbsp; you would click OK or press ENTER to proceed with GRID
+BUILDER.&nbsp; See the User's Guide for
+more details.</p>
+<p>If the current colour palette is set to 256 colours or less you will see
+something like this:</p>
+<p>
+<img border="0" src="docs/readme/gb_start_bad_colour.jpg" width="700" height="535"></p>
+<p>There are 2 Microsoft Windows settings which are required. From the desktop, do the following:&nbsp;</p>
+<ol>
+  <li> Launch Start/Settings/Control Panel</li>
+  <li> Double-click Display.</li>
+  <li> From the Settings tab, ensure that the current Colour Palette  is higher than 256 colour mode (usually either High Colour or True
+    Colour)&nbsp;</li>
+  <li>Also ensure that the current Desktop Area is 1200 by 900 or greater.&nbsp;
+    If your display is incapable of this resolution you will have to reduce the
+    size of the GRID BUILDER window by modifying pixelh and pixelv as described below
+    in the Customizing GRID BUILDER section.&nbsp;</li>
+  <li> Choose Ok to close the Display control panel. You may be prompted  to restart your computer for the changes to take effect.&nbsp;</li>
+</ol>
+<p>During installation, the environment variable GBDIR is defined, which contains the path to the directory in which
+GRID BUILDER is
+installed, and which is used by GRID BUILDER&nbsp; to locate certain files.&nbsp; If
+this variable is not set correctly, you will see the following:</p>
+<p>
+<img border="0" src="docs/readme/gb_start_bad_gbdir.jpg" width="700" height="576"></p>
+<p>In this case, check the section <a href="#Window's PC's">Window's PC's&nbsp;</a>
+for information on setting this variable properly.</p>
+<p>
+If you look at the Command Prompt you will see the GRID BUILDER header,
+including the version number and date stamp.</p>
+<p>
+<img border="0" src="docs/readme/command_prompt2.jpg" width="668" height="331"></p>
+<p>&nbsp;</p>
+<p>If the PATH variable is incorrect, you would see something like this:</p>
+<p>
+<img border="0" src="docs/readme/command_prompt_error.jpg" width="668" height="331"></p>
+<p>One way to investigate the contents of the PATH variable is to issue the
+command:</p>
+<p>&nbsp;&nbsp;&nbsp; set</p>
+<p>If it has been set correctly, you should see something like the following:</p>
+<p>
+<img border="0" src="docs/readme/command_prompt_set.jpg" width="668" height="655"></p>
+<p>Note that the variable 'Path' is set to contain the string 'C:\Program_Files\gridbldr'
+and that the variable gbdir is set equal to the string 'C:\Program_Files\gridbldr'.&nbsp;
+If this is not the case, you should first investigate the contents of
+AUTOEXEC.BAT.&nbsp; If that looks correct, you may have to reboot your machine
+for these variables to take effect.</p>
+<p>Some users may prefer to run the executables from an icon on the Windows
+Desktop, start menu or toolbar.&nbsp; In order to do so, you should locate the
+program executables in the directory C:\Program_Files\gridbldr and then create a
+shortcut by right-clicking the mouse on the file (e.g.gb.exe) and then
+choosing Create&nbsp; Shortcut.&nbsp; You can now move the shortcut to the
+desired location. In order to have GRID BUILDER find your data files efficiently you
+may want to
+modify the 'Start in:' directory information..&nbsp;</p>
+<p>
+<img border="0" src="docs/readme/gb_shortcut_properties.jpg" width="376" height="502"></p>
+<p>In this case,&nbsp; we have set it to start up in the GRID BUILDER
+demonstration directory.</p>
+<p>The complete list of executable programs and there functions are given
+below:&nbsp; First the main routines:</p>
+<ul>
+  <li>gb - the program GRID BUILDER</li>
+</ul>
+<p>And the utility programs:</p>
+<ul>
+  <li>dxf2gb - extracts XY-coorinate information from an Autocad DXF formatted
+  file and writes it in GRID BUILDER .DIG or .OVR format.</li>
+  <li>gb_a2b - converts GRID BUILDER data from ASCII to BINARY format.</li>
+</ul>
+<h2><a name="Documentation">Documentation</a></h2>
+<p>In order to view or print the documentation you will need to obtain the
+freeware <a href="http://www.adobe.com/products/acrobat/readstep2.html">Adobe Acrobat
+Reader</a>.&nbsp; Once you have this installed you can view the following PDF
+documents:</p>
+<ul>
+  <li><a href="docs/manual/gridbldr.pdf">GRID BUILDER User's Guide&nbsp;</a></li>
+</ul>
+<h3>Customizing GRID BUILDER</h3>
+<p>In Windows 2000/XP/9x&nbsp; Interacter automatically senses what kind of video adapter and monitor your system has, and will also detect a
+mouse if present.  If you encounter any problems which you feel may be related to these items, please
+<a href="mailto:mclaren@uwaterloo.ca"> contact us</a>.&nbsp;&nbsp;</p>
+<p>Some features of GRID BUILDER can be changed by modifying the Interacter initialization file
+C:\Program_Files\gridbldr\int\interact.ini.  As shipped, the file has the following contents:&nbsp;</p>
+<ol>
+  <li>REM 2004.09.09.GridBldr.5.55 </li>
+  <li>charset=C:\Program_Files\GridBldr\int\charsets\standard.chr </li>
+  <li>printer=31 </li>
+  <li>rem plname=lpt1 </li>
+  <li>pixelh=1200 </li>
+  <li>pixelv=900 </li>
+</ol>
+<p>The contents of the first line will depend on the current&nbsp; version
+number and build date of the software.</p>
+<p>The path shown in the second line would be different if you installed the program somewhere other than in the default directory.  The
+variable charset defines the character set used by GRID BUILDER for on-screen and plotted output.  You can substitute any valid character set file for standard.chr.  Look in the directory C:\Program_Files\gridbldr\int\charsets for other
+files which have the .chr extension.</p>
+<p>The variables pixelh and pixelv define the width and height of the GRID
+BUILDER graphics window in pixels.  You can increase or
+decrease these values but always keep the same ratio.&nbsp;</p>
+<p>The last two lines in the file are only of interest if you plan to send hardcopy output directly to an HP-GL plotter or
+Postscript compatible printer using the GRID BUILDERmenu option {Plot Hardcopy
+Plotter}.&nbsp;&nbsp; The variable printer defines the default graphics hardcopy output
+device, in this  case an HP Laserjet 4000.  For a list of equivalent printer device numbers see the file
+C:\Program_Files\gridbldr\int\printers.txt.&nbsp;</p>
+<p>The parameter plname specifies the port to which a plotter or printer is connected
+(e.g. lpt1). In the example, this statement is commented out.  In this case, the output is written to a default file
+interact.plt, which can be copied to the appropriate port with a command of the form:&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp; copy interact.plt lpt1</p>
+<p>If the file is binary (eg. raster format) remember to append /b to the command given above.  If you want to send files directly to the port,
+uncomment the plname line in the interact.ini file.&nbsp;</p>
+<h2><a name="Uninstalling FRAC3DVS">Uninstalling GRID BUILDER</a></h2>
+<p>The GRID BUILDER software and entries in c:\autoexec.bat&nbsp; can be completely
+removed from your computer by running the program C:\Program_Files\gridbldr\Uninstall.exe.</p>
+<p>The installation program does not make any modifications to the
+Windows registry.</p>
+<p>&nbsp;</p>
+<h2><a name="Support">Support&nbsp;</a></h2>
+<p>If you require assistance please contact&nbsp;&nbsp;&nbsp;&nbsp;</p>
+<ul>
+  <li>&nbsp;Rob McLaren</li>
+  <li>&nbsp;Phone: (519) 888-4567 extension 225</li>
+  <li>&nbsp;FAX:  (519) 746-7484&nbsp;</li>
+  <li>&nbsp;E-mail: <a href="mailto:mclaren@sciborg.uwaterloo.ca"> mclaren@uwaterloo.ca</a></li>
+</ul>
+
+</body>
+
+</html>

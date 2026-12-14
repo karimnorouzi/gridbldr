@@ -1,0 +1,47 @@
+
+EDIT MENU
+
+Once a grid has been generated, any changes you wish to make to it are
+done through the Edit menu.  Each of the options described below lead to a
+submenu of available options.
+
+The Edit menu options are:
+
+---------------------------------------------------------------------------
+Node:  Modify node-related data such as property values, location,
+numbering, appearance etc.
+
+---------------------------------------------------------------------------
+Element: Modify element-related data such as property values, refinement,
+appearance etc.
+
+---------------------------------------------------------------------------
+Segment: Pick segments and get information about segments.
+
+--------------------------------------------------------------------------
+Boundary: Modify boundary condition data such as node type, value,
+appearance etc.
+
+---------------------------------------------------------------------------
+Field Data: Create or read an existing set of field data and then edit it
+as necessary.  You can also find the best-fit semvariograms for use in
+kriging.  Note that this option is also accessible from within the Krige
+options in the Edit/Node and Edit/Element submenus.
+
+--------------------------------------------------------------------------
+Overlays: Activate overlays, change their colour, get information about
+them etc.
+
+--------------------------------------------------------------------------
+Raster: Read raster data, interpolate node and element properties from it
+etc.
+
+--------------------------------------------------------------------------
+Hydrographs: Choose sets of linked nodes to save as hydrograph locations
+for the third-party program HydroGeoSphere.
+
+--------------------------------------------------------------------------
+Wells: Read files of well information and apply it to the current grid by
+moving nodes and refining around them as necessary.
+
+*** End of file ***

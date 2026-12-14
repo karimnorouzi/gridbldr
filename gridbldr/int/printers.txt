@@ -1,0 +1,1027 @@
+                     I.S.S. Printer Compatibility List
+
+             Copyright Interactive Software Services Ltd 1998
+
+                           Freely distributable
+
+---------------------------------------------------------------------------
+
+The following list describes a wide range of printers and their equivalent
+generic printer type as defined by I.S.S. Ltd. for use with their
+INTERACTER and Winteracter graphics libraries. Also listed is the graphics
+driver number which should be used with that printer and the printer number
+which should be selected if driver number 4 is used (i.e. the HP PCL and
+Epson/IBM 'raster' hardcopy driver). The printer number is also relevant to
+INTERACTER programs which use the IScreenDump routine under DOS, Microsoft
+Windows or X Windows.
+
+Given the length of this list Interactive Software Services cannot
+guarantee the compatibility of any of the listed printers, other than the
+'standard' printer types. The list has been prepared based on published
+specifications and is presented as a 'best guess' basis. We will be
+maintaining this list on a regular basis and will be happy to include any
+additions or corrections notified by users.
+---------------------------------------------------------------------------
+
+**** Agfa ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 9000 Series PS      PostScript                2
+ Compugraphic 400PS  PostScript                2
+ Compugraphic
+ Genics              HP LaserJet +             4                10
+
+**** Amstrad ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ DMP 3000            Amstrad DMP 3000           4                4
+
+**** Apple ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ LaserWriter          PostScript               2
+ LaserWriter 16/600
+ ps                   PostScript               2
+ LaserWriter Select
+ 360                  PostScript               2
+ LaserWriter II NT    PostScript               2
+ LaserWriter II NTX   PostScript               2
+ LaserWriter Plus     PostScript               2
+ LaserWriter Plus     PostScript               2
+ LaserWriter Pro630   HP LaserJet II           4                11
+ or                   PostScript               2
+ Personal
+ LaserWriter 320      PostScript               2
+
+**** Apricot ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Apricot             Laser HP LaserJet +        4               10
+
+**** AST ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ TurboLaser/PS       PostScript                 2
+
+**** Brother ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ HJ-1260             PostScript                 2
+ HJ-631              HP LaserJet II             4               11
+ or                  PostScript                 2
+ HJ-660              HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ HL-10H              HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ HL-10V              HP LaserJet III/4L         4               28
+ HL-1260             HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ HL-630              HP LaserJet II             4               11
+ HL-631              HP LaserJet II             4               11
+ HL-660              HP LaserJet 4/5            4               29
+ HL-6V               HP LaserJet III/4L         4               28
+ HL-760              HP LaserJet 4/5            4               29
+
+**** Bull ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Compuprint 1625     HP LaserJet III/4L         4               28
+
+**** C-Itoh ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ C410(s)             Epson LQ                   4               17
+ C4201(s)            Epson LQ                   4               17
+ C610 II XD          Epson LQ                   4               17
+ C615 II XD          Epson LQ                   4               17
+ C645                Epson LQ                   4               17
+
+**** CalComp ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ CCL600ES            HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ CCL600S             HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ CCL1200ES           HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ ColourMaster
+ 6603XF              PostScript                 2
+ ColourMaster
+ PlusXF              PostScript                 2
+ ColourMaster
+ PlusXFA3            PostScript                 2
+ Techjet Persona     PostScript                 2
+
+**** Canon ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ BJ 10               IBM Proprinter             4               15
+ BJ 10SX             IBM Proprinter             4               15
+ BJ 30               Epson LQ                   4               17
+ or                  IBM Proprinter             4               15
+ BJC 70              IBM Proprinter X24         4               19
+ BJ 200              Epson LQ                   4               17
+ BJ 200EX            Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ BJ 230              Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24         4               19
+ BJ 300              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ BJ 330              Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ BJC 600             Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ BJC 600e            Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ BJC 610             Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ BJC 800             Epson LQ colour (wide)     4               26
+ BJC 820             Epson LQ colour (wide)     4               26
+ BJC 4000            Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ LBP 44              HP LaserJet II             4               11
+ LBP 430W            HP LaserJet II             4               11
+ LBP 460             HP LaserJet II             4               11
+ LBP 1260            HP LaserJet 4/5            4               29
+ LBP 8111R           PostScript                 2
+ LBP 4I              HP LaserJet 4/5            4               29
+
+**** Citizen ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 120D                Epson FX                   4                5
+ ABC Mono            Epson LQ                   4               17
+ ABC Colour          Epson LQ colour            4               25
+ Notebook II         Epson LQ                   4               17
+ Projet IIC          Epson LQ colour            4               25
+ Printiva 600C       Epson LQ colour            4               25
+ Swift 90            Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ Swift 90X           Epson FX (wide)            4                6
+ or                  IBM Proprinter (wide)      4               16
+ Swift 200 Mono      Epson LQ                   4               17
+ Swift 200 Colour    Epson LQ colour            4               25
+ Swift 240           Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ Citizen Swift 240X  Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ Swift 330X          Epson LQ (wide)            4               18
+
+**** Dataproducts ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ LZR-2665            PostScript                 2
+ LZR-888             HP LaserJet 4/5            4               29
+
+**** Digital ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ LN03                LN03 (text only)           4               27
+ LN03+               Tektronix 4014             5
+ LN03R ScriptPrinter PostScript                 2
+ PrintServer 40      PostScript                 2
+
+**** Epson ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ ActionPrinter 2000  Epson FX                   4                5
+ ActionPrinter 2250  Epson FX                   4                5
+ ActionPrinter 2500  Epson FX (wide)            4                6
+ ActionPrinter 3000  Epson LQ                   4               17
+ ActionPrinter 3250  Epson Stylus               4               36
+ ActionPrinter 3260  Epson Stylus colour        4               37
+ ActionPrinter 4000  Epson LQ                   4               17
+ ActionPrinter 4500  Epson LQ (wide)            4               18
+ ActionPrinter 5000  Epson Stylus               4               36
+ ActionPrinter 5000+ Epson Stylus               4               36
+ ActionPrinter 5500  Epson Stylus               4               36
+ ActionPrinter L750  Epson LQ                   4               17
+ ActionPrinter L1000 Epson LQ                   4               17
+ DFX-5000            Epson FX (wide)            4                6
+ DFX-5000+           Epson FX (wide)            4                6
+ DFX-8000            Epson FX (wide)            4                6
+ DLQ-2000            Epson LQ colour (wide)     4               26
+ EPL-3000            HP LaserJet II             4               11
+ EPL-5200+           HP LaserJet III/4L         4               28
+ EPL-5500            HP LaserJet 4/5            4               29
+ EPL-5500/PS         HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ EPL-6000            HP LaserJet +              4               10
+ EPL-9000            HP LaserJet 4/5            4               29
+ EPL-9000/PS         HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ EX-800              Epson FX                   4                5
+ EX-1000             Epson FX (wide)            4                6
+ FX-80               Epson FX                   4                5
+ FX-80+              Epson FX                   4                5
+ FX-85               Epson FX                   4                5
+ FX-86e              Epson FX                   4                5
+ FX-100              Epson FX (wide)            4                6
+ FX-100+             Epson FX (wide)            4                6
+ FX-185              Epson FX (wide)            4                6
+ FX-286              Epson FX (wide)            4                6
+ FX-286e             Epson FX (wide)            4                6
+ FX-800              Epson FX                   4                5
+ FX-850              Epson FX                   4                5
+ FX-870              Epson FX                   4                5
+ FX-1000             Epson FX (wide)            4                6
+ FX-1050             Epson FX (wide)            4                6
+ FX-1170             Epson FX (wide)            4                6
+ FX-2170             Epson FX (wide)            4                6
+ GQ-3500             HP LaserJet +              4               10
+ HS-80               Epson FX                   4                5
+ IX-800              Epson FX                   4                5
+ JX-80               Epson JX colour            4               23
+ LQ-100              Epson Stylus               4               36
+ LQ-150              Epson Stylus colour        4               37
+ LQ-200              Epson LQ                   4               17
+ LQ-300              Epson Stylus colour        4               37
+ LQ-400              Epson LQ                   4               17
+ LQ-450              Epson LQ                   4               17
+ LQ-500              Epson LQ                   4               17
+ LQ-510              Epson LQ                   4               17
+ LQ-550              Epson LQ                   4               17
+ LQ-570              Epson Stylus               4               36
+ LQ-570+             Epson Stylus               4               36
+ LQ-800              Epson LQ                   4               17
+ LQ-850              Epson LQ                   4               17
+ LQ-850+             Epson LQ                   4               17
+ LQ-860              Epson LQ colour            4               25
+ LQ-860+             Epson LQ colour            4               25
+ LQ-870              Epson Stylus               4               36
+ LQ-950              Epson LQ                   4               17
+ LQ-1000             Epson LQ (wide)            4               18
+ LQ-1010             Epson LQ (wide)            4               18
+ LQ-1050             Epson LQ (wide)            4               18
+ LQ-1050+            Epson LQ (wide)            4               18
+ LQ-1060             Epson LQ colour (wide)     4               26
+ LQ-1060+            Epson LQ colour (wide)     4               26
+ LQ-1070             Epson Stylus               4               36
+ LQ-1070+            Epson Stylus               4               36
+ LQ-1170             Epson Stylus               4               36
+ LQ-1500             Epson LQ (wide)            4               18
+ LQ-2170             Epson LQ (wide)            4               18
+ LQ-2500             Epson LQ colour (wide)     4               26
+ LQ-2500+            Epson LQ colour (wide)     4               26
+ LQ-2550             Epson LQ colour (wide)     4               26
+ LX-80               Epson FX                   4                5
+ LX-86               Epson FX                   4                5
+ LX-100              Epson FX                   4                5
+ LX-300              Epson JX colour            4               23
+ LX-400              Epson FX                   4                5
+ LX-800              Epson FX                   4                5
+ LX-810              Epson FX                   4                5
+ LX-850              Epson FX                   4                5
+ LX-1050             Epson FX (wide)            4                6
+ LX-1050+            Epson FX (wide)            4                6
+ MX-80 type II       Epson MX                   4                7
+ MX-80 F/T type II   Epson MX                   4                7
+ MX-80 type III      Epson MX                   4                7
+ MX-80 F/T type III  Epson MX                   4                7
+ MX-82               Epson MX                   4                7
+ MX-100              Epson MX (wide)            4                8
+ MX-100 type III     Epson MX (wide)            4                8
+ SQ-850              Epson LQ                   4               17
+ SQ-870              Epson Stylus               4               36
+ SQ-1170             Epson LQ                   4               36
+ SQ-1500             Epson LQ                   4               17
+ SQ-2000             Epson LQ (wide)            4               18
+ SQ-2500             Epson LQ                   4               17
+ SQ-2550             Epson LQ (wide)            4               18
+ Stylus 300          Epson Stylus               4               36
+ Stylus 400          Epson Stylus colour        4               37
+ Stylus 600          Epson Stylus colour        4               37
+ Stylus 800          Epson Stylus               4               36
+ Stylus 800+         Epson Stylus colour        4               37
+ Stylus 820          Epson Stylus               4               36
+ Stylus 1000         Epson Stylus               4               36
+ or                  IBM Proprinter X24 (wide)  4               20
+ Stylus 1500         Epson FX (wide)            4                6
+ or                  IBM Proprinter X24 (wide)  4               20
+ Stylus Colour       Epson Stylus colour        4               37
+ Stylus Colour II    Epson Stylus colour        4               37
+ Stylus Colour IIs   Epson Stylus colour        4               37
+ Stylus Colour Pro   Epson Stylus colour        4               37
+ Stylus Colour ProXL Epson Stylus colour        4               37
+ TLQ-4800            Epson LQ (wide)            4               18
+ TSQ-4800            Epson LQ (wide)            4               18
+
+**** Facit ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ D640                Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ D960                Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ E440                Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ E540                Epson JX colour            4               23
+ or                  IBM Proprinter             4               15
+ E550                Epson JX colour            4               23
+ or                  IBM Proprinter             4               15
+ E560                Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ E570                Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ E620                Epson JX colour            4               23
+ or                  IBM Proprinter             4               15
+ E630                Epson JX colour            4               23
+ or                  IBM Proprinter             4               15
+ E670                Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ E770                Epson JX colour            4               23
+ E870                Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ E950                Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ G7650               Epson JX colour            4               23
+ or                  IBM Proprinter             4               15
+ P8086               HP LaserJet III/4L         4               28
+
+**** Fujitsu ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ VM4                 HP LaserJet III/4L         4               28
+
+**** Genicom ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 1220                Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ 3840 EP             Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ 4810                Epson FX                   4                5
+ 4840                Epson FX                   4                5
+ 7040 EC             HP LaserJet III/4L         4               28
+ 7080 RP             HP LaserJet 4/5            4               29
+ 7150 EC             HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ 7170 EC            HP LaserJet III/4L          4               28
+ or                 PostScript                  2
+
+**** GPC ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Spectra Star DS     PostScript                 2
+ Spectra Star GLX    PostScript                 2
+ Spectra Star GTX    PostScript                 2
+
+**** Hewlett Packard ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Color LaserJet      HP Color LaserJet          4               35
+ DeskJet             HP DeskJet/DeskJet +       4               10
+ DeskJet Plus        HP DeskJet/DeskJet +       4               14
+ DeskJet portable    HP DeskJet 310/500/510/520 4               22
+ DeskJet 310 mono    HP DeskJet 310/500/510/520 4               22
+ DeskJet 310 colour  HP DeskJet 500C            4               21
+ DeskJet 320 mono    HP DeskJet 310/500/510/520 4               22
+ DeskJet 320 colour  HP DeskJet 500C            4               21
+ DeskJet 340 mono    HP DeskJet 310/500/510/520 4               22
+ DeskJet 340 colour  HP DeskJet 500C            4               21
+ DeskJet 400         HP DeskJet 310/500/510/520 4               22
+ DeskJet 500         HP DeskJet 310/500/510/520 4               22
+ DeskJet 500C        HP DeskJet 500C            4               21
+ DeskJet 510         HP DeskJet 310/500/510/520 4               22
+ DeskJet 520         HP DeskJet 310/500/510/520 4               22
+ DeskJet 540 mono    HP DeskJet 540 mono        4               33
+ DeskJet 540 colour  HP DeskJet 540 colour      4               34
+ DeskJet 550C        HP DeskJet 550C/560C       4               31
+ DeskJet 560C        HP DeskJet 550C/560C       4               31
+ DeskJet 600 mono    HP DeskJet 310/500/510/520 4               22
+ DeskJet 600 colour  HP DeskJet 550C/560C       4               31
+ DeskJet 660C        HP DeskJet 550C/560C       4               31
+ DeskJet 670C        HP DeskJet 550C/560C       4               31
+ DeskJet 690C+       HP DeskJet 550C/560C       4               31
+ DeskJet 850C        HP DeskJet 550C/560C       4               31
+ DeskJet 890C        HP DeskJet 550C/560C       4               31
+ DeskJet 1200C       HP DeskJet 1200C/1600C     4               32
+ DeskJet 1600C       HP DeskJet 1200C/1600C     4               32
+ DeskJet 1600CM      HP DeskJet 1200C/1600C     4               32
+ or                  PostScript                 2
+ LaserJet Plus       HP LaserJet +              4               10
+ LaserJet 2000       HP LaserJet +              4               10
+ LaserJet II         HP LaserJet II             4               11
+ LaserJet IID        HP LaserJet II             4               11
+ LaserJet IIP        HP LaserJet II             4               11
+ LaserJet III        HP LaserJet III/4L         4               28
+ LaserJet IIID       HP LaserJet III/4L         4               28
+ LaserJet IIISi      HP LaserJet III/4L         4               28
+ LaserJet IIIP       HP LaserJet III/4L         4               28
+ LaserJet 4          HP LaserJet 4/5            4               29
+ LaserJet 4M         HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ LaserJet 4Si        HP LaserJet 4/5            4               29
+ LaserJet 4SiMx      HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ LaserJet 4L         HP LaserJet III/4L         4               28
+ LaserJet 4ML        HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ LaserJet 4P         HP LaserJet 4/5            4               29
+ LaserJet 4MP        HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ LaserJet 4 Plus     HP LaserJet 4/5            4               29
+ LaserJet 4M Plus    HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ LaserJet 4V         HP LaserJet 4/5            4               29
+ LaserJet 4MV        HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ LaserJet 4000       HP LaserJet 4/5            4               29
+ LaserJet 5P         HP LaserJet 4/5            4               29
+ LaserJet 5MP        HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ LaserJet 5L         HP LaserJet 4/5            4               29
+ LaserJet 5Si        HP LaserJet 4/5            4               29
+ LaserJet 5Si/Mx     HP LaserJet 4/5            4               29
+ LaserJet 6P         HP LaserJet 4/5            4               29
+ LaserJet 6L         HP LaserJet 4/5            4               29
+ OfficeJet LX        HP LaserJet II             4               11
+ PaintJet            HP PaintJet                4               13
+ PaintJet XL         HP PaintJet                4               13
+ PaintJet XL 300     HP PaintJet XL 300         4               30
+
+**** IBM ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Graphics            IBM Graphics               4                2
+ Graphics/wide       IBM Graphics (wide)        4               12
+ Personal Page
+   Printer II-30     PostScript                 2
+ Personal Page
+   Printer II-31     PostScript                 2
+ Personal
+   Pageprinter       PostScript                 2
+ Proprinter          IBM Proprinter             4               15
+ Proprinter II       IBM Proprinter             4               15
+ Proprinter III      IBM Proprinter             4               15
+ Proprinter X24      IBM Proprinter X24         4               19
+ Proprinter X24/wide IBM Proprinter X24 (wide)  4               20
+ Proprinter X24e     IBM Proprinter X24         4               19
+ Proprinter XL       IBM Proprinter             4               15
+ Proprinter XL II    IBM Proprinter             4               15
+ Proprinter XL24     IBM Proprinter X24         4               19
+ Proprinter XL24e    IBM Proprinter X24         4               19
+ Proprinter/wide     IBM Proprinter (wide)      4               16
+
+**** Ingrex ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Elite 600           PostScript                 2
+
+**** Integrex ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Colourjet Classic   HP DeskJet 550C/560C       4               31
+ Colourjet Master    HP DeskJet 550C/560C       4               31
+
+**** Kentek ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ K3/K4               HP LaserJet III/4L         4               28
+ K30/K30D            HP LaserJet III/4L         4               28
+
+**** Kodak ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ ColorEase PS        PostScript                 2
+
+**** Kyocera ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ F-Series (USA)      HP LaserJet +              4               10
+ FS 400              HP LaserJet III/4L         4               28
+ FS 1500             HP LaserJet III/4L         4               28
+ FS 1550             HP LaserJet III/4L         4               28
+ FS 1600             HP LaserJet 4/5            4               29
+ FS 3400             HP LaserJet III/4L         4               28
+ FS 3500             HP LaserJet II             4               11
+ FS 3600             HP LaserJet 4/5            4               29
+ FS 6500             HP LaserJet 4/5            4               29
+
+**** Lexmark ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Series II 2380 Plus Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ Series II 2381 Plus Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ Series II 2390 Plus Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ Series II 3291 Plus Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ 4039 10R            HP LaserJet II             4               11
+ 4226                Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ Optra R             HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ Optra R+            HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ Optra RtL+          HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ Optra Lx+           HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ Optra Lxi+          HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ Optra C             HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ Optra C Pro         HP LaserJet 4/5            4               29
+ or                  PostScript                 2 
+ Jetprinter 4079+    PostScript                 2
+ ValueWriter 300     HP LaserJet III/4L         4               28
+ ValueWriter 600     HP LaserJet III/4L         4               28
+ WinWriter 400       HP LaserJet III/4L         4               28
+
+**** Linotronic ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 200/230             PostScript                 2
+ 330                 PostScript                 2
+ 530                 PostScript                 2
+
+**** Mannesmann Tally ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ MT 83               Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MT 84               Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MT 135              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MT 15x/24           Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MT 15x/9            Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ MT 350              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MT 360              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MT 645              Epson FX                   4                5
+ MT 691              Epson FX                   4                5
+ MT 730              HP LaserJet II             4               11
+ MT 2016             Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MT T7018            HP DeskJet/+               4               10
+ MT T7040            HP DeskJet 310/500/510/520 4               22
+ MT T9005            HP LaserJet II             4               11
+ MT T9005 Plus       HP LaserJet III/4L         4               28
+ MT T9005 PS         HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ MT T9008            HP LaserJet III/4L         4               28
+ MT T9017            HP LaserJet III/4L         4               28
+ MobileWriterPS      HP LaserJet II             4               11
+ or                  PostScript                 2
+
+**** Minolta ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ SP1000               HP LaserJet III/4L        4               28
+ SP1500 WinLaser      HP LaserJet III/4L        4               28
+ SP3000               HP LaserJet III/4L        4               28
+ SP3500               HP LaserJet III/4L        4               28
+
+**** Mitsubishi ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Diamond Colour 86600  PostScript               2
+ Diamondscript S3600PS PostScript               2
+ G210 PS             PostScript                 2
+ G230 PS             PostScript                 2
+ G370 PS             PostScript                 2
+ G6710 PS            PostScript                 2
+
+**** NEC ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Colormate PS/40     PostScript                 2
+ Pinwriter P2Q       Epson LQ                   4               17
+ Pinwriter P2X       Epson LQ                   4               17
+ Pinwriter P3Q       Epson LQ                   4               17
+ Pinwriter 62        Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ Pinwriter 72        Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ Silentwriter 5102P  HP LaserJet III/4L         4               28
+                     or PostScript              2
+ Silentwriter
+   LC 860 Plus       HP LaserJet +              4               10
+ Silentwriter LC890  PostScript                 2
+ Silentwriter
+   LC890XL           PostScript                 2
+ SuperScript
+   610 Plus          HP LaserJet 4/5            4               29
+ SuperScript 660     HP LaserJet 4/5            4               29
+ SuperScript 660i    HP LaserJet 4/5            4               29
+ SuperScript
+   Colour 3000       HP LaserJet 4/5            4               29
+
+**** OCE ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 6200                HP LaserJet II             4               11
+ or                  PostScript                 2
+ 6470                HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ 6490                HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ 6625                HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ 6630                HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ 6845                HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+
+**** OCI ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 7825WS              HP DeskJet/+               4               10
+ 7860                HP DeskJet/+               4               10
+ JPR 7820            HP DeskJet 550C/560C       4               31
+ QPR 7840            HP DeskJet/+               4               10
+
+**** OKI ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 1200EX              HP LaserJet III/4L         4               28
+ 410EX               HP LaserJet III/4L         4               28
+ 600EX               HP LaserJet II             4               11
+ 610EX               HP LaserJet III/4L         4               28
+ 810                 HP LaserJet III/4L         4               28
+ 810EX               HP LaserJet III/4L         4               28
+ 870                 HP LaserJet III/4L         4               28
+ ML-280              Epson FX                   4                5
+ or                  IBM Graphics               4                2
+ ML-320              Epson FX                   4                5
+ or                  IBM Graphics               4                2
+ ML-321              Epson FX (wide)            4                6
+ or                  IBM Graphics (wide)        4               12
+ ML-380              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ ML-385              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ ML-386              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ ML-390 FB           Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ ML-395 B            Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ ML-395 C            Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ ML-520              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ ML-521              Epson FX (wide)            4                6
+ or                  IBM Proprinter (wide)      4               16
+ ML-590              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ ML-591              Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ ML-3410             Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ OL-600ex            HP LaserJet II             4               11
+ OL-610ex            HP LaserJet II             4               11
+ OL-810ex            HP LaserJet II             4               11
+ OL-850PS            HP LaserJet II             4               11
+ or                  or PostScript              2               
+ OL-1200ex           HP LaserJet II             4               11
+ OKI OL-2010 Colour  HP LaserJet II             4               11
+ OKIPAGE 6e          Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ OKIPAGE 6ex         Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ LaserLine 6         HP LaserJet +              4               10
+
+**** Olivetti ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ ETV 5000            HP LaserJet +              4               10
+ JP 50               HP LaserJet II             4               11
+ JP 360              HP DeskJet 550C/560C       4               31
+ JP 450              HP DeskJet 550C/560C       4               31
+ PG 108              HP LaserJet +              4               10
+ PG 208 M2           HP LaserJet +              4               10
+ PG 303              PostScript                 2
+ PG 308 HS           HP LaserJet +              4               10
+ PG 308 HS PS        PostScript                 2
+
+**** Panasonic ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ KX-P1081            Panasonic KX-P1081         4                3
+ KX-P1150            Panasonic KX-P1081         4                3
+ KX-P2023            Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ KX-P2124            Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ KX-P2135            Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ KX-P3626            Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ KX-P3696            Epson FX (wide)            4                6
+ KX-P4401            HP LaserJet III/4L         4               28
+ KX-P4430            HP LaserJet III/4L         4               28
+ KX-P4440            HP LaserJet III/4L         4               28
+ KX-P6100            HP LaserJet II             4               11
+ KX-P6150            HP LaserJet II             4               11
+ KX-P6500            HP LaserJet II             4               11
+                                                                
+**** QMS ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Color 1000          PostScript                 2
+ ColorScript 100     PostScript                 2
+ ColorScript 210     PostScript                 2
+ ColorScript 230     HP LaserJet +              4               10
+ or                  PostScript                 2
+ DeskLaser 2000      HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ Magicolor LX        HP LaserJet III/4L         4               28
+ or                  PostScript                 2               
+ Magicolor LX        HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ Magicolor CX        HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ 1060                PostScript                 2
+ 1660                PostScript                 2
+ 1725                HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ 1725 525            HP LaserJet II             4               11
+ or                  PostScript                 2
+ 3825                HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ PS 800              PostScript                 2
+ PS 800 Plus         PostScript                 2
+ PS 810              PostScript                 2
+
+**** QuadLaser ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ QuadLaser I         HP LaserJet +              4               10
+
+**** Rank Xerox ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ 4510(ps)            HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ 4520                HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ 4900                HP LaserJet III/4L         4               28
+
+**** Ricoh ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ LP 1200             HP LaserJet III/4L         4               28
+
+**** Samsung ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ SL 1051A            Epson FX                   4                5
+ SL 1052P            Epson FX                   4                5
+ SP0912              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ SP2412              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ SP2417              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+
+**** Seikosha ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ BP5780 II           Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ BP7800 II           Epson LQ                   4               17
+ LT20                Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ MP5350              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ MP5450              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ SBP10A1             Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ SL150               Epson LQ                   4               17
+ SL210               Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ SL270               Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ SL532               Epson LQ                   4               17
+ SL90 Plus           Epson LQ                   4               17
+ SL96                Epson LQ                   4               17
+ SP1900 Plus         Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ SP2400              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ Speedjet 360        HP LaserJet II             4               11
+
+**** Sharp ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ JX-9460             HP LaserJet II             4               11
+ JX-9460 PostScript  HP LaserJet II             4               11
+ or                  PostScript                 2
+ JX-9660             HP LaserJet III/4L         4               28
+ JX-9660 PostScript  HP LaserJet II             4               28
+ or                  PostScript                 2
+
+**** Shinwa ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ CP80                Shinwa CP80                4                9
+
+**** Star ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ LC-10               Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ LC-10c              Epson JX colour            4               23
+ or                  IBM Proprinter             4               15
+ LC-15               Epson FX (wide)            4                6
+ or                  IBM Proprinter (wide)      4               16
+ LC-90               Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ LC-100              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ LC-100C             Epson JX colour            4               23
+ or                  IBM Proprinter             4               15
+ LC-24-10            Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ LC-24-15            Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ LC-240              Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ LC-240C             Epson LQ colour            4               25
+ or                  IBM Proprinter X24         4               19
+ LS5TT               HP LaserJet III/4L         4               28
+ SJ-144              Epson LQ colour            4               25
+ WinType 4000        HP LaserJet II             4               11
+ XB-24-200           Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ XB-24-250           Epson LQ (wide)            4               18
+ or                  IBM Proprinter X24 (wide)  4               20
+ ZA-200              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ ZA-250              Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+
+**** Tandy ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ LP-1000             HP LaserJet +              4               10
+
+**** Tegra ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Genesis             HP LaserJet +              4               10
+
+**** Tektronix ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ Phaser              HP LaserJet II             4               11
+ or                  PostScript                 2
+
+**** TI ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ microLaser Pro 600  HP LaserJet II             4               11
+ or                  PostScript                 2
+ microWriter         PostScript                 2
+
+**** Toshiba ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ PageLaser12         HP LaserJet +              4               10
+
+**** UniSys ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ AP 1357             Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ AP 1359             Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ AP 1371             Epson FX                   4                5
+ or                  IBM Proprinter             4               15
+ AP 1374             Epson LQ                   4               17
+ or                  IBM Proprinter X24         4               19
+ AP9312 Plus         HP LaserJet 4/5            4               29
+ or                  PostScript                 2
+ AP9316              HP LaserJet III/4L         4               28
+ or                  PostScript                 2
+ UMS 4000 Duplex     HP LaserJet III/4L         4               28
+ UMS 4000 Simplex    HP LaserJet III/4L         4               28
+
+**** Varityper ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ VT-600              PostScript                 2
+
+**** Wang ****
+
+                     INTERACTER            INTERACTER       INTERACTER
+ Printer             Equivalent              Driver           Printer
+ -------             ----------            ----------       ----------
+ LCS15               PostScript                 2
+ LCS15 FontPlus      PostScript                 2
+ LDP8                HP LaserJet +              4               10
+

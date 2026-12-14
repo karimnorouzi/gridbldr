@@ -1,0 +1,66 @@
+
+SOME EXTRA BOUNDARY CONDITION ROUTINES
+
+This menu has some odd options which have been implemented over the years
+for various reasons and which you may find useful.
+
+The menu options are described below:
+
+---------------------------------------------------------------------------
+Head=elev:  For all 1st-type nodes in the mesh, assign the elevation
+(Y-coordinate) as the boundary condition value.
+
+The most obvious use for this is to choose boundary nodes along the top
+surface of the grid, which has been configured to represent the water
+table, and then set their hydraulic head to be equal to the elevation.  It
+was designed to be used with the FLOW2D groundwater flow model, but could
+be useful for other similar models.
+
+---------------------------------------------------------------------------
+Head=func:  For all chosen nodes in the mesh this option makes them
+1st-type nodes and assigns the current nodal property value as the
+boundary condition value.HEAD=ELEV:
+
+---------------------------------------------------------------------------
+Sfunc .SFC:  This option loops around the outer boundary of a grid and
+counts the number of nodes which are bracketed up stream and down by
+1st-type head nodes.  These are considered to be potential 2nd-type stream
+function solution boundary condition nodes.  Any other node is considered
+to be a 1st-type stream function node.
+
+Once the number of each type of node is determined, an ascii boundary
+condition file called 'SFUNC.DAT' is written which contains the node
+number and default value 0.0 for each 1st-type stream function node, and
+the node number and value (calculated by summing the two constant heads on
+either side and dividing by 2) for each 2nd-type node.
+
+This information can be useful in defining a 2nd-type boundary condition
+along a water table boundary, which is 1st-type with respect to the
+hydraulic head solution.  It was designed to be used with the FLOW2D
+groundwater flow model, but could be useful for other similar models.
+
+---------------------------------------------------------------------------
+Ltg3: This option loops around the outer boundary of a grid and searches
+for elements which have both boundary nodes assigned a 3rd-type boundary
+condition.  For each such element, a record is written to an ascii file
+called 'LTG3.DAT' containing the element number, incidences of the two
+nodes forming the boundary segment, the magnitude and sign of the velocity
+vector component normal to the boundary and it's 3rd-type boundary
+condition value.
+
+The current set of element velocity vectors are used when calculating the
+normal component, and it is recommended (although not necessary) that you
+read the set of velocity vectors produced by a related flow solution
+before you choose this option.
+
+It was designed to be produce input for the LTGPLAN quasi-3D groundwater
+transport model using flow velocities from the 2D groundwater flow model
+FLOW2D, but could be useful for other similar models.
+
+---------------------------------------------------------------------------
+Flux leaving: This routine requires that a set of velocity vectors from a
+flow solution are loaded. When executed it computes the flux leaving the
+domain at all element edges that have 3rd-type nodes at each corner and
+writes the results to the file prefix.flux_leaving.bcname.vecname.
+
+*** End of file ***

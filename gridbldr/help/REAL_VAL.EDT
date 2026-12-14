@@ -1,0 +1,16 @@
+
+ENTERING REAL VALUES
+
+This input box allows you to enter real numbers. Some valid examples are;
+
+    1000.75           F format
+    1.00075E+03       E format
+    1000              Decimal optional
+
+If you try to enter an invalid character, such as the letter 'a', you will
+hear a beep.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

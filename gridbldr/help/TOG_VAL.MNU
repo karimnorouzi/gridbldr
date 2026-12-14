@@ -1,0 +1,24 @@
+
+PICKING NODES BY PROPERTY VALUE
+
+This menu allows you to choose individual nodes based on their current
+nodal property values.
+
+The Edit/Node/Pick/Value menu options are described below:
+
+---------------------------------------------------------------------------
+
+GREATER THAN CONSTANT - This option allows you to choose nodes whose
+property values are greater than the constant.
+
+---------------------------------------------------------------------------
+
+LESS THAN CONSTANT - This option allows you to choose nodes whose property
+values are less than the constant.
+
+---------------------------------------------------------------------------
+
+EQUAL TO CONSTANT - This option allows you to choose nodes whose property
+values are equal to the constant.
+
+*** End of file ***

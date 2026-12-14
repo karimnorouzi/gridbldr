@@ -1,0 +1,22 @@
+
+MODIFYING THE BOUNDARY CONDITION PLOT PARAMETERS
+
+This I/O box allows you to change the way the boundary conditions are
+shown on the screen. Different types of boundary conditions are shown by
+plotting nodes as colour-filled circles.  By default, the following colour
+scheme is used:
+
+Blue - 1st-type
+
+Grey - 2nd-type, value zero (default)
+
+Red  - 2nd-type,  value non-zero
+
+Green - 3rd-type
+
+Boundary condition values can be plotted beside each node if desired.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of File ***

@@ -1,0 +1,11 @@
+
+PLOT CONTROL FLAGS
+
+This is a special menu which can be used to set plot control flags. If a
+flag is set for an object, that object will be drawn on the screen. A flag
+is set if the object is tagged with an asterisk in the first column of the
+menu.  To set a flag, position the highlight (bold yellow) at the
+appropriate line and press the F2 special function key.  When you press
+return the plot will be redrawn according to which flags are now set.
+
+*** End of file ***

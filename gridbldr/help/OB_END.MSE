@@ -1,0 +1,24 @@
+
+DEFINING AND CLOSING THE OUTER BOUNDARY
+
+The mouse is now active and waiting for you to define and then close the
+outer boundary. For general purpose help with mouse window interaction you
+are referred to the Main menu option Help.
+
+You only have to define nodes at the end of boundary straight-line
+segments.  For example, a rectangular grid could be defined by clicking at
+the four corners. If required, the program will automatically generate new
+nodes in between during a later step, based on your element target length
+criterion.
+
+The mouse buttons have the following effect:
+
+LEFT: Define a new node at the end of the rubber line. Repeat the
+procedure for the rest of the outer boundary nodes.  Always move
+COUNTERCLOCKWISE around the boundary.
+
+RIGHT: Closes the outer boundary and exits the procedure. A new node will
+be generated and a line will be drawn from this node to the start node. DO
+NOT CLICK THE MOUSE ON TOP OF THE FIRST NODE TO CLOSE THE BOUNDARY. Once
+the boundary has been closed, a new menu will appear which allows you to
+edit the boundary node data.

@@ -1,0 +1,17 @@
+
+PICKING A CIRCULAR REGION OF ELEMENTS
+
+The mouse is now active and waiting for you to define the centre and size
+of a circle. For general purpose help with mouse window interaction you
+are referred to the Main menu option Help.
+
+The mouse buttons have the following effect:
+
+LEFT: Anchors the centre of the circle.  A rubber circle appears which
+follows the mouse cursor. Move the mouse until the circle is the desired
+size and then click the mouse button again to fix it. The elements whose
+centroids are inside the circle will be picked.
+
+RIGHT: Abort the procedure without picking any elements.
+
+*** End of file ***

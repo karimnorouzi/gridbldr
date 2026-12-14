@@ -1,0 +1,23 @@
+
+CLOSEST NODES MENU
+
+These options are used to examine the current pair of closest nodes:
+
+---------------------------------------------------------------------------
+Info: For the blue and yellow nodes, show the node number, X- and
+Y-coordinate and the distance separating them.  Press any key to remove
+the window.
+
+---------------------------------------------------------------------------
+Skip: Move on to the pair of nodes with the next shortest separation
+distance.
+
+---------------------------------------------------------------------------
+Zoom: Zoom in on the region around the blue and yellow nodes.
+
+---------------------------------------------------------------------------
+Relax nodes: Each of the two closest nodes are moved to the centroid of
+the nodes to which they are connected. Nodes lying on a boundary (outer or
+inner) are not moved.
+
+*** End of file ***

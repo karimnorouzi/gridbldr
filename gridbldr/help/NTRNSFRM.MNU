@@ -1,0 +1,70 @@
+
+TRANSFORMING NODE PROPERTY VALUES
+
+This menu allows you to transform the currently chosen set of node
+property values.
+
+The Edit/Node/Transform menu options are described below:
+
+ADD:  When you pick this operator, you will be asked to choose between a
+file or a constant to transform the node property values.
+
+If you choose a constant, you will be prompted to enter it in an I/O box.
+It will then be used, in conjunction with the operator, to transform the
+node property values. For example, if you entered the value 10.0 for the
+constant, this value would be added to the current property value for each
+chosen node. If the property was 5.0 before the transformation, it would
+be 15.0 after.
+
+If you choose a file, you will be asked to choose one from the set
+associated with the current prefix.  In this case, the node property
+values from the file would be added to transform the current property
+values on a node-by-node basis.
+
+--------------------------------------------------------------------------
+
+SUBTRACT:  This works the same way as Add (described above) except the
+current node property values are transformed by subtracting the constant
+or file values.
+
+--------------------------------------------------------------------------
+
+MULTIPLY:  This works the same way as Add (described above) except the
+current node property values are transformed by multiplying them by the
+constant or file values.
+
+--------------------------------------------------------------------------
+
+DIVIDE:  This works the same way as Add (described above) except the
+current node property values are transformed by dividing them by the
+constant or file values.
+
+--------------------------------------------------------------------------
+
+MINIMUM:  This works the same way as Add (described above) except the
+current node property values are transformed by taking the minimum of the
+current value or the constant or file values.
+
+--------------------------------------------------------------------------
+
+MAXIMUM:  This works the same way as Add (described above) except the
+current node property values are transformed by taking the maximum of the
+current value or the constant or file values.
+
+--------------------------------------------------------------------------
+
+ABSOLUTE:  Replaces the current node value by its absolute value.
+
+--------------------------------------------------------------------------
+
+LOG:  Replaces the current node value by the logarithm to the base 10 of
+its value.  If the current value is less than or equal to zero, the value
+will be set to zero.
+
+--------------------------------------------------------------------------
+
+LN:  Replaces the current node value by the logarithm to the base e (ie.
+the natural logarithm) of its value.  If the current value is less than or
+equal to zero, the value will be set to zero.
+
+*** End of File ***

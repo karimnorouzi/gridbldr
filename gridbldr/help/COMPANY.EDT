@@ -1,0 +1,17 @@
+
+CHANGING THE COMPANY NAME
+
+This I/O box allows you to change the company name and how it is plotted.
+The changes made here apply to the current grid and are stored with it
+using the File/Save .GRD menu option.
+
+In order to modify the default company name, you must edit the file called
+GRIDBLDR.CNF in the GRID BUILDER directory.  Once you change it there, the
+default name will appear on all subsequent grids you generate with the
+program. Make sure the edited file is saved in ASCII format (no formatting
+instructions added by word processor).
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of File ***

@@ -1,0 +1,107 @@
+
+EDITING ELEMENT DATA
+
+This menu has several options for examining or manipulating element data.
+
+The Edit/Element menu options are described below:
+
+--------------------------------------------------------------------------
+Info: This option shows information about a chosen element. You have the
+choice of picking elements with the mouse or by entering the element
+number from the keyboard. In each case, a window will appear which shows
+the element number and the grid area number in which it falls, the node
+number and X, Y coordinates of each of the three nodes making up the
+element and the current element property value.
+
+--------------------------------------------------------------------------
+Refine: The chosen elements will be refined.  During a refinement, each
+chosen element (indicated by a yellow filled circle at the element
+centroid in the Edit/Element/Pick submenu) is subdivided into 4 elements
+by placing a node at the centre of each side. An element which has a
+single refined neighbour will end up with one new node and will be
+subdivided into 2 elements.  An element with two refined neighbours will
+end up with two new nodes and will be given a third and subdivided into 4
+elements.
+
+Initially all elements will be chosen.  You can choose a subset of
+elements using the Pick submenu, which contains various options for
+defining areas.
+
+You will be asked to confirm the refinement before it proceeds.  You
+should be aware that if you refine a mesh for which node and element data
+sets have been defined and saved, these sets will no longer be compatible
+with the refined mesh and will have to be regenerated.  Grid refinement is
+shown graphically as it proceeds.
+
+NOTE: Successive refinements of a given set of elements result in nodes
+lying just outside the region becoming connected to more nodes with each
+refinement.  If the number of connections for a given node should exceed
+MAXNICON (see the Tool menu option Info for the current value), the
+program will crash during optimization or smoothing.
+
+---------------------------------------------------------------------------
+Pick: This option leads to a menu which allows you to choose any subset of
+elements.  These elements can the be refined or have property values
+assigned to them.
+
+---------------------------------------------------------------------------
+Assign:  This option allows you to assign a uniform property value to all
+of the currently chosen elements.
+
+---------------------------------------------------------------------------
+Krige: This option leads to a submenu which allows you to generate element
+property values for all the chosen nodes, using universal kriging and a
+set of user supplied field data.  Further submenus allow you to read and
+manipulate field data, and generate and fit various forms of
+semivariograms to the data.
+
+---------------------------------------------------------------------------
+Transform: This option leads to a submenu which allows you to modify the
+current set of element property values using various operations (e.g.
+adding, subtracting, taking the logarithm etc.) in conjunction with a
+constant or values contained in a nodal property file.
+
+---------------------------------------------------------------------------
+Get eprop: This option allows you to read a new set of element property
+values from a file.  A menu is constructed of the descriptors of all files
+in the current directory of the form 'prefix.eprop.epname' where prefix is
+the current grid prefix and epname is the element property value
+descriptor.
+
+---------------------------------------------------------------------------
+Save eprop: This option allows you to save the current element property
+values to a file.  You will be asked if you want to create a new file, the
+alternative being to overwrite an existing file.  If the current number of
+saved sets is equal to MAXPROP, you must overwrite an existing file.
+
+---------------------------------------------------------------------------
+Contour: Produces a contour plot of the current element property values.
+This is particularly useful if you have generated a continuously variable
+function by kriging.  An I/O box appears which allows you to modify the
+contouring parameters.
+
+NOTE: Element property values, which are located at the element centroid,
+are converted to nodal property values by averaging and the nodal
+contouring routine is used.
+
+---------------------------------------------------------------------------
+Fill: Produces a colour fill plot of the element property values. Where
+large regions of the grid have been assigned the same element property
+value, it is useful to colour fill them to show the property distribution.
+An I/O box appears which allows you to modify the fill parameters.
+
+---------------------------------------------------------------------------
+Name: An I/O box allows you to modify the position, size and appearance of
+the element property label
+
+---------------------------------------------------------------------------
+Vectors: You can read a set of vectors (defined by an X and Y vector for
+each element) and plot them as arrows using this option.  This is mainly
+intended for plotting velocity vectors from a finite-element flow model,
+although any similar vector field can be handled.
+
+---------------------------------------------------------------------------
+Xtras: Leads to a submenu with some options which have been implemented
+for various reasons and which you may find useful.
+
+*** End of file ***

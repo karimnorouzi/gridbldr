@@ -1,0 +1,17 @@
+
+MODIFYING THE CROSS-CORRELATED EXPONENTIAL SEMIVARIOGRAM PARAMETERS
+
+This I/O box allows you to modify the parameters which affect the cross-
+correlated exponential semivariogram function.
+
+Unlike the other function types, the plot of semivariance vs lag distance
+has no real significance since the variogram is directional (ie.
+independent in X and Y directions). There are three editable fields which
+allow you to change the variance, X correlation length and Y correlation
+length.  These values would normally be calculated from field or
+laboratory measurements.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

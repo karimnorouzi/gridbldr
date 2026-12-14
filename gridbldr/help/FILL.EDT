@@ -1,0 +1,42 @@
+
+MODIFYING THE FILL PARAMETERS
+
+This I/O box allows you to change how color fills are used to display node
+or element property data.
+
+The number of unique values in the current node or element property value
+array is presented immediately below the I/O box title, along with the
+total number of nodes or elements.  For example, a grid with 5 regions of
+different hydraulic conductivity would have 5 unique values which could be
+filled.
+
+The next three fields are used to modify the contents of a menu which will
+appear when you exit the I/O box.  The menu is made up of the list of
+unique values which can be colour filled, and their frequency of occurence
+(ie. how many nodes or element have this value).  Each value which is to
+be colour filled is flagged with an asterisk.
+
+The first field allows you to control how many unique values (variable
+NFILL) will be flagged to be colour filled in the menu.
+
+The second field allows you to discard unique values which occur less than
+a certain number of times.  For example, if a portion of the values were
+created by krigeing field data, the menu will have a large number of
+values which have a frequency of occurence of 1.  These can be excluded by
+setting this parameter to 2.
+
+The third field allows you to sort the values in the menu by frequency,
+from smallest to largest or vice versa.
+
+When you exit the I/O box, a menu of the sorted fill values and their
+frequencies will appear.  Beside the first NFILL entries will be an
+asterisk, which can be toggled off to remove this value from the list to
+be colour filled.  You can toggle the flag using a mouse click or by
+highlighting the menu item and pressing the F3 special function key.  Up
+to a maximum of MAXCFILL values can be colour filled.   The maximum number
+of colour fills is reported by the Tool menu option Info.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

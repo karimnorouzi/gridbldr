@@ -1,0 +1,84 @@
+IFD1   ( 4/Jul/1996 10:50:26)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504    20     3     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       5    25     3    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     5    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       2    25     5    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     502     3     7    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       3    25     7    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503     3     9    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       4    25     9    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505     3    11    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       7    25    11    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     509    14    13     9 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       9    25    13    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     508    20    17     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       8    25    17    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     507     3    19    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       6    25    19    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506     3    15    50 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     510     5    21    10 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     511    19    21    17 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     512    40    21    12 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     601     9    23     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    24    23     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    39    23     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1                 X-axis Plot Parameters              
+     504           2           1           2           2           1
+Yes
+No 
+       5  Plot X-axis?               
+       2  Starting value             
+       3  Ending value               
+       4  Tic label increment        
+       7  Tic label size             
+     509          11           1          11          11           1
+I10      
+F10.1    
+F10.2    
+F10.3    
+F10.4    
+F10.5    
+1PE10.1  
+1PE10.2  
+1PE10.3  
+1PE10.4  
+1PE10.5  
+       9  Tic label format           
+     508           2           1           2           2           1
+Yes
+No 
+       8  Plot X-axis label?         
+       6  Label size                 
+     506                                                   
+     510      36  Move all 
+     511      37  Move tic labels 
+     512      38  Move lable 
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       1    25    52 ----- DEF  DEF     0 DEF  DEF 
+     504         Controls whether X-axis is plotted          
+     501              Start X-axis at this point             
+     502                End X-axis at this point             
+     503  Use this increment for X-axis tic marks and labels 
+     505           Size factor for X-axis tic labels         
+     509           Format for tic label appearance           
+     508       Controls whether X-axis label is plotted      
+     507            Size factor for X-axis label             
+     506             This is the X-axis label                
+     510        Click here to move X-axis with mouse         
+     511    Click here to move X-axis tic labels with mouse  
+     512      Click here to move X-axis label with mouse     
+     601              Exit the form and keep changes         
+     602                  Get help on this form              
+     603           Exit form without keeping changes         
+[window]
+      54      25
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

@@ -1,0 +1,26 @@
+
+CHANGING THE GRID GENERATION PARAMETERS
+
+This input box allows you to modify the grid generation parameters which
+include the target element length(s), stretch factor and node drop rate.
+One target length is required for plan view grids where isotropic scaling
+is in effect, and two target lengths are required for cross-sectional
+grids. The I/O box automatically detects which is the case and presents
+the appropriate number of input fields.
+
+The size of the elements generated will generally match the target element
+length, but will vary somewhat.
+
+In cases where an area boundary is subdivided into segments which are much
+shorter than the target element length for the area, the stretch factor
+and node drop rate determine the style of transition from small to large
+elements.  Briefly, stretch factor sets the aspect ratio between the
+length of the segment and the height of the element which is being
+generated, and node drop rate determines the frequency at which nodes are
+dropped in order to reach the target length.  Try the default values
+first, then experiment if necessary.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

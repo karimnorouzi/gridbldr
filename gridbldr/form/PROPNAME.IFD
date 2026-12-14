@@ -1,0 +1,59 @@
+IFD1   (26/Jul/1996 14:00:25)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     3    50 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     502    20     5     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       5    25     5    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503     3     7    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       2    25     7    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504     3     9    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       3    25     9    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506    14    11     9 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       6    25    11    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505    16    13    20 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     601     9    15     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    24    15     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    39    15     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1               Property Plot Parameters              
+     501                                                   
+     502           2           1           2           2           1
+Yes
+No 
+       5  Plot property name?        
+       2  Property name size         
+       3  Property name angle        
+     506          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+       6  Property value format      
+     505      27  Move property name 
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       2    17    52 ----- DEF  DEF     0 DEF  DEF 
+     501            This is text for property name           
+     502      Controls whether property name is plotted      
+     503            Size factor for property name            
+     504    Text angle for property name (usually 0 or 90)   
+     506     Controls the appearance of reported values      
+     505     Click here to move property name with mouse     
+     601              Exit the form and keep changes         
+     602                  Get help on this form              
+     603           Exit form without keeping changes         
+[window]
+      54      17
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

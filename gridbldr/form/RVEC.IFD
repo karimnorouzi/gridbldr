@@ -1,0 +1,67 @@
+IFD1   (29/Jul/1996 14:10:01)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       7     2     3     7 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       8     9     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       9    29     3     5 SP ----- DEF  DEF  -------   0 DEF  DEF 
+      10    34     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     5    50 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     502    20     7     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       5    25     7    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     512     3     9    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+      16    25     9    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504    14    11     9 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       6    25    11    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503     3    13    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       2    25    13    28 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     511    15    15    23 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     601     9    17     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    24    17     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    39    17     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1           Reference Vector Plot Parameters          
+       7  From: 
+       8                     
+       9  to: 
+      10                     
+     501                                                   
+     502           2           1           2           2           1
+   
+   
+       5  Plot reference vector?     
+      16  Reference vector value     
+     504          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+       6  Reference vector format    
+       2  Reference vector name size 
+     511      27  Move reference vector 
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       2    19    52 ----- DEF  DEF     0 DEF  DEF 
+     501           This is text for vector data name         
+     502     Controls whether reference vector is plotted    
+     512               Reference vector value                
+     504           Format for reference vector label         
+     503        Size factor for reference vector label       
+     511    Click here to move vector data name with mouse   
+     601              Exit the form and keep changes         
+     602                  Get help on this form              
+     603           Exit form without keeping changes         
+[window]
+      54      19
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

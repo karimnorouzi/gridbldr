@@ -1,0 +1,43 @@
+GRID BUILDER MAIN MENU
+
+The Main menu options are described below:
+
+FILE: Perform various file operations such as get a previously generated
+grid, save the current grid, export and import data.
+
+---------------------------------------------------------------------------
+
+GENERATE: generate a grid from scratch, retrieve previously defined grid
+boundary data or read digitized boundary data from a file and alter it as
+desired.
+
+---------------------------------------------------------------------------
+
+EDIT: get information about and modify node, element or boundary data.
+When you first enter GRID BUILDER this option is disabled until a valid
+grid is loaded or created.
+
+---------------------------------------------------------------------------
+
+CHECK: check for problems in the mesh such as nodes which are very close
+together or elements which have zero or negative area.  Remove nodes with
+only 4 connections.  When you first enter GRID BUILDER this option is
+disabled until a valid grid is loaded or created.
+
+---------------------------------------------------------------------------
+
+HELP: general help regarding GRID BUILDER.  This is the only help text
+which is available as a menu option and contains some information of a
+general nature regarding menus, input boxes, help, yes/no prompts and
+mouse interaction.  You should read this if you are unfamiliar with the
+program.
+
+---------------------------------------------------------------------------
+
+QUIT: exit GRID BUILDER and return to DOS. If not saved explicitly using
+the File/Save option, you will be prompted to save your changes prior to
+exiting.  You can only exit GRID BUILDER from within the main menu, which
+can be reached from a submenu by pressing the Escape key to jump up
+through intervening menus.
+
+*** End of file ***

@@ -1,0 +1,83 @@
+
+PICKING NODES
+
+This menu offers various options for choosing nodes in the grid.  The
+nodes picked will have their chosen/unchosen status toggled to the
+opposite state.  Chosen nodes are drawn in yellow, unchosen nodes in pale
+grey. Initially, all nodes will be yellow (chosen). You can pick these
+options in any order and as many times as you desire.
+
+The Edit/Node/Pick menu options are described below:
+
+FLIP: This toggles every node in the grid.  Nodes which were previously
+chosen are now not chosen and vice versa.
+
+---------------------------------------------------------------------------
+
+OFF: This turns off all node toggles.  No nodes are chosen.
+
+---------------------------------------------------------------------------
+
+NODE: This option allows you to toggle individual nodes using the mouse.
+
+---------------------------------------------------------------------------
+
+RECTANGLE: This option allows you to toggle a rectangular region of nodes
+using the mouse.
+
+---------------------------------------------------------------------------
+
+QUADRILATERAL: This option allows you to toggle a 4-sided region of nodes
+using the mouse.
+
+---------------------------------------------------------------------------
+
+CIRCLE: This option allows you to toggle a circular region of nodes using
+the mouse.
+
+---------------------------------------------------------------------------
+
+AREA: This option allows you to toggle an area (as defined for irregular
+grids at grid generation time) of nodes.  You may find it helpful to draw
+the area boundaries with the Tool menu option Plot Flags first.
+
+---------------------------------------------------------------------------
+
+BOUNDARY:  This option allows you to toggle a portion of the outer
+boundary or any inner boundary. You may find it helpful to draw the area
+boundaries with the Tool menu option Plot Flags first.
+
+The boundary segment must be contained in a single area.  Don't forget
+that the outer boundary meets this requirement.  If the two nodes you
+choose can not be found in a single area boundary, you will be warned of
+the situation and nothing further will be done.  In this case, you will
+have to define each part of the segment individually.
+
+---------------------------------------------------------------------------
+
+VALUE: This option allows you to toggle nodes based on their property
+value.  You will be prompted to enter a constant which can be used to
+choose nodes whose values are greater than, less than or equal to the
+constant.
+
+---------------------------------------------------------------------------
+
+GET chosen: This option presents a menu of previously stored sets of
+chosen nodes.  The menu items are taken from the first line of each file
+and should be descriptive.  Highlight the desired set with the up/down
+arrow keys and press enter.  The screen will be redrawn with the new set
+of chosen nodes.
+
+---------------------------------------------------------------------------
+
+SAVE chosen: This option allows you to store the current set of chosen
+nodes.
+
+---------------------------------------------------------------------------
+
+TOTALS: This option calculates the total area of the currently chosen
+nodes in user units. Each element contributes one third of it's area for
+each chosen node it contains. The results are presented in a message
+window.
+
+*** End of file ***

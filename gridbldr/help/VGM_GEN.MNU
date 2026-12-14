@@ -1,0 +1,35 @@
+
+MODIFYING THE SEMIVARIOGRAM
+
+This menu allows you to modify the semivariogram for this set of field
+data, which is used when krigeing values for nodes or element centroids.
+
+When you enter this menu, the screen is re-drawn and a plot of the
+variogram of the current field data and the current best-fit semivariogram
+is shown.  It is not my objective to give a rigorous description of
+semivariogram analysis.  For this the reader is referred to Davis (),
+David () or Olea ().  See the User's Guide for full references.
+
+The Variogram menu options are described below:
+
+TYPE: Change the type of function which is used to generate the best-fit
+semivariogram.
+
+---------------------------------------------------------------------------
+
+BINS:  Change the number of bins the field data is divided into when
+constructing the semivariance plot.  Too many bins may cause the
+semivariogram to be noisy, since some bins may contain too few data. Too
+few bins may result in a loss of significant detail in the semivariance
+plot.
+
+---------------------------------------------------------------------------
+
+RESIDUAL:  Plot the semivariances of the residual of the field data.  The
+residual is a measure of how well the best-fit semivariogram matches the
+semivariance of the original data.  The menu option label will be changed
+from `Residual' to `Original', and the residuals will be used to construct
+the semivariance plot until the Original menu option is chosen, at which
+time the original data will be used to construct the semivariance plot.
+
+*** End of File ***

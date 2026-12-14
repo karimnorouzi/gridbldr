@@ -1,0 +1,71 @@
+
+MAKING FLOW BOUNDARY CONDITIONS TIME DEPENDENT
+
+*** This feature is not currently supported by FLOW2D, LTGPLAN or any
+    other model that I know of.  It may be in future.  The information is
+    saved as part of the general .GRD stuff.
+
+This menu allows you to make flow boundary conditions time dependent for a
+segment of the outer boundary (including holes in the mesh), an internal
+node or a subset of nodes (patch).  You can also clear selected nodes
+(make the boundary condition constant in time).
+
+Note that only nodes which have been assigned head or fluid-flux boundary
+conditions can be made time-dependent.  This menu has no effect on
+zero-valued fluid flux nodes, which are the default and are shown as grey
+nodes. Remember that time-dependent fluid-flux nodes are shown as green
+and time-dependent head nodes are shown as cyan while ordinary fluid-flux
+nodes are red and ordinary head nodes are blue.
+
+---------------------------------------------------------------------------
+
+SEGMENT: This option allows you to choose a segment of the outer boundary
+using the mouse. You will be presented with a menu which is composed of
+the names assigned to the time dependent functions.  Initially, the names
+of these functions are `UNSET'.  Once you choose a function from the menu,
+it will be associated with each of the nodes in the chosen segment.  This
+is indicated by the function number which is plotted beside the node. You
+can modify the function itself (name and values) using the FUNCTIONS
+option described below.
+
+---------------------------------------------------------------------------
+
+NODE: This option allows you to choose an individual node using the mouse.
+You will be asked to assign a time-dependent function to the node, as
+described above for the SEGMENT option.
+
+---------------------------------------------------------------------------
+
+PATCH: This option leads to a menu which allows you to choose a subset of
+nodes. When you exit the submenu, you will be asked to assign a
+time-dependent function to the patch, as described above for the SEGMENT
+option.
+
+---------------------------------------------------------------------------
+
+CLEAR: This option leads to a menu which allows you to choose a subset of
+nodes.  When you exit the submenu, all chosen nodes whose boundary
+condition is time-dependent will be made constant in time.
+
+---------------------------------------------------------------------------
+
+FUNCTIONS: This option leads to a menu which is composed of the names
+assigned to the time dependent functions.  You can choose a function from
+the list and edit its name and the values which define the function.
+
+*** End of file ***
+
+This next bit was part of the boundary.mnu file
+---------------------------------------------------------------------------
+
+TIME-VARYING:  Leads to a submenu which allows you to set existing first-,
+second- or third-type boundary nodes as time-varying.  You can then pick
+or create a function which describes the behavior with time.
+
+---------------------------------------------------------------------------
+
+OUTPUT:  Leads to a submenu which allows you to flag groups of nodes for
+detailed output by a finite element model.
+
+Nodes which have a time-varying boundary condition are shown with the same
+colour scheme except the colour-filled circles are larger.

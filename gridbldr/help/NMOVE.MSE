@@ -1,0 +1,22 @@
+
+PICKING A NODE TO BE MOVED
+
+The mouse is now active and waiting for you to pick a node to be moved to
+a new location.  For general purpose help with mouse window interaction
+you are referred to the Main menu option Help.
+
+The mouse buttons have the following effect:
+
+LEFT: Pick the node which is to be moved. A rubber line will appear which
+connects the current mouse location and the potential location of the new
+node.  The mouse button actions are now slightly different:
+
+LEFT: Move the node to the end of the rubber line.
+
+RIGHT: Activate an I/O box which allows you to enter exact coordinates
+    from the keyboard.
+
+RIGHT: Abort the procedure without moving any more nodes. The screen will
+be re-drawn, with any new node locations updated.
+
+*** End of file ***

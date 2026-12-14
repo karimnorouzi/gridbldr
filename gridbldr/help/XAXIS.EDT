@@ -1,0 +1,17 @@
+
+CHANGING THE X-AXIS
+
+This input box allows you to change the various parameters which determine
+the position and appearance of the X-axis.
+
+The X-axis itself can be suppressed by setting the yes/no switch `Plot
+X-axis?' to no.  The horizontal placement of the X-axis is determined by
+the start and end values.  Tic mark and label placement are determined by
+the values used for increment. If you compare the values in the box to the
+screen plot you will see that the axis is plotted from start to end value
+with tics and labels at each increment.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

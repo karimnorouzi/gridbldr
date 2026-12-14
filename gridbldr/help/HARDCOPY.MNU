@@ -1,0 +1,77 @@
+
+GENERATING PLOTTED OUTPUT
+
+This menu allows you to generate plotted output.  GRID BUILDER can
+currently produce output in the following formats: Normal Postscript,
+Encapsulated Postscript, HP-GL,  Raster image (ie. PCX format for use with
+PC Paintbrush) and DXF (ie. Autocad).
+
+The Main menu options are described below:
+
+---------------------------------------------------------------------------
+
+ADJUST - This option leads to an I/O box which allows you to change the
+current hardcopy graphics driver and the location of the plotted output on
+the page.  See the help information for the I/O box for details.
+
+---------------------------------------------------------------------------
+
+FILE - Writes an HP-GL or Postscript compatible file which can be sent to
+the appropriate output device at a later time. File names are generated
+automatically by GRID BUILDER.  The files will be named  pic1.ext,
+pic2.ext ... pic99.ext as they are generated, where the extension ext is
+determined by the active driver.  The extensions currently in use are;
+
+    .HP  - HP-GL driver
+    .PS  - Normal Postscript
+    .EPS - Encapsulated Postscript
+    .PCX - Raster Image
+    .DXF - Autocad DXF format
+
+Each time you run GRID BUILDER, the file counter starts at 1 and any
+existing files may be overwritten.
+
+---------------------------------------------------------------------------
+
+PLOTTER - Dumps the screen contents to the system plotter, as defined in
+the INTERACT.INI file by specifying the plotter and plname options.
+
+Postscript Printers ------------------- I have used this menu option
+successfully with a Postscript printer.  In that case I don't think you
+need the plotter variable to be defined. You must correctly set the plname
+variable.  I wouldn't recommend this approach as some Postscript files can
+take a long time to print.
+
+HP-GL Plotters -------------- Before you activate this option make sure
+the plotter is on-line with paper loaded. The program handles all pen
+changes.  Unfortunately, it does not lift or return the pen at the end of
+the plot so you will have to do this yourself to avoid blotches.
+
+The plotters which are currently supported by Interacter include the
+following:
+
+Number    Type 1       Any HP-GL compatible plotter (4 pens) 2       HP
+7475A A4 paper (6 pens) 3       HP 7475A A3 paper (6 pens) 4       Epson
+HI-80/HP ROM  (4 pens) 5       Facit 4550 A4 paper (6 pens) 6       HP
+7440A A4 paper (8 pens) 7       HP 7550A A4 paper (8 pens) 8       HP
+7550A A3 paper (8 pens)
+
+If you have an HP-GL compatible plotter you should be able to select paper
+size by specifying either type 2 or 3 for the PLOTTER= line in the
+INTERACT.INI file.
+
+There is a correspondence between screen and plotter colour, although this
+program currently uses white only.  The pen numbers corresponding to
+screen colour are given below:
+
+Colour    Pen number selected      Pen number selected
+            (4 pen plotter)          (6 pen plotter)
+black              1                        1 red                3
+3 yellow             1                        5 green              2
+2 cyan               2                        6 blue               4
+4 magenta            3                        1 white              4
+2
+
+At the time this was written there was no information for 8 pen plotters.
+
+*** End of file ***

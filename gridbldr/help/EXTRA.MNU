@@ -1,0 +1,34 @@
+
+SOME EXTRA ELEMENT ROUTINES
+
+This menu has some odd options which have been implemented over the years
+for various reasons and which you may find useful.
+
+The Edit/Element/Xtras menu options are described below:
+
+---------------------------------------------------------------------------
+Nprop --> Eprop: Creates a set of element property values by averaging the
+current nodal property values for each node in the element.
+
+---------------------------------------------------------------------------
+Calculate gradient from nprop: Creates a set of element property values by computing the
+gradient of the current nodal property.  The element side with the maximum
+gradient is used.
+
+---------------------------------------------------------------------------
+Write chosen elements as quads: Assuming the mesh is constructed such that triangles 1,2
+form a rectangle then 3,4 etc., this option writes the current set of chosen
+elements to a file in Grid Builder format (i.e.\ \verb+.echos.+).  The file
+name is generated from the current prefix, the extension
+\verb+.np_ech_as_quads.+' and the current chosen element descriptor.
+
+---------------------------------------------------------------------------
+Element area number --> Eprop: Creates a set of element property values from the
+current element area number set.
+
+---------------------------------------------------------------------------
+Eprop --> Element area number: Creates a set of element area
+numbers from the current element property values.  Element property value
+should be integers (i.e.\ no fractional component)
+
+*** End of file ***

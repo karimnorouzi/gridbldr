@@ -1,0 +1,16 @@
+
+CHANGING THE PROPERTY NAME
+
+This input box allows you to change the property name, which can be up to
+50 characters long. The property name is plotted on the screen and
+hardcopy output unless suppressed with the plot flag.  It can apply to
+either a nodal or elemental property, whichever is current.
+
+The plot direction must be greater than 0 (zero).  The plot direction is
+useful if you want to plot the property name vertically beside a colour
+fill legend.  Is this case set the angle to 90 degrees.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

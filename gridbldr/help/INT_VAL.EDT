@@ -1,0 +1,13 @@
+
+ENTERING INTEGER VALUES
+
+This input box allows you to enter integer numbers. Some valid examples
+are;
+
+    -10
+    1000
+
+If you try to enter an invalid character, such as the letter 'a'or a
+decimal point '.',  you will hear a beep.
+
+*** End of file ***

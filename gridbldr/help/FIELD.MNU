@@ -1,0 +1,55 @@
+
+EDITING FIELD DATA
+
+Field data are points (not nodes) with an X-, Y-coordinate and a value.
+They could represent any measured value such as the thickness of an
+aquifer unit.  They are used mainly to supply values to a krigeing
+routine, which interpolates from the field data to produce node or element
+based values, which are required by most finite-element models.
+
+The Edit menu options are described below:
+
+---------------------------------------------------------------------------
+
+ADD: Allows you to add a field data point at a location chosen with the
+mouse.
+
+---------------------------------------------------------------------------
+
+REMOVE: Allows you to remove a field data point using the mouse.
+
+---------------------------------------------------------------------------
+
+EDIT:  Allows you to edit a field data point value using the mouse.
+
+---------------------------------------------------------------------------
+
+CLEAR: Clears the existing field data values and sets the  number of
+points back to zero.
+
+---------------------------------------------------------------------------
+
+GET field data: This option allows you to read field data values from a
+disk file. You will be asked whether you want to clear the existing data
+first (if there is any)  If you don't, the two data sets will be merged. A
+menu is constructed of names of previously defined field data sets which
+were saved to disk.  You can choose the appropriate set from this menu.
+
+---------------------------------------------------------------------------
+
+SAVE field data:  This option allows you to save the field data to a disk
+file. You will be asked if you want to create a new file, the alternative
+being to overwrite an existing file.  If the current number of saved field
+data sets is equal to MAXPROP, you must overwrite an existing file.
+
+---------------------------------------------------------------------------
+
+DISPLAY: An I/O box allows you to change the field data name and the
+appearance of the field data values.
+
+---------------------------------------------------------------------------
+
+VARIOGRAM: Leads to a submenu which allows you to construct and view a
+semivariogram for the current set of field data.
+
+*** End of file ***

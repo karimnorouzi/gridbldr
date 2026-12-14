@@ -1,0 +1,113 @@
+IFD1   (12/Sep/2004 22:14:53)
+[fields]
+       1     2     1    66 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       7     3     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       9    25     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       6    47     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       8     3     4    20 SP ----- DEF  DEF  ------L   0 DEF  DEF 
+      10    25     4    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+      11    47     4    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       2     3     6    16 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       3    25     6    17 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       4    47     6    16 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     3     8    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+     502    25     8    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+     503    47     8    20 RU ----- DEF  DEF  -RE----   6 BBLA BWHI
+     604    26    10    18 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     509    13    12    10 MU ----- DEF  DEF  -------   5 BBLA BWHI
+      16    24    12    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505    20    14     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+      12    24    14    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     508    20    16     3 MU ----- DEF  DEF  -------   5 BBLA BWHI
+      15    24    16    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504     3    18    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       5    24    18    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506     3    20    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+      14    24    20    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     507    14    22     9 MU ----- DEF  DEF  -------   5 BBLA BWHI
+      13    24    22    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     512     5    24    17 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     510    26    24    17 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     511    47    24    17 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     601    10    26     6 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     602    32    26     6 BU ----- BLA  CYA  -------   8 BBLA BWHI
+     603    52    26     6 BU ----- BLA  CYA  -------   8 BBLA BWHI
+[boxes]
+[ranges]
+[values]
+       1                       CONTOURING PARAMETERS                       
+       7         Data minimum
+       9         Data maximum
+       6            Intervals
+       8                     
+      10                     
+      11                     
+       2  Contour from:  
+       3  Contour to      
+       4  Contour by     
+     604      26  Default contours 
+     509          11           1          11          11           1
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+      16  Format for I/O box values   
+     505           2           1           2           2           1
+   
+   
+      12  Plot contour lines?         
+     508           2           1           2           2           1
+   
+   
+      15  Plot colour fills?          
+       5  Number of contour labels    
+      14  Colour bar tic label size   
+     507          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+      13  Colour bar tic label format 
+     512      38  Colour bar size 
+     510      36  Move colour bar 
+     511      37  Move tic labels 
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       2    28    65 ----- DEF  DEF     0 DEF  DEF 
+     501                  Start contouring at this value                  
+     502                   Stop contouring at this value                  
+     503                Use this increment between contours               
+     604         Generates default contour parameters for function        
+     509         Controls the appearance of range and contour info        
+     505            Controls whether contour lines are plotted            
+     508         Controls whether colour fill contours are plotted        
+     504         Use this many colours between contour min and max        
+     506               Size factor for colour bar tic labels              
+     507   Controls the appearance of the colour bar labels               
+     512          Click here to change colour bar size with mouse         
+     510             Click here to move colour bar with mouse             
+     511        Click here to move colour bar tic labels with mouse       
+     601                  Exit the form and keep changes                  
+     602                       Get help on this form                      
+     603           Exit form without keeping changes                      
+[window]
+      68      28
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

@@ -1,0 +1,39 @@
+
+VECTOR DATA
+
+This menu allows you get and save vector data and modify the way it is
+plotted.  Vectors are made up of an X and Y component for each element,
+and the resultant vector is plotted with respect to the element centroid.
+
+The Edit/Element/Vectors menu options are described below:
+
+---------------------------------------------------------------------------
+
+INFO: This option shows information about the vectors associated with an
+element, and plots the vector if it is not already shown. You have the
+choice of picking elements with the mouse or by entering the element
+number in an I/O box. In each case, a window will appear which shows the
+element number, the X and Y vector component values, and the vector
+magnitude.
+
+---------------------------------------------------------------------------
+
+EDIT: This leads to an I/O box which allows you to modify how the vectors
+are plotted.
+
+---------------------------------------------------------------------------
+
+GET vectors: This option allows you to replace the contents of the vector
+data values by reading new values from a disk file.  A menu is constructed
+of names of previously defined vector data sets which were saved to disk.
+You can choose the appropriate set from this menu.
+
+---------------------------------------------------------------------------
+
+SAVE vectors: This option allows you to save the current vector data
+values to a disk file.  You will be asked if you want to create a new
+file, the alternative being to overwrite an existing file.  If the current
+number of saved sets is equal to MAXPROP, you must overwrite an existing
+file.
+
+*** End of file ***

@@ -1,0 +1,87 @@
+
+EDIT RASTER DATA MENU
+
+Raster data consists of a set of values that are laid out in a rectangular
+grid with uniform spacing in x and y and which are stored in files whose
+names are formed from a descriptor and the extension '.asc'. The
+coordinates need not coincide with node locations and can even fall
+outside the mesh.
+
+Raster files can be created in ArcGIS and follow their format for raster
+ascii data.
+
+--------------------------------------------------------------------------
+Read raster .ASC:  Loads the chosen raster data into memory.  Only files with
+the extension '.asc' are considered.
+
+--------------------------------------------------------------------------
+Read raster .E00:  This option supports the older Arcview interchange
+format and loads the chosen raster data into memory.  Only files with the
+extension '.e00' are considered.
+
+--------------------------------------------------------------------------
+Create raster by Krigeing field data: Before executing this option the
+current directory should contain a field data file which will be used in
+the krigeing procedure and also a raster or raster header file which will
+be used as a template for constructing the new raster file. You will first
+be prompted to load the raster and field data files if necessary and then
+modify the krigeing parameters as desired.  A value will be interpolated
+for each grid point in the raster, which can take a long time depending on
+the size and spacing parameters of the raster. The file name used to store
+this information is generated from the current field data name and the
+extension \verb+.asc+ (e.g.\ \texttt{Aquifer 1 top.asc}). This file can be
+loaded using {\sf Edit/Read raster .asc} and used, for example, to
+interpolate a nodal property values for a 2D mesh.
+
+--------------------------------------------------------------------------
+Relax raster: Each value in the raster is adjusted by assigning it the
+value of the average of its 9 neighbours (inclusive).
+
+--------------------------------------------------------------------------
+Save raster: Save the raster data in a file.
+
+--------------------------------------------------------------------------
+Kill raster: Removes the current raster data from memory.
+
+--------------------------------------------------------------------------
+NPROP from raster: Interpolate a property value for each node by searching
+for the raster cell containing the node and then either
+    (1) doing a bilinear interpolation based on the four raster cell values.
+    (2) assigning the raster value which is closest to the node.  This can be
+        useful if the raster contains discrete valued data such as soil type.
+
+--------------------------------------------------------------------------
+Chosen NPROP from raster: As above except only interpolate values for the
+chosen subset of nodes.
+
+--------------------------------------------------------------------------
+EPROP from raster: Interpolate a property value for each element by
+searching for the raster cell containing the element centroid and then
+either:
+    (1) doing a bilinear interpolation based on the four raster cell values.
+    (2) assigning the raster value which is closest to the element centroid.
+        This can be useful if the raster contains discrete valued data such
+        as soil type.
+
+--------------------------------------------------------------------------
+Chosen EPROP from raster: As above except only interpolate values for the
+chosen subset of elements.
+
+--------------------------------------------------------------------------
+Overlay to TECPLOT from raster:  Interpolates a z value for each
+coordinate pair in an overlay by searching for the raster cell containing
+the point and doing a bilinear interpolation based on the four raster cell
+values. The file name used to store this information is 'prefix.overlay as
+tecplot geometry.overlay_name.dat'. This file can be imported into TECPLOT
+to show, for example, rivers on a relief map of the topographic surface.
+
+--------------------------------------------------------------------------
+Field data to TECPLOT from raster: Interpolates a new z value for each
+coordinate pair in a field data file by searching for the raster cell
+containing the point and doing a bilinear interpolation based on the four
+raster cell values. The file name used to store this information is
+'prefix.field data as tecplot geometry}.field_data_name.dat'. This file
+can be imported into TECPLOT to show, for example, borehole locations on a
+relief map of the topographic surface.
+
+*** End of file ***

@@ -1,0 +1,25 @@
+
+GENERATING AN IRREGULAR PLAN-VIEW GRID
+
+This input box allows you to enter some default parameters which are
+necessary to generate a plan-view grid.
+
+The first four fields allow you to enter the minimum and maximum
+coordinates required by your grid in the X- and Y-directions. There are no
+restrictions (eg. positive values only) but beware that some finite
+element models may have their own peculiarities. One common method is to
+use UTM coordinates when setting up a new grid.
+
+The desired element length is used as a guide when the grid is generated
+and final element sizes may vary somewhat.  This value can be modified
+later.
+
+These lengths are dimensionless and could represent any unit of measure
+(eg. feet, metres etc.).  Once you enter these values, the screen will be
+cleared and a set of isotropic (ie. plan-view) axes will be drawn. At that
+stage, you can define the outer boundary using the mouse.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

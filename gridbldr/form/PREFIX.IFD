@@ -1,0 +1,29 @@
+IFD1   ( 7/Jul/2006 10:19:54)
+[fields]
+       1     2     1    52 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     9     3    40 SU ----- DEF  DEF  -------   5 BBLA BWHI
+     502    18     7    18 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     601     9     9     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    25     9     6 BU ----- BBLA CYA  -------   8 BBLA BWHI
+     603    40     9     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+       2     3     5    51 SP ----- DEF  DEF  -------   0 DEF  DEF 
+[boxes]
+[ranges]
+[values]
+       1               Problem Prefix Input Box              
+     502      36  Change directory 
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       3    11    51 ----- DEF  DEF     0 DEF  DEF 
+     501          Enter a prefix for this problem           
+     502                Change directories                  
+     601          Exit the form and keep changes            
+     602              Get help on this form                 
+     603       Exit form without keeping changes            
+[window]
+      54      11
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

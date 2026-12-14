@@ -1,0 +1,23 @@
+# pygridbldr runtime + optional dependencies
+# (pip install -r requirements.txt)
+
+# core
+numpy
+scipy
+pykrige
+
+# geometry / meshing
+shapely
+gmsh
+triangle
+
+# I/O / export
+rasterio
+meshio
+matplotlib
+
+# GUI
+PyQt5
+
+# develop / test
+pytest

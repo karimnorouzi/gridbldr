@@ -1,0 +1,39 @@
+
+FLAGGING FLOW BOUNDARY NODES FOR DETAILED OUTPUT
+
+*** This feature is not currently supported by FLOW2D, LTGPLAN or any
+    other model that I know of.  It may be in future.  The information is
+    saved as part of the general .GRD stuff.
+
+This menu allows you to group prescibed head or fluid flux boundary nodes
+into sets for detailed output.  You can choose a segment of the outer
+boundary (including holes in the mesh), an internal node or a subset of
+nodes (patch).  You can also clear all existing groups and start from
+scratch.
+
+When you enter this menu, the screen is replotted showing the precribed
+head, fluid-flux and seepage face nodes but not their values.  Instead,
+the output group number is shown beside each node.
+
+---------------------------------------------------------------------------
+
+SEGMENT - This option allows you to choose a segment of the outer boundary
+using the mouse.
+
+---------------------------------------------------------------------------
+
+NODE - This option allows you to choose an individual node using the
+mouse. You will be asked whether you want to assign the chosen node to an
+existing group (if any exist) or create a new group.
+
+---------------------------------------------------------------------------
+
+PATCH - This option leads to a menu which allows you to choose a subset of
+nodes. When you exit the submenu, you will be asked to assign the chosen
+nodes to an existing group (if any exist) or create a new group.
+
+---------------------------------------------------------------------------
+
+CLEAR - This option clears all defined output groups.
+
+*** End of file ***

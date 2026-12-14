@@ -1,0 +1,113 @@
+
+EDITING GRID GENERATION DATA
+
+This menu is always entered after the outer boundary has been defined
+during the generation of an irregular grid.  It is also the entry point if
+you get grid generation data from disk using the Read.GEN or Import_.DIG
+options. The menu options do the following:
+
+---------------------------------------------------------------------------
+
+CUT: This option is used to subdivide an existing area by defining a cut
+(ie. an internal boundary) with the mouse.
+
+After the cut has been defined, it will be analyzed and the appropriate
+actions will be taken to define the new inner boundaries.  First, the
+intersection points of the cut and any existing boundaries are determined.
+If the intersection is very close to an existing node, it will be tied in
+to the existing node.  If not, a new node will be created.  If the cut
+starts or ends inside an area, and more than one new node lies in the
+area, the cut will be extended to the area boundary.
+
+---------------------------------------------------------------------------
+
+UNDO: Restores the boundaries to what they were before the last cut.  Only
+one set of data is stored (ie. information prior to the last cut is not
+saved).
+
+---------------------------------------------------------------------------
+
+MOVE: This option lets you move nodes using the mouse.
+
+---------------------------------------------------------------------------
+
+LENGTH: An input box allows you to change the element target length, which
+is used as an approximate guide during grid generation.  In
+cross-sectional grids, an X and Y element target length can be entered.
+
+If element grading is turned on (see next menu item) then the field data
+menu will be entered after you exit the I/O box, which allows you to
+define the element grading factors for the domain.
+
+---------------------------------------------------------------------------
+
+GRADE ON: Change the default grid generation scheme to use element size
+grading.  Initially, when the gen_edit menu is entered, the target element
+size is used to generate elements of uniform size. If you wish to grade
+the size of the elements, you can do so using this option. The menu option
+label will be changed from `Grade on' to `Grade off', and element grading
+scheme will be used until the Grade off option is chosen.
+
+When you first turn on element grading, you will be placed in the field
+data menu, which allows you to define grading parameters for the mesh.
+These can be stored and retrieved like any field data file. Grading
+parameters are used in conjunction with the target element size to
+generate elements of a certain size.  For example, if the target size is
+10, a grading factor of 0.1 would generate elements of size 1 in that
+region, while a grading factor of 2.0 would generate elements of size 20.
+
+---------------------------------------------------------------------------
+
+HOLE: This option lets you pick an area to be left unfilled by elements
+using this option. Some suggestions regarding holes are:
+
+(1) Don't make a region a hole if it forms part of the outer boundary.
+    If you want to do this then define the outer boundary as part of the
+    hole as the first step in grid generation.
+
+(2) Don't make two adjacent regions holes.  The boundary segment they
+    share will then contain nodes which are not in any element. This may
+    or may not give your finite-element program serious problems.
+
+---------------------------------------------------------------------------
+
+SAVE .GEN: This option allows you to save the current grid generation data
+on disk.  You can give it any name you wish but the file extension is
+always .GEN.
+
+---------------------------------------------------------------------------
+
+FIX: This option leads to a submenu which allows you to eliminate closely
+spaced nodes, which commonly occur in digitized data or when using cuts to
+establish new area boundaries.
+
+---------------------------------------------------------------------------
+
+OVERLAY:  This option allows you to read an overlay file (extension .ovr)
+which is then used to scale the screen.  You will then be passed to the
+routine which defines the outer boundary with the mouse.  The overlay is
+meant to be used as a reference for boundary definition.
+
+The file contains a list of X-, Y-coordinate pairs which are plotted on
+screen as a reference.  Such files can be built by hand or constructed
+from Autocad .DXF files using the fortran utility program DXFREAD.FOR. The
+file must have the following structure:
+
+TITLE      ! up to 80 characters .true.     ! .true. for plan view,
+.false. for cross-section Xend Yend  ! These two values are used to signal
+the end of input X Y        !  first set of X and Y pairs X Y . . . Xend
+Yend  ! signals end of first set X Y        !  second set of X and Y pairs
+X Y . . . Xend Yend  ! signals end of second set
+
+Each set of X and Y pairs is joined to form a continuous line.
+
+---------------------------------------------------------------------------
+
+DO: This starts the grid generation procedure. As elements are added, they
+are plotted on the screen.  When the grid is complete you will be
+presented with a yes/no prompt which asks whether or not you want to
+regenerate the grid.  If you say yes you will be returned to the GenEdit
+menu and the grid will be cleared.  If you say no you will be returned to
+the main menu.
+
+*** End of file ***

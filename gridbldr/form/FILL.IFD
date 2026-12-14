@@ -1,0 +1,74 @@
+IFD1   ( 4/Jul/1996 02:09:20)
+[fields]
+       1     2     1    54 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       7     3     3    11 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       2    14     3     7 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       6    21     3    20 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       3    41     3     7 SP ----- DEF  DEF  -------   0 DEF  DEF 
+       4    48     3     8 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     501     4     5    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       5    25     5    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     503     4     7    20 IU ----- DEF  DEF  -RE----   5 BBLA BWHI
+       9    25     7    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     502    10     9    14 MU ----- DEF  DEF  -------   5 BBLA BWHI
+       8    25     9    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     504     4    11    20 RU ----- DEF  DEF  -RE----   5 BBLA BWHI
+      14    25    11    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     505    15    13     9 MU ----- DEF  DEF  -------   5 BBLA BWHI
+      13    25    13    29 SP ----- DEF  DEF  -------   0 DEF  DEF 
+     506     3    15    15 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     507    21    15    17 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     508    41    15    15 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     601     9    17     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     602    24    17     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+     603    39    17     6 BU ----- DEF  CYA  -------   8 BBLA BWHI
+[ranges]
+[values]
+       1                     Fill Parameters                   
+       7  There are 
+       2        
+       6  discrete values in 
+       3        
+       4  points 
+       5  Number of fills             
+       9  Minimum frequency allowed   
+     502           3           1           3           3           1
+              
+              
+              
+       8  Type of sort                
+      14  Fill bar label size         
+     505          11           1          11          11           1
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+      13  Fill bar label format       
+     506      36  Move fill bar 
+     507      37  Move tic labels 
+     508      38  Size fill bar 
+     601      21   OK  
+     602      22  HELP 
+     603      23  QUIT 
+[help]
+       3    19    53 ----- DEF  DEF     0 DEF  DEF 
+     501            Fill this many discrete values            
+     503  Discard values which occur less than this many times
+     502      Controls how to sort the values to be filled    
+     504        Size factor for fill bar labels               
+     505   Controls the appearance of the fill bar labels     
+     601              Exit the form and keep changes          
+     602                  Get help on this form               
+     603           Exit form without keeping changes          
+[window]
+      56      19
+[defaults]
+ATT ----- DEF  WHI 
+FRM  1 DEF  DEF 

@@ -1,0 +1,22 @@
+
+CHANGING THE PRECISION OF COORDINATES RETURNED BY THE MOUSE
+
+This feature is very similar to the `snap' feature found in some CAD
+packages.  It is useful for forcing the mouse to return rounded coordinate
+values.
+
+You will see a cycling menu with available mouse precision X values
+ranging from 0.00001 to 10000.0.  When you start  GRID BUILDER, the
+default precision is 0.01. This means that GRID BUILDER will round mouse
+coordinates up or down to the nearest hundredth.  A mouse precision of
+10.0 causes rounding to the nearest multiple of 10.0.  If the precision is
+large, it can cause the mouse crosshair to make discrete jumps across the
+screen as the mouse is moved.
+
+To change the precision, press the up or down arrow keys.  Press enter
+when the desired precision is shown.  This value will remain in effect
+until it is changed in this menu, or GRID BUILDER is restarted.
+
+The procedure is repeated for the mouse precision Y value.
+
+*** End of file ***

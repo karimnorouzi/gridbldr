@@ -1,0 +1,18 @@
+
+CHANGING THE COLOUR OF INDIVIDUAL OBJECTS
+
+This menu can be used to modify the colours of individual objects. The
+screen is redrawn when you enter this menu.  The complete colour palette
+is shown as an array of coloured boxes.  The number of colours displayed
+depends on the current graphics mode, but is usually 16 or 256. On the
+left side is a menu made up of all objects whose colour can be set here.
+
+When you pick an object, it's name is plotted over the colour palette, and
+a box is drawn around the current colour.  Click the mouse inside another
+colour box to change the object to that colour.
+
+If you save the grid after the colours have been changed, the new colours
+are stored in the GRIDBLDR.CNF file, which contains defaults for the
+program, and thus they will be used for all subsequent grids.
+
+*** End of file ***

@@ -1,0 +1,84 @@
+
+DEFINING BOUNDARY CONDITIONS
+
+This menu allows you to set first-, second- or third-type boundary
+conditions on any nodes in the grid.  This information can be written to a
+file which can be utilized by a finite-element application.
+
+The screen is redrawn when you enter this menu. Different types of
+boundary conditions are shown by plotting nodes as colour-filled circles.
+The following colours scheme is used:
+
+    Blue - first-type
+    Grey - second-type, value zero (default)
+    Red  - second-type,  value non-zero
+    Green - third-type
+
+By default, a freshly generated grid will have all grey boundary nodes.
+With respect to a groundwater flow problem, these represent an impermeable
+(zero flux) boundary condition.
+
+---------------------------------------------------------------------------
+
+1st-type: Leads to a submenu which allows you to pick subsets of nodes and
+assign a first-type (ie. specified head, concentration etc.) boundary
+condition value to them.
+
+---------------------------------------------------------------------------
+
+2nd-type: Leads to a submenu which allows you to pick subsets of nodes and
+assign a second-type (ie. specified fluid flux, mass flux etc.) boundary
+condition value to them.
+
+---------------------------------------------------------------------------
+
+3rd-type: Leads to a submenu which allows you to pick subsets of nodes and
+assign a third-type (ie. specified concentration and fluid flux) boundary
+condition value to them.
+
+---------------------------------------------------------------------------
+
+Clear:  Leads to a submenu which allows you to pick groups of nodes and
+clear any existing boundary conditions (ie. return them to zero valued
+second-type condition).
+
+---------------------------------------------------------------------------
+
+Info:  Allows you to click on a node and get information about the current
+boundary condition at that node.  Particularly useful if the node is
+time-varying as this shows the values which will be generated.
+
+---------------------------------------------------------------------------
+
+Get conditions: This option allows you to replace the current set of
+boundary condition data by reading new values from a disk file.  A menu is
+constructed of names of previously defined boundary condition sets which
+were saved to disk. You can choose the appropriate set from this menu.
+
+---------------------------------------------------------------------------
+
+Save conditions: This option allows you to save the current boundary
+condition data set to a disk file.  You will be asked if you want to
+create a new file, the alternative being to overwrite an existing file. If
+the current number of saved sets is equal to MAXPROP, you must overwrite
+an existing file.
+
+---------------------------------------------------------------------------
+
+Plot parameters: This option leads to an I/O box which lets you control
+node plot size, boundary node value size and format and whether to plot
+boundary values.
+
+---------------------------------------------------------------------------
+
+Export conditions: This option allows you to write the current set of
+boundary condition data to a file on disk in ASCII format. This
+information can be imported into a user program such as a 2-D finite
+element flow model, or merely examined by the user with a text editor.
+
+---------------------------------------------------------------------------
+
+Xtras: Leads to a submenu with some options which have been implemented
+over the years for various reasons and which you may find useful.
+
+*** End of file ***

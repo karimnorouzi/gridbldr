@@ -1,0 +1,25 @@
+
+ZOOMING IN AND OUT
+
+The mouse is now active and waiting for you to zoom in or out on a region
+of the grid.  For general purpose help with mouse window interaction you
+are referred to the Main menu option Help.
+
+The mouse buttons have the following effect:
+
+LEFT CLICK: Depressing and releasing the left mouse button at a point
+centers that location on the screen and zooms in by a factor of 2.
+
+LEFT CLICK and DRAG: Depressing and holding the left mouse button anchors
+the corner of a rubber rectangle. Move the mouse until the rectangle is
+the desired size and then release the left mouse button.  The rectangle is
+automatically scaled so that no distortion will occur when the zoomed
+portion is redrawn.  The screen will be scaled and re-drawn so the
+contents of the rectangle fill the screen.
+
+MIDDLE CLICK: Depressing and releasing the middle mouse button at a point
+centers that location on the screen and zooms out by a factor of 2.
+
+RIGHT: Exit the Zoom +/- procedure.
+
+*** End of file ***

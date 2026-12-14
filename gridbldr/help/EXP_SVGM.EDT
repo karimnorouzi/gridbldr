@@ -1,0 +1,20 @@
+
+MODIFYING THE EXPONENTIAL SEMIVARIOGRAM PARAMETERS
+
+This I/O box allows you to modify the parameters which affect the shape
+and position of the exponential semivariogram function.
+
+There are three editable fields which allow you to change the range
+(essentially the distance the function takes to reach the sill), the
+nugget (y-intercept, initially zero) and the sill (cutoff value, ie.
+function rises until it hits the sill) of the exponential semivariogram.
+
+There are also three push buttons labelled Range, Nugget and Sill which
+allow you to modify the values interactively with the mouse. Just click
+the mouse on the appropriate push-button, then move it left or right to
+modify the range, or up and down to modify the nugget or the sill.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

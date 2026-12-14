@@ -1,0 +1,13 @@
+
+SOME EXTRA SEGMENT ROUTINES
+
+This menu has some odd options which have been implemented over the years
+for various reasons and which you may find useful.
+
+The Edit/Segments/Xtras menu options are described below:
+
+---------------------------------------------------------------------------
+Make chosen nodes: Sets the 2 nodes in each chosen segment to be chosen
+also.
+
+*** End of file ***

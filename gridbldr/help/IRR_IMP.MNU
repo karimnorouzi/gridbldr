@@ -1,0 +1,52 @@
+
+IMPORT OPTIONS DURING GRID GENERATION
+
+The Generate/Irregular/Import menu options are described below:
+
+BOUNDARY: This options allows you to get boundary data from a .GEN file.
+During grid generation, you have the option of storing the data defining
+the outer boundary and any inner boundaries of the grid in a file with the
+extension .GEN.  This option allows you to get this data and edit it
+without having to redefine it with the mouse.
+
+---------------------------------------------------------------------------
+
+DIGITIZED: This option allows you to to read a file containing digitized
+or hand-entered boundary information.  The file must have the following
+structure:
+
+TITLE      ! up to 80 characters .true.     ! .true. for plan view,
+.false. for cross-section Xend Yend  ! These two values are used to signal
+the end of input X Y        !  outer boundary X and y pairs X Y . . . Xend
+Yend  ! signals end of outer boundary X Y        ! inner boundary X and Y
+pairs X Y . . . Xend Yend  ! signals end of inner boundary
+
+You can define inner boundaries until you run out of areas.  The maximum
+number of areas is reported by the Tool menu option Info. An inner
+boundary must subdivide at least one existing area or it will be
+discarded.  After reading a set of inner boundary coordinates, a check is
+done to see if any segments cross a boundary close to an existing node. If
+they do, you will be presented with the `tie-in' menu, which allows you to
+connect the inner boundary to the existing nodeor create a new node.
+
+Once the final inner boundary is read in, you will be allowed to modify
+the boundary data with the GenEdit menu.
+
+---------------------------------------------------------------------------
+
+OVERLAY: This option allows you to read an overlay file (extension .OVR)
+and use it's geometry to scale the screen. The file contains a list of X-,
+Y-coordinate pairs which are plotted on screen as a reference.  Such files
+can be built by hand or constructed from Autocad .DXF files using the
+fortran utility program DXFREAD.FOR. The file must have the following
+structure:
+
+TITLE      ! up to 80 characters .true.     ! .true. for plan view,
+.false. for cross-section Xend Yend  ! These two values are used to signal
+the end of input X Y        !  first set of X and Y pairs X Y . . . Xend
+Yend  ! signals end of first set X Y        !  second set of X and Y pairs
+X Y . . . Xend Yend  ! signals end of second set
+
+Each set of X and Y pairs is joined to form a continuous line.
+
+*** End of file ***

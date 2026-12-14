@@ -1,0 +1,31 @@
+
+PICKING NODES FOR BOUNDARY CONDITION ASSIGNMENT
+
+This menu allows you to choose individual nodes, segments of boundary
+nodes or interior patches and assign a boundary condition to them.
+
+The Edit/Node/Pick menu options are described below:
+
+---------------------------------------------------------------------------
+
+SEGMENT - This option allows you to choose a segment of an outer or inner
+area boundary using the mouse. You will be asked whether you want to
+assign a spatially uniform or variable value to these nodes. If variable,
+you will be asked for the start and end values.  In the case of
+fluid-fluxes, you will be asked further questions which determine how the
+fluxes are distributed.
+
+---------------------------------------------------------------------------
+
+NODE - This option allows you to choose an individual node using the
+mouse. You will be asked to supply a value for the boundary condition.
+
+---------------------------------------------------------------------------
+
+PATCH - This option allows you to choose an odd distribution of nodes
+using the Edit/Node/Pick menu options. You will be asked to supply a value
+for the boundary condition.  In the case of 2nd-type nodes, the value can
+be areally distributed if desired. In this case, an element contributes a
+third of it's area times the supplied value towards the flux at the node.
+
+*** End of file ***

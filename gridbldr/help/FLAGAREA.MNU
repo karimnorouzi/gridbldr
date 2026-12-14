@@ -1,0 +1,21 @@
+
+FLAGGING WHICH AREA BOUNDARIES GET PLOTTED
+
+In some cases, you may want to plot selected area boundaries (eg. a lake)
+for reference in plotted output.  This menu allows you to toggle boundary
+plot flags.  Note that each internal boundary is plotted by both areas
+which share it, so to make it dissappear it is necessary to toggle both
+areas so that their boundaries are not plotted.
+
+The Tool Plot Area menu options are described below:
+
+---------------------------------------------------------------------------
+
+ALL: Set area boundary plot toggles so that all areas are plotted.
+
+---------------------------------------------------------------------------
+
+PICK:  Allows you to toggle the boundary plot flag for a chosen area using
+the mouse.
+
+*** End of file ***

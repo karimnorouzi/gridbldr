@@ -1,0 +1,24 @@
+GENERATING A WEDGE GRID
+
+This input box allows you to enter the parameters necessary to generate a
+wedge(radial) grid.
+
+This is essentially a deformed rectangular grid.  Simply enter the desired
+values for the inner and outer radius, degrees of arc and the desired
+number of nodes along the edge and arc.  The edge corresponds to the
+X-axis (from inner to outer radius) and the arc corresponds to the Y-axis
+(around the inner radius). Although you can enter up to 999 nodes along
+each axis, be aware that it can take a long time to generate and
+manipulate a grid with more than a few tens of thousands of nodes.
+
+Lengths are dimensionless and could represent any unit of measure (eg.
+(eg. feet, metres etc.). Once you enter these values, the screen will be
+cleared and a set of axes and a rectangular grid will be drawn. The
+program automatically uses a log scaling factor when determining where to
+place nodes along the edge.  The spacing increases as you move away from
+the inner radius.
+
+For general purpose help with I/O box interaction you are referred to the
+Main menu option Help.
+
+*** End of file ***

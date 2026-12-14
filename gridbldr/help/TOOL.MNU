@@ -1,0 +1,53 @@
+
+TOOL MENU
+
+Because you may want to use these options at any time (eg. zoom) they are
+placed together in this menu which is usually accessible by pressing the
+F2 special function key while inside a regular menu.  This menu and any
+submenus are coloured blue so that they can be easily differentiated from
+the regular menus.
+
+The tool menu options are described below:
+
+PLOT: Make changes which affect the placement, size, colour, format etc of
+the various plotted objects.
+
+---------------------------------------------------------------------------
+
+ZOOM: Jumps in to the Zoom submenu which allows you to zoom in on a
+subregion of the grid or restore it to full screen.  This is useful when
+you want to examine or define something in detail.
+
+---------------------------------------------------------------------------
+
+MOUSE: Define the precision of the coordinates returned by the mouse.
+
+---------------------------------------------------------------------------
+
+HARDCOPY: Leads to a submenu which allows you to dump the screen contents
+to a plotter or file, adjust the relationship of size and position of
+screen versus plotter plots and set the graphics driver.
+
+---------------------------------------------------------------------------
+
+REFRESH: Causes the current contents of the screen to be replotted.
+
+---------------------------------------------------------------------------
+
+INFO: General grid data including current size and maximum available size
+for a number of parameters are shown on the screen.
+
+---------------------------------------------------------------------------
+
+DIRECTORY: Allows you to change the current directory.  This new directory
+remains in effect for all file I/O operations until you exit the program
+or change the current directory again here.
+
+---------------------------------------------------------------------------
+
+OVERLAY: Allows you to read a file which contains a list of X-,
+Y-coordinate pairs which are plotted on screen as a reference. Such files
+can be built by hand or constructed from Autocad .DXF files using the
+fortran utility program DXFREAD.FOR.
+
+*** End of file ***

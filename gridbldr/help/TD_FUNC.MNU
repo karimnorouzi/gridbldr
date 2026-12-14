@@ -1,0 +1,10 @@
+
+PICK TIME-DEPENDENT FLOW FUNCTION
+
+This menu is composed of the names of all time-dependent flow functions.
+Initially, the functions are all named `UNSET' but this can be altered as
+they are edited using the FUNCTIONS menu option. Pick the desired function
+from the list and press return to use it or press escape to abort the
+procedure.
+
+*** End of file ***
