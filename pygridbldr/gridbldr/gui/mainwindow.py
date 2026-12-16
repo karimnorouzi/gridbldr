@@ -18,6 +18,7 @@ from ..core import generator
 from ..core import ascii_io, bc, wells, overlay as ovr_mod
 from ..core import editing, checks, fielddata, raster, krige
 from ..core import vector, basin, river, quality, meshio_io
+from ..core import simplegen, connections
 from ..core import hydrograph as hyd_mod
 from ..core import cuts as cuts_mod
 
@@ -234,6 +235,22 @@ class MainWindow(QMainWindow):
 
         menu.addSeparator()
         menu.addAction(self.act_quit)
+        menu.addSeparator()
+
+        # ---- Generate menu (winlaf.f90 generate_menu) ----
+        mg = self.menuBar().addMenu("&Generate")
+        a = QAction("&Irregular (boundary -> generate)", self)
+        a.triggered.connect(self.generate_mesh); mg.addAction(a)
+        mg.addSeparator()
+        a = QAction("&Rectangular uniform...", self)
+        a.triggered.connect(self.gen_rectangular); mg.addAction(a)
+        a = QAction("Rectangular &variable (.GLINES)...", self)
+        a.triggered.connect(self.gen_rect_variable); mg.addAction(a)
+        mg.addSeparator()
+        a = QAction("&Wedge...", self)
+        a.triggered.connect(self.gen_wedge); mg.addAction(a)
+        a = QAction("&Layered cross-section...", self)
+        a.triggered.connect(self.gen_layered); mg.addAction(a)
 
         menu = self.menuBar().addMenu("&Edit")
 
@@ -260,11 +277,23 @@ class MainWindow(QMainWindow):
         a = QAction("Apply cuts from .GEN...", self); a.triggered.connect(self.apply_cuts_gen); mmesh.addAction(a)
         a = QAction("Relax grid", self); a.triggered.connect(self.relax_grid); mmesh.addAction(a)
         mmesh.addSeparator()
+        a = QAction("Toggle hole at cursor...", self); a.triggered.connect(self.make_hole); mmesh.addAction(a)
         a = QAction("Area numbers from .GEN...", self); a.triggered.connect(self.area_num_from_gen); mmesh.addAction(a)
         a = QAction("Fit in .OVR...", self); a.triggered.connect(self.fit_in_ovr); mmesh.addAction(a)
 
+        mseg = menu.addMenu("&Segments")
+        a = QAction("Info (chosen segment)", self); a.triggered.connect(self.segment_info); mseg.addAction(a)
+        a = QAction("Make boundary segments (bs)", self); a.triggered.connect(self.make_bnd_segs); mseg.addAction(a)
+        a = QAction("Fix short segments (batch)...", self); a.triggered.connect(self.fix_short_segs); mseg.addAction(a)
+        a = QAction("Make chosen nodes from segments", self); a.triggered.connect(self.seg2_cnodes); mseg.addAction(a)
+        mseg.addSeparator()
+        a = QAction("Split mesh along chosen segments", self); a.triggered.connect(self.split_mesh_selected); mseg.addAction(a)
+        a = QAction("Chosen segment length", self); a.triggered.connect(self.cseg_length); mseg.addAction(a)
+        a = QAction("Toggle segment path (2 chosen nodes)", self); a.triggered.connect(self.seg_path); mseg.addAction(a)
+
         mnode = menu.addMenu("&Node")
         a = QAction("Move node...", self); a.triggered.connect(self.move_node); mnode.addAction(a)
+        a = QAction("&Optimize (bandwidth)", self); a.triggered.connect(self.optimize_bandwidth); mnode.addAction(a)
         a = QAction("Relax chosen nodes", self); a.triggered.connect(self.relax_chosen); mnode.addAction(a)
         mnode.addSeparator()
         a = QAction("Delete 4-connections", self); a.triggered.connect(self.delete_valency4); mnode.addAction(a)
@@ -284,8 +313,12 @@ class MainWindow(QMainWindow):
         a = QAction("Boundaries to TECPLOT from nprop...", self); a.triggered.connect(self.bnd2tec_nprop); nx.addAction(a)
         a = QAction("Nprop vs npoints at a node...", self); a.triggered.connect(self.krig_npoints); nx.addAction(a)
         a = QAction("Save node info...", self); a.triggered.connect(self.save_node_info); nx.addAction(a)
+        a = QAction("Save node connection info to CONNECT.LST...", self); a.triggered.connect(self.save_connect_lst); nx.addAction(a)
+        a = QAction("Pressure head from NPROP - Y coordinate", self); a.triggered.connect(self.pressure_head); nx.addAction(a)
+        a = QAction("Set origin at xmin,ymin", self); a.triggered.connect(self.normalize_origin); nx.addAction(a)
 
         melem = menu.addMenu("&Element")
+        a = QAction("Info (selected element)", self); a.triggered.connect(self.element_info); melem.addAction(a)
         a = QAction("Trim selected elements", self); a.triggered.connect(self.trim_elems); melem.addAction(a)
         a = QAction("Refine selected elements", self); a.triggered.connect(self.refine_elems); melem.addAction(a)
         msel2 = melem.addMenu("Sel&ection")
@@ -321,8 +354,13 @@ class MainWindow(QMainWindow):
         mrast.addSeparator()
         a = QAction("Overlay to TECPLOT from raster...", self); a.triggered.connect(self.ovr2tec_raster); mrast.addAction(a)
         a = QAction("Field data to TECPLOT from raster...", self); a.triggered.connect(self.fld2tec_raster); mrast.addAction(a)
+        mrast.addSeparator()
+        a = QAction("Save raster...", self); a.triggered.connect(self.save_raster); mrast.addAction(a)
+        a = QAction("Kill raster", self); a.triggered.connect(self.kill_raster); mrast.addAction(a)
+        a = QAction("Show raster", self); a.triggered.connect(self.show_raster); mrast.addAction(a)
 
         mwell = menu.addMenu("&Wells")
+        a = QAction("Show potential well locations...", self); a.triggered.connect(self.show_wells); mwell.addAction(a)
         a = QAction("Read well file...", self); a.triggered.connect(self.read_wells); mwell.addAction(a)
         a = QAction("Make wells", self); a.triggered.connect(self.make_wells); mwell.addAction(a)
         a = QAction("Refine wells", self); a.triggered.connect(self.refine_wells); mwell.addAction(a)
@@ -398,6 +436,7 @@ class MainWindow(QMainWindow):
         menu = self.menuBar().addMenu("&Check")
         a = QAction("Zero-area elements", self); a.triggered.connect(self.check_zero_area); menu.addAction(a)
         a = QAction("Closest node pairs", self); a.triggered.connect(self.check_closest); menu.addAction(a)
+        a = QAction("4 node connections", self); a.triggered.connect(self.delete_valency4); menu.addAction(a)
         a = QAction("Relax grid", self); a.triggered.connect(self.relax_grid); menu.addAction(a)
         menu.addSeparator()
         a = QAction("Write .chk file...", self); a.triggered.connect(self.write_chk); menu.addAction(a)
@@ -1890,6 +1929,391 @@ class MainWindow(QMainWindow):
                   f"= {d:.6g}")
         QMessageBox.information(self, "Distance",
                                 f"Distance = {d:.6g}")
+
+    # ------------------------------------------------------------------
+    # Generate menu (winlaf.f90 generate_menu -> simplegen)
+    # ------------------------------------------------------------------
+    def _set_generated(self, grid, msg):
+        self._set_grid(grid)
+        self._file_path = None
+        self._field_data = None
+        self._raster = None
+        self._velocity = None
+        self._log(msg)
+
+    def gen_rectangular(self):
+        """Rectangular uniform grid (gen.f90 rect_gen / simplegen)."""
+        msgs = ["title", "x min", "x max", "y min", "y max",
+                "n nodes in X", "n nodes in Y"]
+        vals = []
+        idx = 0
+        title, ok = QInputDialog.getText(self, "Rectangular grid", "title:")
+        if not ok:
+            return
+        for label, default in [("x min", "0"), ("x max", "100"),
+                               ("y min", "0"), ("y max", "100"),
+                               ("n nodes in X", "5"),
+                               ("n nodes in Y", "5")]:
+            v, ok = QInputDialog.getText(self, "Rectangular grid",
+                                         f"{label}:", text=default)
+            if not ok:
+                return
+            try:
+                vals.append(float(v) if label.startswith("n ") is False
+                            else int(v))
+            except Exception:
+                vals.append(default)
+        xmin, xmax, ymin, ymax = vals[0], vals[1], vals[2], vals[3]
+        nx, ny = int(vals[4]), int(vals[5])
+        try:
+            out = simplegen.rectangular_grid(title or "rectangular",
+                                             xmin, xmax, ymin, ymax,
+                                             nx, ny)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Rectangular grid", str(exc))
+            return
+        self._set_generated(out, f"Generated rectangular grid: "
+                                  f"{out.nn} nodes, {out.ne} elements")
+
+    def gen_rect_variable(self):
+        """Rectangular grid with variable spacing from a .GLINES file."""
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Rectangular variable grid", DEMO_DIR,
+            "Grid lines (*.glines *.GLINES);;All files (*)")
+        if not path:
+            return
+        try:
+            xs, ys = simplegen.read_glines(path)
+            out = simplegen.rectangular_variable_grid(
+                os.path.basename(path), xs, ys)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Rectangular variable grid",
+                                 str(exc))
+            return
+        self._set_generated(out, f"Generated variable grid from {path}: "
+                                  f"{out.nn} nodes, {out.ne} elements")
+
+    def gen_wedge(self):
+        """Wedge (radial) grid (gen.f90 wedge_gen / simplegen)."""
+        title, ok = QInputDialog.getText(self, "Wedge grid", "title:",
+                                         text="wedge")
+        if not ok:
+            return
+        fields = [("inner radius", "1.0"), ("outer radius", "10.0"),
+                  ("theta min (deg)", "0"), ("theta max (deg)", "90"),
+                  ("n radial", "5"), ("n arc", "5")]
+        vals = []
+        for label, default in fields:
+            v, ok = QInputDialog.getText(self, "Wedge grid",
+                                         f"{label}:", text=default)
+            if not ok:
+                return
+            vals.append(v)
+        try:
+            out = simplegen.wedge_grid(
+                title, float(vals[0]), float(vals[1]),
+                float(vals[2]), float(vals[3]),
+                int(vals[4]), int(vals[5]))
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Wedge grid", str(exc))
+            return
+        self._set_generated(out, f"Generated wedge grid: {out.nn} nodes, "
+                                  f"{out.ne} elements")
+
+    def gen_layered(self):
+        """Layered cross-section grid (gen.f90 layer_gen)."""
+        title, ok = QInputDialog.getText(self, "Layered grid", "title:",
+                                         text="layered")
+        if not ok:
+            return
+        npts_s, ok = QInputDialog.getText(self, "Layered grid",
+                                          "nodes per layer (comma list):",
+                                          text="3,3")
+        if not ok:
+            return
+        nlay_s, ok = QInputDialog.getText(self, "Layered grid",
+                                          "number of layers:", text="2")
+        if not ok:
+            return
+        cps_s, ok = QInputDialog.getText(
+            self, "Layered grid",
+            "control points [x base t1 t2 (dx)] - one per line, "
+            "comma-separated:", text="0,0,10,20; 100,0,12,22")
+        if not ok:
+            return
+        try:
+            npts = [int(x) for x in npts_s.replace(";", ",").split(",") if x]
+            nlay = int(nlay_s)
+            cps = []
+            for chunk in cps_s.split(";"):
+                toks = [float(t) for t in chunk.strip().split(",") if t]
+                if len(toks) >= 3 + nlay - 1:
+                    cps.append(toks)
+            out = simplegen.layered_grid(title or "layered", cps, npts, nlay)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Layered grid", str(exc))
+            return
+        self._set_generated(out, f"Generated layered grid: {out.nn} nodes, "
+                                  f"{out.ne} elements")
+
+    # ------------------------------------------------------------------
+    # Node / Element / Segment info and optimise
+    # ------------------------------------------------------------------
+    def optimize_bandwidth(self):
+        """Renumber nodes to minimise the matrix bandwidth
+        (gridbldr.f90 optimize_grid -> connections)."""
+        if not self._require_grid():
+            return
+        if self.grid.ne == 0:
+            QMessageBox.information(self, "Optimize",
+                                    "No elements to optimise.")
+            return
+        b0 = connections.bandwidth(self.grid)
+        try:
+            perm = connections.optimize_bandwidth(self.grid)
+            connections.apply_renumbering(self.grid, perm)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Optimize", str(exc))
+            return
+        b1 = connections.bandwidth(self.grid)
+        self._refresh_grid(f"Optimized bandwidth {b0} -> {b1}")
+
+    def element_info(self):
+        """Show information on the first selected element
+        (el.f90 show_element)."""
+        if not self._require_grid():
+            return
+        elems = self._chosen_elems()
+        if not elems:
+            QMessageBox.information(self, "Element info",
+                                    "Select an element first.")
+            return
+        e = elems[0] + 1
+        a, b, c = self.grid.in_[e - 1]
+        xc, yc = editing.element_centroid(self.grid, e)
+        info = (f"Element {e}\n"
+                f"Nodes: {a}, {b}, {c}\n"
+                f"Area: {self.grid.el_area[e-1]}\n"
+                f"eprop: {self.grid.eprop[e-1]:.6g}\n"
+                f"centroid: ({xc:.4g}, {yc:.4g})")
+        if self.grid.elem_flag and e <= len(self.grid.elem_flag):
+            info += f"\nflags: {self.grid.elem_flag[e-1]}"
+        QMessageBox.information(self, "Element info", info)
+
+    def segment_info(self):
+        """Show information on the chosen segments (segs.f90 show_seg)."""
+        if not self._require_grid():
+            return
+        segs = self.grid.edge_segments()
+        if len(self.grid.seg_flag) != len(segs):
+            QMessageBox.information(self, "Segment info",
+                                    "No segments are chosen.")
+            return
+        bit = 1 << iofmt.CHOSEN
+        chosen = [i for i, f in enumerate(self.grid.seg_flag)
+                  if f & bit]
+        if not chosen:
+            QMessageBox.information(self, "Segment info",
+                                    "No segments are chosen.")
+            return
+        lines = []
+        for i in chosen[:50]:
+            n1, n2, e1, e2 = segs[i]
+            x1, y1 = self.grid.x[n1-1], self.grid.y[n1-1]
+            x2, y2 = self.grid.x[n2-1], self.grid.y[n2-1]
+            d = math.hypot(x1-x2, y1-y2)
+            lines.append(f"seg {i+1}: ({n1},{n2}) len={d:.4g} "
+                         f"el=({e1},{e2})")
+        if len(chosen) > 50:
+            lines.append(f"... and {len(chosen)-50} more")
+        QMessageBox.information(
+            self, "Segment info",
+            f"{len(chosen)} chosen segment(s):\n" + "\n".join(lines))
+
+    def seg2_cnodes(self):
+        """Make chosen nodes from chosen segments (segs.f90 seg2_cnodes).
+
+        Every node that lies on a chosen segment becomes chosen.
+        """
+        if not self._require_grid():
+            return
+        segs = self.grid.edge_segments()
+        if len(self.grid.seg_flag) != len(segs):
+            QMessageBox.information(self, "Make chosen nodes",
+                                    "No segments are chosen.")
+            return
+        bit = 1 << iofmt.CHOSEN
+        node_set = set()
+        cnt = 0
+        for i, (q, r, _e1, _e2) in enumerate(segs):
+            if self.grid.seg_flag[i] & bit:
+                node_set.add(q)
+                node_set.add(r)
+                cnt += 1
+        for n in node_set:
+            self.grid.node_flag[n - 1] |= bit
+        self.view.set_selected_nodes(
+            [n - 1 for n in sorted(node_set)])
+        self._refresh_grid(f"Chose nodes from {cnt} segments "
+                           f"({len(node_set)} nodes)")
+
+    # ------------------------------------------------------------------
+    # Raster: Save / Kill / Show (dem.f90 raster_menu)
+    # ------------------------------------------------------------------
+    def save_raster(self):
+        if not self._require_raster():
+            return
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Save raster", DEMO_DIR,
+            "ASCII raster (*.asc);;ESRI e00 (*.e00);;All files (*)")
+        if not path:
+            return
+        try:
+            if path.lower().endswith(".e00"):
+                self._raster.save_e00(path)
+            else:
+                self._raster.save(path)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Save raster", str(exc))
+            return
+        self._log(f"Saved raster to {path}")
+
+    def kill_raster(self):
+        if not self._require_raster():
+            return
+        self._raster = None
+        self._log("Removed raster")
+
+    def show_raster(self):
+        """Log raster extents / sample values (dem.f90 show_raster)."""
+        if not self._require_raster():
+            return
+        r = self._raster
+        self._log(f"Raster: {r.ncols} x {r.nrows} cells, "
+                  f"x [{r.xll:.4g}, {r.xmax:.4g}], "
+                  f"y [{r.yll:.4g}, {r.ymax:.4g}]")
+        if getattr(r, "name", None):
+            self._log(f"  name: {r.name}")
+
+    # ------------------------------------------------------------------
+    # Wells: Show potential well locations (well.f90 show_wells)
+    # ------------------------------------------------------------------
+    def show_wells(self):
+        """List and mark the wells from a .wel file on the mesh."""
+        if not self._require_grid():
+            return
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Show potential well locations", DEMO_DIR,
+            "Well files (*.wel);;All files (*)")
+        if not path:
+            return
+        try:
+            esize, wl = wells.read_wells(self.grid, path)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Show wells", str(exc))
+            return
+        # highlight the well nodes
+        node_indices = [n - 1 for _, _, n in wl]
+        self.view.set_selected_nodes(node_indices)
+        webit = 1 << iofmt.WELL
+        flagged = sum(1 for n in set(node_indices)
+                      if n < self.grid.nn and
+                      self.grid.node_flag[n] & webit)
+        self._log(f"Show wells: read {len(wl)} wells from {path} "
+                  f"(esize={esize})")
+        QMessageBox.information(
+            self, "Wells",
+            f"{len(wl)} well position(s) read from {path}.\n"
+            f"{flagged} already flagged (bit WELL).\n"
+            "The wells are highlighted; use 'Make wells' to place them.")
+
+    def save_connect_lst(self):
+        """Write nodal connection data to CONNECT.LST
+        (nd.f90 save_conns)."""
+        if not self._require_grid():
+            return
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Save connection info", DEMO_DIR,
+            "Connection list (CONNECT.LST);;All files (*)")
+        if not path:
+            return
+        try:
+            connections.write_connect_lst(self.grid, path)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Save connections", str(exc))
+            return
+        self._log(f"Wrote connection info to {path}")
+
+    def pressure_head(self):
+        """Convert head to pressure head: nprop = nprop - y
+        (nd.f90 press_head)."""
+        if not self._require_grid():
+            return
+        if not self.grid.nprop:
+            QMessageBox.information(
+                self, "Pressure head", "No nprop values (load nprop first).")
+            return
+        editing.pressure_head_from_nprop(self.grid)
+        self._refresh_grid("Converted head to pressure head "
+                           "(nprop = nprop - y)")
+
+    def make_bnd_segs(self):
+        """Form ordered sets of boundary segments for each area
+        (segs.f90 make_bnd_segs)."""
+        if not self._require_grid():
+            return
+        try:
+            editing.make_bnd_segs(self.grid)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Make boundary segments",
+                                 str(exc))
+            return
+        n = sum(len(b) for b in self.grid.bs) if self.grid.bs else 0
+        self._log(f"Made boundary segment lists for {self.grid.area} "
+                  f"area(s): {n} segment(s) total")
+        self.view.mark_dirty(); self.view.update()
+
+    def fix_short_segs(self):
+        """Batch removal of short boundary segments
+        (gen2.f90 fix_short_segs_batch)."""
+        if not self._require_grid():
+            return
+        segl, ok = QInputDialog.getDouble(
+            self, "Fix short segments",
+            "Minimum segment length (units):", 1.0, 1e-9, 1e12, 9)
+        if not ok:
+            return
+        try:
+            n = checks.fix_short_segs_batch(self.grid, segl)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Fix short segments", str(exc))
+            return
+        self.view.clear_selection()
+        self._refresh_grid(f"Fixed short segments: removed {n} "
+                           f"segment(s) (boundary nodes now "
+                           f"{self.grid.nn})")
+
+    def make_hole(self):
+        """Make / remove a hole by toggling the area containing the
+        clicked point (gen.f90 make_hole)."""
+        if not self._require_grid():
+            return
+        x, ok = QInputDialog.getDouble(self, "Toggle hole", "X:")
+        if not ok:
+            return
+        y, ok = QInputDialog.getDouble(self, "Toggle hole", "Y:")
+        if not ok:
+            return
+        try:
+            a = editing.toggle_hole(self.grid, x, y)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Toggle hole", str(exc))
+            return
+        if a:
+            self.area_panel.set_grid(self.grid)
+            self._refresh_grid(f"Toggled hole flag on area {a}")
+        else:
+            self._log("No area found at that point")
 
     def _require_field(self):
         if self._field_data is None:
