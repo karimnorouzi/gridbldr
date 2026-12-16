@@ -1,3 +1,0 @@
-[console_scripts]
-pygridbldr = gridbldr.gui.app:main
-pygridbldr-core = gridbldr.gui.app:main
