@@ -356,6 +356,16 @@ def layered_grid(title: str,
 
     # For a column x, the layer k has thickness = tops[k]-tops[k-1]
     # with tops[-1]=base.
+    #
+    # npts[k] is the number of nodes *across* layer k (exactly like the
+    # Fortran "Number of nodes across layer", gen.f90 layer_gen).  The
+    # layer thickness is divided into npts[k]-1 intervals so node k
+    # sits on an interval boundary, mirroring the Fortran
+    #   dy=(ytop-ybot)/(nnlyr(j)-1); ycur=ybot
+    #   do k=start,nnlyr(j): new_node(xcur,ycur); ycur=ycur+dy
+    # Interior layers (j>1) start at ybot+dy (the shared top of the
+    # previous layer has already been created), i.e. they contribute
+    # only npts[j]-1 *new* nodes.
     ycols = []                       # ycols[i] = list of y per column
     for icp in range(ncp):
         ys = [bases[icp]]
@@ -364,8 +374,10 @@ def layered_grid(title: str,
             t = tops[k][icp]
             if t < prev or abs(t - prev) < 1e-12:
                 continue           # zero-thickness layer
-            for m in range(1, npts[k]):
-                ys.append(prev + (t - prev) * m / npts[k])
+            n = int(npts[k])
+            if n >= 2:
+                for m in range(1, n):
+                    ys.append(prev + (t - prev) * m / (n - 1))
             prev = t
         ycols.append(ys)
 

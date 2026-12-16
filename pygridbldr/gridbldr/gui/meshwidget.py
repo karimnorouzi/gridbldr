@@ -723,7 +723,11 @@ class MeshWidget(QOpenGLWidget):
             return
         if e.button() == Qt.LeftButton:
             self._picking = True
-            self._rubber = QPoint(e.pos())
+            # always keep _rubber as a QRectF -- a bare QPoint would crash
+            # the paint pass (fillRect/drawRect) if it fires before the
+            # first mouse-move updates the rectangle.
+            pos = QPointF(e.pos())
+            self._rubber = QRectF(pos, pos)
         elif e.button() == Qt.RightButton:
             kind, ids = self.pick_at(e.pos().x(), e.pos().y())
             if kind == "node" and ids:
@@ -753,7 +757,8 @@ class MeshWidget(QOpenGLWidget):
             self.viewChanged.emit()
             self.update()
         elif self._picking and self._rubber is not None:
-            self._rubber = QRectF(self._rubber, e.pos()).normalized()
+            self._rubber = QRectF(self._rubber.topLeft(),
+                                  QPointF(e.pos())).normalized()
             self.update()
         e.accept()
 

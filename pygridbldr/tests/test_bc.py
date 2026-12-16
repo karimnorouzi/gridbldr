@@ -145,4 +145,52 @@ class TestXtras:
         assert "sumflux" in txt
 
 
+class TestVnorm:
+    """calc_vnorm / calc_vnorm_leaving semantics (bnd.f90)."""
+
+    def _elem(self):
+        """A one-element square-ish grid on the outer boundary."""
+        from gridbldr.core.generator import generate
+        g = build_square(elength=400.0)
+        generate(g, engine="advancing_front", progress=lambda p, m: None)
+        return g
+
+    def test_no_velocity_zero(self):
+        g = self._elem()
+        # without any velocity set, _vnorm returns 0 (Fortran default)
+        obn = g.obn[1:]
+        n1, n2 = obn[0], obn[1]
+        nel = bc.find_bel(g, n1, n2)
+        assert bc._vnorm(g, nel, n1, n2, True) == 0.0
+        assert bc._vnorm(g, nel, n1, n2, False) == 0.0
+
+    def test_flux_leaving_uses_velocity(self, tmp_path):
+        g = self._elem()
+        nvel = g.ne
+        # uniform rightward x-velocity on every element
+        vel = [(1.0e-3, 0.0)] * nvel
+        p = str(tmp_path / "flux.leav")
+        total = bc.flux_leaving(g, p, velocity=vel)
+        assert isinstance(total, float)
+        txt = open(p).read()
+        assert "sumflux" in txt
+        # with a zero velocity vector the total must be 0
+        total0 = bc.flux_leaving(g, p, velocity=[(0.0, 0.0)] * nvel)
+        assert total0 == 0.0
+
+    def test_ltg3_uses_velocity_entering(self, tmp_path):
+        # For save_ltg3 the velocity is counted when it *enters* the
+        # segment (calc_vnorm), the mirror of flux_leaving.
+        g = self._elem()
+        obn = g.obn[1:]
+        # 3rd-type on all outer boundary nodes
+        bc.set_third(g, obn, 0.5)
+        vel = [(1.0e-3, 0.0)] * g.ne
+        p = str(tmp_path / "lt.ltg3")
+        bc.ltg3(g, p, velocity=vel)
+        txt = open(p).read()
+        head = int(txt.split()[0])
+        assert head >= 0
+
+
 import struct  # noqa: E402  (imported late for the except clause above)

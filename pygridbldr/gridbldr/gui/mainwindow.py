@@ -178,6 +178,10 @@ class MainWindow(QMainWindow):
         a = QAction("Grid &.grd ascii...", self); a.triggered.connect(self.import_ascii); imp.addAction(a)
         a = QAction("Grid &.grd binary...", self); a.triggered.connect(self.import_binary); imp.addAction(a)
         a = QAction("&Overlay (.ovr)...", self); a.triggered.connect(self.import_overlay); imp.addAction(a)
+        imp.addSeparator()
+        a = QAction("Shapefile &boundary...", self); a.triggered.connect(self.import_shp_boundary); imp.addAction(a)
+        a = QAction("Shapefile &stream/river...", self); a.triggered.connect(self.import_shp_stream); imp.addAction(a)
+        a = QAction("Shapefile boundary + &stream...", self); a.triggered.connect(self.import_shp_both); imp.addAction(a)
 
         menu.addAction(self.act_open)
         menu.addAction(self.act_generate)
@@ -243,11 +247,16 @@ class MainWindow(QMainWindow):
         msel.addSeparator()
         a = QAction("Head = elevation", self); a.triggered.connect(self.head_eq_elev); msel.addAction(a)
         a = QAction("Head = nprop", self); a.triggered.connect(self.head_eq_nprop); msel.addAction(a)
+        msel.addSeparator()
+        a = QAction("Expand chosen nodes", self); a.triggered.connect(self.expand_n_chosen); msel.addAction(a)
 
         mmesh = menu.addMenu("&Mesh")
         a = QAction("Trim selected elements", self); a.triggered.connect(self.trim_elems); mmesh.addAction(a)
         a = QAction("Refine selected elements", self); a.triggered.connect(self.refine_elems); mmesh.addAction(a)
         a = QAction("Split mesh along chosen segments", self); a.triggered.connect(self.split_mesh_selected); mmesh.addAction(a)
+        a = QAction("Chosen segment length", self); a.triggered.connect(self.cseg_length); mmesh.addAction(a)
+        a = QAction("Toggle segment path (2 chosen nodes)", self); a.triggered.connect(self.seg_path); mmesh.addAction(a)
+        a = QAction("Refine chosen boundary segments...", self); a.triggered.connect(self.refine_boundary); mmesh.addAction(a)
         a = QAction("Apply cuts from .GEN...", self); a.triggered.connect(self.apply_cuts_gen); mmesh.addAction(a)
         a = QAction("Relax grid", self); a.triggered.connect(self.relax_grid); mmesh.addAction(a)
         mmesh.addSeparator()
@@ -279,6 +288,8 @@ class MainWindow(QMainWindow):
         melem = menu.addMenu("&Element")
         a = QAction("Trim selected elements", self); a.triggered.connect(self.trim_elems); melem.addAction(a)
         a = QAction("Refine selected elements", self); a.triggered.connect(self.refine_elems); melem.addAction(a)
+        msel2 = melem.addMenu("Sel&ection")
+        a = QAction("Expand chosen elements", self); a.triggered.connect(self.expand_e_chosen); msel2.addAction(a)
         melem.addSeparator()
         a = QAction("eprop from area", self); a.triggered.connect(self.eprop_from_area); melem.addAction(a)
         a = QAction("area from eprop", self); a.triggered.connect(self.area_from_eprop); melem.addAction(a)
@@ -325,6 +336,8 @@ class MainWindow(QMainWindow):
         a = QAction("Export bc...", self); a.triggered.connect(self.export_bc); mbc.addAction(a)
         a = QAction("Load exported bc...", self); a.triggered.connect(self.load_export_bc); mbc.addAction(a)
         mbc.addSeparator()
+        a = QAction("Reset boundary node types", self); a.triggered.connect(self.set_bnode_types); mbc.addAction(a)
+        mbc.addSeparator()
         a = QAction("Stream function file...", self); a.triggered.connect(self.sfunc); mbc.addAction(a)
         a = QAction("ltg3 file...", self); a.triggered.connect(self.ltg3); mbc.addAction(a)
         a = QAction("Flux leaving file...", self); a.triggered.connect(self.flux_leaving); mbc.addAction(a)
@@ -345,12 +358,16 @@ class MainWindow(QMainWindow):
         a = QAction("Basin summary...", self); a.triggered.connect(self.basin_summary); mbasin.addAction(a)
         a = QAction("Exit elevations -> log", self); a.triggered.connect(self.basin_exit_log); mbasin.addAction(a)
         a = QAction("nprop from exit elevation", self); a.triggered.connect(self.nprop_from_basin_exit); mbasin.addAction(a)
+        a = QAction("Remove plateaus (nprop)", self); a.triggered.connect(self.remove_plateaus); mbasin.addAction(a)
 
         mriv = menu.addMenu("&River")
         a = QAction("Read reach file...", self); a.triggered.connect(self.read_reach); mriv.addAction(a)
         a = QAction("Save reach file...", self); a.triggered.connect(self.save_reach); mriv.addAction(a)
         a = QAction("Read HEC2 cross sections...", self); a.triggered.connect(self.read_hec2); mriv.addAction(a)
+        a = QAction("Project HEC2 onto reach", self); a.triggered.connect(self.hec2_project); mriv.addAction(a)
+        a = QAction("Assign HEC2 elevations (nprop)", self); a.triggered.connect(self.hec2_elev); mriv.addAction(a)
         a = QAction("Chain segments to reach", self); a.triggered.connect(self.chain_reach); mriv.addAction(a)
+        a = QAction("Calc element gradient vectors (evx/evy)", self); a.triggered.connect(self.calc_grad_vec); mriv.addAction(a)
 
         mhyd = menu.addMenu("&Hydrograph")
         a = QAction("Add hydrograph from chosen nodes", self); a.triggered.connect(self.add_hydrograph); mhyd.addAction(a)
@@ -650,6 +667,88 @@ class MainWindow(QMainWindow):
             return
         self._log(f"Overlay {path}: {self._overlay.nlists} lists")
 
+    # ------------------------------------------------------------------
+    # shapefile import (boundary / stream)
+    # ------------------------------------------------------------------
+    def _shp_prompt(self, what, ext="*.shp *.gpkg *.geojson *.json"):
+        return QFileDialog.getOpenFileName(
+            self, f"Import {what} shapefile", DEMO_DIR,
+            f"GIS files ({ext});;All files (*)")
+
+    def import_shp_boundary(self):
+        path, _ = self._shp_prompt("boundary")
+        if not path:
+            return
+        try:
+            import geopandas as gpd
+            from ..core import shp_io
+            gdf = gpd.read_file(path)
+            grid, epsg = shp_io.boundary_to_grid(gdf, progress=None)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Import failed", str(exc))
+            return
+        self._set_grid(grid)
+        self._file_path = None
+        self._log(f"Imported boundary {path}: {grid.nn} nodes, "
+                  f"{grid.area} areas" +
+                  (f" (projected EPSG:{epsg})" if epsg else ""))
+        self._log("Press Ctrl+G to generate the mesh")
+
+    def import_shp_stream(self):
+        if not self.grid or self.grid.nn == 0:
+            QMessageBox.information(
+                self, "Import stream",
+                "Load a boundary shapefile (File > Import > Shapefile "
+                "boundary) first, or use 'boundary + stream'.")
+            return
+        path, _ = self._shp_prompt("stream/river")
+        if not path:
+            return
+        try:
+            import geopandas as gpd
+            from ..core import shp_io
+            from ..core import cuts
+            gdf = gpd.read_file(path)
+            lines, _ = shp_io.stream_to_cuts(gdf)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Import failed", str(exc))
+            return
+        try:
+            n = shp_io.apply_cuts(self.grid, lines)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Apply stream failed", str(exc))
+            return
+        self.view.set_grid(self.grid)
+        self._log(f"Imported stream {path}: {len(lines)} line(s), "
+                  f"{n} boundary intercept(s)")
+        self._log("Press Ctrl+G to generate the mesh")
+
+    def import_shp_both(self):
+        path, _ = self._shp_prompt("boundary")
+        if not path:
+            return
+        spath, _ = self._shp_prompt("stream/river")
+        if not spath:
+            return
+        try:
+            import geopandas as gpd
+            from ..core import shp_io
+            bdf = gpd.read_file(path)
+            sdf = gpd.read_file(spath)
+            grid, epsg, cuts = shp_io.build_with_stream(
+                bdf, sdf, progress=None)
+            n = shp_io.apply_cuts(grid, cuts)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Import failed", str(exc))
+            return
+        self._set_grid(grid)
+        self._file_path = None
+        self._log(f"Imported boundary+stream {path}: {grid.nn} nodes, "
+                  f"{grid.area} areas, {len(cuts)} stream line(s), "
+                  f"{n} intercept(s)" +
+                  (f" (EPSG:{epsg})" if epsg else ""))
+        self._log("Press Ctrl+G to generate the mesh")
+
     def export_all_ascii(self):
         if not self._require_grid():
             return
@@ -845,6 +944,21 @@ class MainWindow(QMainWindow):
             return
         self._log(f"Saved chosen nodes to {path}")
 
+    def save_sch_ascii(self):
+        if not self._require_grid():
+            return
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Save chosen segments", DEMO_DIR,
+            "chosen segments file (*.sch *.*)")
+        if not path:
+            return
+        try:
+            ascii_io.save_sch_ascii(self.grid, path)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Save failed", str(exc))
+            return
+        self._log(f"Saved chosen segments to {path}")
+
     def load_nprop(self):
         if not self._require_grid():
             return
@@ -934,6 +1048,28 @@ class MainWindow(QMainWindow):
              if self.grid.node_flag[i - 1] & (1 << iofmt.CHOSEN)])
         self._log(f"Read chosen nodes '{name}' from {path}")
 
+    def load_sch_ascii(self):
+        if not self._require_grid():
+            return
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Read chosen segments", DEMO_DIR,
+            "chosen segments file (*.sch *.*)")
+        if not path:
+            return
+        try:
+            name = ascii_io.read_sch_ascii(self.grid, path)
+        except Exception:
+            try:
+                name = ascii_io.read_sch_binary(self.grid, path)
+            except Exception as exc:        # noqa: BLE001
+                QMessageBox.critical(self, "Read failed", str(exc))
+                return
+        self.view.set_selected_nodes(
+            [i for i in range(1, self.grid.nn + 1)
+             if self.grid.node_flag[i - 1] & (1 << iofmt.CHOSEN)])
+        self.view.mark_dirty(); self.view.update()
+        self._log(f"Read chosen segments '{name}' from {path}")
+
     # ------------------------------------------------------------------
     # edit menu: selection / mesh / node / element / field / raster /
     # wells / bc slots
@@ -943,6 +1079,32 @@ class MainWindow(QMainWindow):
 
     def _chosen_elems(self):
         return list(self.view.selected_elements())
+
+    def expand_n_chosen(self):
+        if not self._require_grid():
+            return
+        try:
+            added = editing.expand_n_chosen(self.grid)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Expand chosen nodes", str(exc))
+            return
+        self.view.set_selected_nodes(
+            [i for i in range(1, self.grid.nn + 1)
+             if self.grid.node_flag[i - 1] & (1 << iofmt.CHOSEN)])
+        self._refresh_grid(f"Expanded chosen nodes ({added} new)")
+
+    def expand_e_chosen(self):
+        if not self._require_grid():
+            return
+        try:
+            added = editing.expand_e_chosen(self.grid)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Expand chosen elements", str(exc))
+            return
+        elems = [i for i, f in enumerate(self.grid.elem_flag, 1)
+                 if f & (1 << iofmt.CHOSEN)] if self.grid.elem_flag else []
+        self.view.set_selected_elements(elems)
+        self._refresh_grid(f"Expanded chosen elements ({added} new)")
 
     def set_bc_1(self):
         nodes = self._chosen_nodes()
@@ -1002,6 +1164,17 @@ class MainWindow(QMainWindow):
         self.view.mark_dirty(); self.view.update()
         self._log("Set 1st-type head = nodal property (chosen nodes)")
 
+    def set_bnode_types(self):
+        if not self._require_grid():
+            return
+        try:
+            bc.set_bnode_types(self.grid)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Boundary node types", str(exc))
+            return
+        self.view.mark_dirty(); self.view.update()
+        self._log("Reset boundary node types from boundary lists")
+
     def _refresh_grid(self, msg):
         self._update_stats()
         self.view.mark_dirty()
@@ -1054,6 +1227,53 @@ class MainWindow(QMainWindow):
         self._refresh_grid(
             f"Split mesh along {len(wall)} segments: created "
             f"{n} duplicate node(s)")
+
+    def cseg_length(self):
+        """Report total length/count of the chosen segments
+        (segs.f90 cseg_length)."""
+        if not self._require_grid():
+            return
+        total, n = editing.cseg_length(self.grid)
+        self._log(f"Chosen length is {total:.5g} in {n} segments")
+
+    def seg_path(self):
+        """Toggle the chosen segments along the greedy nearest path
+        between the first and last chosen nodes (tog_s_line, segs.f90)."""
+        if not self._require_grid():
+            return
+        nodes = self._chosen_nodes()
+        if len(nodes) < 2:
+            QMessageBox.information(
+                self, "Segment path",
+                "Select at least 2 chain nodes first (right-click).")
+            return
+        path = editing.seg_path(
+            self.grid, nodes[0] + 1, nodes[-1] + 1, toggle=True)
+        self.view.mark_dirty(); self.view.update()
+        self._log(f"Toggled segment path through {len(path)} node(s)")
+
+    def refine_boundary(self):
+        """Subdivide selected boundary segments to a target size
+        (gen.f90 refine_boundary)."""
+        if not self._require_grid():
+            return
+        nodes = self._chosen_nodes()
+        if len(nodes) < 2:
+            QMessageBox.information(
+                self, "Refine boundary",
+                "Chose at least 2 boundary nodes first (right-click).")
+            return
+        val, ok = QInputDialog.getDouble(
+            self, "Refine boundary", "Element length:", 200.0, 1.0)
+        if not ok:
+            return
+        try:
+            n = generator.refine_boundary(self.grid, elength=val)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Refine boundary", str(exc))
+            return
+        self.view.clear_selection()
+        self._refresh_grid(f"Refined boundary: inserted {n} new node(s)")
 
     def apply_cuts_gen(self):
         """Apply any cut (addline) lines from a .gen file to the current
@@ -1273,6 +1493,21 @@ class MainWindow(QMainWindow):
                                  str(exc))
             return
         self._log(f"Wrote chosen elements as quads -> {out}")
+
+    def import_raw_nprop(self):
+        if not self._require_grid():
+            return
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Import raw ascii NPROP", DEMO_DIR,
+            "raw ascii nprop (raw_ascii_nprop.dat)")
+        if not path:
+            return
+        try:
+            editing.read_raw_ascii_nprop(self.grid, path)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Import raw ascii NPROP", str(exc))
+            return
+        self._refresh_grid(f"Imported raw ascii NPROP from {path}")
 
     def import_raw_eprop(self):
         if not self._require_grid():
@@ -1883,7 +2118,8 @@ class MainWindow(QMainWindow):
         if not path:
             return
         try:
-            bc.ltg3(self.grid, path)
+            out = getattr(self, "_velocity", None)
+            bc.ltg3(self.grid, path, velocity=out)
         except Exception as exc:            # noqa: BLE001
             QMessageBox.critical(self, "ltg3", str(exc))
             return
@@ -1897,7 +2133,8 @@ class MainWindow(QMainWindow):
         if not path:
             return
         try:
-            total = bc.flux_leaving(self.grid, path)
+            out = getattr(self, "_velocity", None)
+            total = bc.flux_leaving(self.grid, path, velocity=out)
         except Exception as exc:            # noqa: BLE001
             QMessageBox.critical(self, "Flux", str(exc))
             return
@@ -2093,6 +2330,18 @@ class MainWindow(QMainWindow):
             return
         self._refresh_grid("Raised nprop to basin exit elevations")
 
+    def remove_plateaus(self):
+        if not self._require_grid():
+            return
+        nodes = self._chosen_nodes()
+        chosen = [n + 1 for n in nodes] or None
+        try:
+            n = basin.remove_plateaus(self.grid, chosen)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Remove plateaus", str(exc))
+            return
+        self._refresh_grid(f"Adjusted nprop at {n} plateau node(s)")
+
     # ------------------------------------------------------------------
     # river slots
     # ------------------------------------------------------------------
@@ -2146,6 +2395,61 @@ class MainWindow(QMainWindow):
         if len(secs) > 10:
             self._log(f"  ... and {len(secs) - 10} more")
 
+    def hec2_project(self):
+        """Project the read HEC2 sections onto the digitised reach
+        (rivers.f90 ``hec2_to_reach``)."""
+        secs = getattr(self, "_secs", None)
+        if not secs:
+            QMessageBox.information(
+                self, "HEC2", "Read a HEC2 file first (Edit > River).")
+            return
+        if not self._require_grid():
+            return
+        reach = self._chosen_nodes()
+        if len(reach) < 2:
+            QMessageBox.information(
+                self, "HEC2", "Chose the reach boundary nodes first "
+                "(outlet-first polyline of 2+ nodes).")
+            return
+        try:
+            out = river.hec2_to_reach(secs, reach)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "HEC2", str(exc))
+            return
+        self._hec2_xsg = out
+        self._log(f"Projected {len(out)} HEC2 section(s) onto the reach")
+        for i, ((xl, yl), (xc, yc), (xr, yr)) in enumerate(out):
+            self._log(f"  sec {secs[i].secno}: "
+                      f"L({xl:.4g},{yl:.4g}) C({xc:.4g},{yc:.4g}) "
+                      f"R({xr:.4g},{yr:.4g})")
+
+    def hec2_elev(self):
+        """Assign node property nprop from HEC2 bed elevations
+        (rivers.f90 ``hec2_elevations``)."""
+        secs = getattr(self, "_secs", None)
+        xsg = getattr(self, "_hec2_xsg", None)
+        if not secs or not xsg:
+            QMessageBox.information(
+                self, "HEC2",
+                "Read a HEC2 file and project it onto the reach first "
+                "(Edit > River).")
+            return
+        if not self._require_grid():
+            return
+        reach = self._chosen_nodes()
+        if len(reach) < 2:
+            QMessageBox.information(
+                self, "HEC2", "Chose the reach boundary nodes first.")
+            return
+        try:
+            river.hec2_elevations(self._grid, secs, xsg, reach)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "HEC2", str(exc))
+            return
+        self._log("Assigned HEC2 bed elevations to nprop for "
+                  f"{self._grid.nn} nodes")
+        self._on_props_changed()
+
     def chain_reach(self):
         if not self._require_grid():
             return
@@ -2166,6 +2470,26 @@ class MainWindow(QMainWindow):
             return
         self._reach = ("reach", [(n, 0.0) for n in chain])
         self._log(f"Built reach chain of {len(chain)} nodes")
+
+    def calc_grad_vec(self):
+        """Calculate per-element gradient vectors from nprop into
+        ``self._velocity`` (rivers.f90 ``calc_gradient_vector``)."""
+        if not self._require_grid():
+            return
+        if not self.grid.nprop:
+            QMessageBox.information(
+                self, "Gradient", "Assign nprop first (Edit > Node).")
+            return
+        try:
+            out = river.calc_gradient_vector(self.grid)
+        except Exception as exc:            # noqa: BLE001
+            QMessageBox.critical(self, "Gradient", str(exc))
+            return
+        self._velocity = out
+        mags = [math.hypot(vx, vy) for vx, vy in out]
+        self._log(f"Calculated {len(out)} element gradient vectors "
+                  f"(max |g| {max(mags):.4g}); stored for ltg3 / "
+                  "flux-leaving")
 
     def add_hydrograph(self):
         """Add a hydrograph from the chosen nodes (ordered upstream ->

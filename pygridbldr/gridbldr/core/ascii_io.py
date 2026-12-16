@@ -541,6 +541,114 @@ def read_nch_binary(grid: Grid, path: str, toggle: bool = False) -> str:
 
 
 # ----------------------------------------------------------------------
+# chosen segments  (segs.f90 save_s_chosen / read_sch_file /
+#                  save_sch_file_ascii / read_sch_file_ascii)
+# ----------------------------------------------------------------------
+def _seg_chosen(grid: Grid) -> List[bool]:
+    """Per-segment chosen flags aligned with ``grid.edge_segments()``.
+
+    The Fortran stores the segment-chosen logical per segment in the
+    ``seg_is`` array (one entry per ``calc_segs`` segment).  Python
+    keeps that in ``grid.seg_flag``; when ``seg_flag`` is missing or
+    shorter than the segment list the flags are all False.
+    """
+    segs = grid.edge_segments()
+    if len(grid.seg_flag) == len(segs):
+        return [bool(f & (1 << CHOSEN)) for f in grid.seg_flag]
+    return [False] * len(segs)
+
+
+def save_sch_ascii(grid: Grid, path: str, name: str = "chosen segments"
+                   ) -> None:
+    """Write chosen-segment ascii (``save_sch_file_ascii``, segs.f90).
+
+    Layout::
+
+        cur_sch_name
+        (togon(i), i = 1, nseg)         one logical per segment
+
+    The logicals are written Fortran list-directed, so they wrap across
+    lines as needed (here one per line, which reads back identically).
+    """
+    with open(path, "w") as f:
+        f.write(name + "\n")
+        for on in _seg_chosen(grid):
+            f.write(" T\n" if on else " F\n")
+
+
+def read_sch_ascii(grid: Grid, path: str, toggle: bool = False) -> str:
+    """Read chosen-segment ascii (``read_sch_file_ascii``, segs.f90).
+
+    The first line is the chosen-segment set name; then one logical per
+    segment follows (wrapped lines are joined).  Returns the name.
+
+    With ``toggle=True`` the flags are XOR-ed into the current chosen
+    set, otherwise they replace it.
+    """
+    segs = grid.edge_segments()
+    nseg = len(segs)
+    with open(path) as f:
+        name = f.readline().rstrip("\n")
+        toks = []
+        while len(toks) < nseg:
+            line = f.readline()
+            if not line:
+                break
+            toks.extend(line.split())
+    if len(grid.seg_flag) != nseg:
+        grid.seg_flag = [0] * nseg
+    bit = 1 << CHOSEN
+    for i in range(min(nseg, len(toks))):
+        on = toks[i].upper().startswith("T")
+        if toggle:
+            if on:
+                grid.seg_flag[i] ^= bit
+        else:
+            grid.seg_flag[i] &= ~bit
+            if on:
+                grid.seg_flag[i] |= bit
+    return name
+
+
+def save_sch_binary(grid: Grid, path: str, name: str = "chosen segments"
+                    ) -> None:
+    """Write chosen-segment binary (``save_s_chosen``, segs.f90).
+
+    Layout (recorded)::
+
+        write(9) cur_sch_name
+        write(9) (check(seg_is(i),chosen), i=1,nseg)
+
+    The logicals are stored as one byte each (the Fortran default
+    logical size; ``save_nch_binary`` uses the same packing).
+    """
+    flags = _seg_chosen(grid)
+    with open(path, "wb") as f:
+        _wr_record(f, name.encode("ascii"))
+        _wr_record(f, _struct.pack("<" + "?" * len(flags), *flags))
+
+
+def read_sch_binary(grid: Grid, path: str, toggle: bool = False) -> str:
+    """Read chosen-segment binary (``read_sch_file``, segs.f90)."""
+    nseg = len(grid.edge_segments())
+    with open(path, "rb") as f:
+        name = _rd_record(f).decode("latin-1").rstrip(" \x00")
+        arr = _struct.unpack("<" + "?" * nseg, _rd_record(f))
+    if len(grid.seg_flag) != nseg:
+        grid.seg_flag = [0] * nseg
+    bit = 1 << CHOSEN
+    for i in range(nseg):
+        if toggle:
+            if arr[i]:
+                grid.seg_flag[i] ^= bit
+        else:
+            grid.seg_flag[i] &= ~bit
+            if arr[i]:
+                grid.seg_flag[i] |= bit
+    return name
+
+
+# ----------------------------------------------------------------------
 # GMS scalar (.scl)  (nd.f90 write_prop_2_gms / read_gms_scalar)
 # ----------------------------------------------------------------------
 def gms_scalar_path(prefix: str, name: str) -> str:

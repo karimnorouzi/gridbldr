@@ -8,11 +8,13 @@ gridbldr/core/bc.py
 gridbldr/core/checks.py
 gridbldr/core/connections.py
 gridbldr/core/contour.py
+gridbldr/core/cuts.py
 gridbldr/core/editing.py
 gridbldr/core/fielddata.py
 gridbldr/core/generator.py
 gridbldr/core/geometry.py
 gridbldr/core/grid.py
+gridbldr/core/hydrograph.py
 gridbldr/core/iofmt.py
 gridbldr/core/krige.py
 gridbldr/core/meshio_io.py
@@ -39,10 +41,13 @@ tests/test_ascii_io.py
 tests/test_basin.py
 tests/test_bc.py
 tests/test_contour.py
+tests/test_coverage_gaps.py
+tests/test_cuts.py
 tests/test_editing.py
 tests/test_generator.py
 tests/test_geometry.py
 tests/test_grid.py
+tests/test_hydrograph.py
 tests/test_iofmt.py
 tests/test_krige.py
 tests/test_meshio_io.py

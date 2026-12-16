@@ -83,6 +83,34 @@ def segments_intersect(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2,
     return False
 
 
+def intersect_polyline(polyx, polyy, px1, py1, px2, py2) -> bool:
+    """True if segment (px1,py1)-(px2,py2) intersects any edge of the
+    polyline.
+
+    Direct port of ``intersect_polyline`` (pnpoly.f90), used by
+    ``straight_line`` in el.f90 to test whether a trial element edge is
+    cut by a boundary polyline.  The routine computes the two-parameter
+    intersection (``del`` / ``del2``); both parameters must lie in
+    [0,1] for an intersection.  ``polyx``/``polyy`` are the polyline
+    vertex lists (``npoly`` entries, so ``npoly-1`` edges are tested).
+    """
+    for i in range(len(polyx) - 1):
+        del_ = (polyx[i] - polyx[i + 1]) * (py2 - py1) - \
+            (polyy[i] - polyy[i + 1]) * (px2 - px1)
+        del2 = (px1 - px2) * (polyy[i + 1] - polyy[i]) - \
+            (py1 - py2) * (polyx[i + 1] - polyx[i])
+        if abs(del_) > 0.0 and abs(del2) > 0.0:
+            rseg = 1.0 - ((py2 - py1) * (px2 - polyx[i + 1]) -
+                          (px2 - px1) * (py2 - polyy[i + 1])) / del_
+            rcut = 1.0 - ((polyy[i + 1] - polyy[i]) *
+                          (polyx[i + 1] - px2) -
+                          (polyx[i + 1] - polyx[i]) *
+                          (polyy[i + 1] - py2)) / del2
+            if 0.0 <= rseg <= 1.0 and 0.0 <= rcut <= 1.0:
+                return True
+    return False
+
+
 def segment_length(x1, y1, x2, y2) -> float:
     return math.hypot(x2 - x1, y2 - y1)
 

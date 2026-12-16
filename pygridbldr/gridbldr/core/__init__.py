@@ -14,8 +14,10 @@ from . import fielddata
 from . import krige
 from . import hydrograph
 from . import cuts
+from . import connections
+from . import shp_io
 
 __all__ = ["Grid", "AreaProperties", "GridGenerationError",
            "geometry", "iofmt", "generator", "vector", "basin",
            "river", "quality", "meshio_io", "raster", "fielddata",
-           "krige", "hydrograph", "cuts"]
+           "krige", "hydrograph", "cuts", "connections", "shp_io"]

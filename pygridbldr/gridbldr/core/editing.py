@@ -89,6 +89,112 @@ def trim_by_nodes(grid: Grid, chosen_nodes: Sequence[int]) -> int:
 
 
 # ======================================================================
+# expand chosen  (nd.f90 expand_n_chosen / el.f90 expand_e_chosen)
+# ======================================================================
+def expand_n_chosen(grid: Grid) -> int:
+    """Expand the chosen-node set to include every node of any element
+    that already has a chosen node (``expand_n_chosen``, nd.f90:252).
+
+    The result is a set of node *clusters*: if an element has one
+    chosen node then all three of its corners become chosen, and this
+    is repeated over all elements (the Fortran does two passes through
+    the element table).  Returns the number of newly chosen nodes.
+    """
+    ch = 1 << iofmt.CHOSEN
+    before = sum(1 for f in grid.node_flag if f & ch)
+    flag = [False] * grid.nn
+    for a, b, c in grid.in_:
+        if (grid.node_flag[a - 1] & ch) or (grid.node_flag[b - 1] & ch) \
+                or (grid.node_flag[c - 1] & ch):
+            flag[a - 1] = flag[b - 1] = flag[c - 1] = True
+    for i in range(grid.nn):
+        if flag[i]:
+            grid.node_flag[i] |= ch
+    return sum(1 for f in grid.node_flag if f & ch) - before
+
+
+def expand_e_chosen(grid: Grid) -> int:
+    """Expand the chosen-element set (``expand_e_chosen``, el.f90:696).
+
+    First every chosen element's three nodes become chosen; then every
+    element that touches a chosen node becomes chosen.  Returns the
+    number of newly chosen elements.
+    """
+    ch = 1 << iofmt.CHOSEN
+    # chosen elements -> choose their nodes
+    for i, (a, b, c) in enumerate(grid.in_):
+        if len(grid.elem_flag) >= i and grid.elem_flag[i - 1] & ch:
+            grid.node_flag[a - 1] |= ch
+            grid.node_flag[b - 1] |= ch
+            grid.node_flag[c - 1] |= ch
+    # chosen nodes -> choose their elements
+    before = sum(1 for f in grid.elem_flag if f & ch) if grid.elem_flag \
+        else 0
+    added = 0
+    for i, (a, b, c) in enumerate(grid.in_):
+        if (grid.node_flag[a - 1] & ch) or (grid.node_flag[b - 1] & ch) \
+                or (grid.node_flag[c - 1] & ch):
+            if len(grid.elem_flag) < grid.ne:
+                grid.elem_flag = [0] * grid.ne
+            if not (grid.elem_flag[i] & ch):
+                added += 1
+            grid.elem_flag[i] |= ch
+    return added
+
+
+# ======================================================================
+# combine elements  (del.f90 combine_els)
+# ======================================================================
+def combine_els(grid: Grid, i: int, l1: int, l2: int
+                ) -> Tuple[int, int, int]:
+    """Combine two elements ``l1``/``l2`` that share node ``i``.
+
+    Port of ``combine_els`` (del.f90:134).  The two triangles ``l1``
+    and ``l2`` are replaced by the single triangle ``(n1,n2,n3)`` which
+    is written back into element ``l1``; every segment referencing
+    ``l2`` is redirected to ``l1``.
+
+    ``l1 = (i, nu, ndl)``, ``l2`` is the second triangle around ``i``;
+    the combined triangle is one of the two ways the four nodes can be
+    ordered.  Returns ``(n1, n2, n3)``, the new connectivity of element
+    ``l1``.  The caller is responsible for deleting element ``l2`` and
+    any now-unused segments/nodes (see :func:`delete_valency4`).
+    """
+    if not (1 <= l1 <= grid.ne and 1 <= l2 <= grid.ne):
+        raise ValueError("combine_els: element out of range")
+    i11, i12, i13 = grid.in_[l1 - 1]
+    i21, i22, i23 = grid.in_[l2 - 1]
+    if i11 == i:
+        nu, ndl = i12, i13
+    elif i12 == i:
+        nu, ndl = i13, i11
+    else:
+        nu, ndl = i11, i12
+
+    if i21 == i:
+        if i22 == ndl:
+            n1, n2, n3 = nu, ndl, i23
+        else:
+            n1, n2, n3 = i22, nu, ndl
+    elif i22 == i:
+        if i23 == ndl:
+            n1, n2, n3 = nu, ndl, i21
+        else:
+            n1, n2, n3 = i23, nu, ndl
+    else:                       # i23 == i
+        if i21 == ndl:
+            n1, n2, n3 = nu, ndl, i22
+        else:
+            n1, n2, n3 = i21, nu, ndl
+
+    grid.in_[l1 - 1] = [n1, n2, n3]
+    # keep the area / property of element l1 (the Fortran leaves l1's)
+    # drop any cached edge/segment data so they are recomputed
+    grid._edge_segs = None
+    return n1, n2, n3
+
+
+# ======================================================================
 # refine (1->4 subdivision)
 # ======================================================================
 def refine_elements(grid: Grid, chosen: Sequence[int],
@@ -396,6 +502,35 @@ def pressure_head_from_nprop(grid: Grid) -> None:
         grid.nprop[i] -= grid.y[i]
 
 
+def toggle_hole(grid: Grid, x: float, y: float,
+                progress=None) -> int:
+    """Toggle whether the area containing (x, y) is a hole.
+
+    Library-side port of the mouse-driven ``make_hole`` (gen.f90:661):
+    the area whose boundary polygon contains the point has its
+    ``hole`` flag inverted (``hole(i) = .not. hole(i)``).
+
+    Returns the 1-based area number that was toggled, or 0 if the
+    point lies in no area.
+    """
+    if progress is None:
+        progress = lambda pct, msg: None   # noqa: E731
+    for a in range(1, grid.area + 1):
+        if grid.in_area(a, x, y):
+            grid.hole[a - 1] = not grid.hole[a - 1]
+            progress(100, f"Area {a} hole = {grid.hole[a - 1]}")
+            return a
+    return 0
+
+
+def set_hole(grid: Grid, area: int, hole: bool) -> None:
+    """Set the hole flag of ``area`` directly (the non-interactive
+    counterpart of ``make_hole``)."""
+    if not (1 <= area <= grid.area):
+        raise ValueError(f"set_hole: area {area} out of range")
+    grid.hole[area - 1] = bool(hole)
+
+
 # ======================================================================
 # Edit/Element/Xtras (el.f90 elem_xtras_menu)
 # ======================================================================
@@ -624,6 +759,139 @@ def split_mesh(grid: Grid, wall: Sequence[Tuple[int, int]],
     progress(100, f"Split mesh along {len(wall)} segments: created "
                   f"{new_count} duplicate node(s)")
     return new_count
+
+
+def cseg_length(grid: Grid) -> Tuple[float, int]:
+    """Total length and count of the chosen segments
+    (``cseg_length``, segs.f90:582).
+
+    Sums the Euclidean length of every segment that has the CHOSEN bit
+    set in ``grid.seg_flag`` (aligned with ``grid.edge_segments()``;
+    a missing/short ``seg_flag`` is treated as all-unchosen).
+
+    Returns ``(sum_length, nch_seg)``.
+    """
+    segs = grid.edge_segments()
+    if len(grid.seg_flag) != len(segs):
+        return 0.0, 0
+    bit = 1 << iofmt.CHOSEN
+    total = 0.0
+    n = 0
+    for (n1, n2, _e1, _e2), f in zip(segs, grid.seg_flag):
+        if f & bit:
+            xl = grid.x[n1 - 1] - grid.x[n2 - 1]
+            yl = grid.y[n1 - 1] - grid.y[n2 - 1]
+            total += math.sqrt(xl * xl + yl * yl)
+            n += 1
+    return total, n
+
+
+def seg_path(grid: Grid, node1: int, node2: int,
+             toggle: bool = True,
+             progress=None) -> List[int]:
+    """Greedy nearest-path along element edges from ``node1`` to
+    ``node2``, toggling each segment's CHOSEN flag.
+
+    Port of ``tog_s_line`` (segs.f90:514) minus the mouse picking: the
+    user supplies the two endpoint nodes directly.  Starting at node1,
+    repeatedly step to the neighbour (in the element-edge graph) that
+    is closest to node2; the traversed segment's chosen bit is toggled
+    in ``grid.seg_flag`` (created on demand, aligned with
+    ``grid.edge_segments()``).  Stops when node2 is reached.
+
+    Returns the ordered node path (node1 first, node2 last).
+    """
+    if progress is None:
+        progress = lambda pct, msg: None   # noqa: E731
+    conn = node_connections(grid)
+    nn = grid.nn
+    if not (1 <= node1 <= nn and 1 <= node2 <= nn):
+        raise ValueError("seg_path: endpoint node out of range")
+    segs = grid.edge_segments()
+    # find segment index for a node pair (unordered)
+    seg_index = {}
+    for i, (q, r, _e1, _e2) in enumerate(segs):
+        seg_index[(min(q, r), max(q, r))] = i
+    if len(grid.seg_flag) != len(segs):
+        grid.seg_flag = [0] * len(segs)
+    bit = 1 << iofmt.CHOSEN
+
+    path = [node1]
+    cur = node1
+    x2, y2 = grid.x[node2 - 1], grid.y[node2 - 1]
+    guard = 0
+    while cur != node2:
+        best = None
+        best_d = 1.0e20
+        for nb in conn[cur - 1]:
+            d = math.hypot(grid.x[nb - 1] - x2, grid.y[nb - 1] - y2)
+            if d < best_d:
+                best, best_d = nb, d
+        if best is None:
+            break
+        key = (min(cur, best), max(cur, best))
+        if key in seg_index:
+            if toggle:
+                grid.seg_flag[seg_index[key]] ^= bit
+            else:
+                grid.seg_flag[seg_index[key]] |= bit
+        cur = best
+        path.append(cur)
+        guard += 1
+        if guard > nn:
+            break
+    return path
+
+
+def make_bnd_segs(grid: Grid) -> None:
+    """Form ordered sets of boundary segments for each area
+    (``make_bnd_segs``, segs.f90:1363).
+
+    For each area ``i`` the boundary node list ``bn(i)`` is walked;
+    every consecutive node pair ``(n1, n2)`` is looked up in the
+    segment list and the 1-based segment number is appended to
+    ``grid.bs[i-1]``.  Each found segment's ANY_BNDY flag is set in
+    ``grid.seg_flag``.
+
+    Mirrors the Fortran exactly: pairs are matched in either
+    orientation (``n1==seg_node(j,2).and.n2==seg_node(j,1)`` or
+    ``n1==seg_node(j,1).and.n2==seg_node(j,2)``) and the first matching
+    segment wins.  A pair that is not a mesh edge is silently skipped
+    (the Fortran leaves ``found`` false and moves on).
+
+    The segment numbering follows ``grid.edge_segments()`` (1-based),
+    the same ordering used by ``cseg_length``/``seg_path`` for
+    ``grid.seg_flag``.
+    """
+    segs = grid.edge_segments()
+    nseg = len(segs)
+    # first occurrence wins: mirrors the Fortran linear scan + exit
+    seg_index: Dict[Tuple[int, int], int] = {}
+    for j, (q, r, _e1, _e2) in enumerate(segs, start=1):
+        key = (q, r) if q < r else (r, q)
+        if key not in seg_index:
+            seg_index[key] = j
+    # keep seg_flag aligned with the segment list
+    if len(grid.seg_flag) != nseg:
+        grid.seg_flag = [0] * nseg
+    bndy_bit = 1 << iofmt.ANY_BNDY
+    # ensure bs has one (possibly empty) list per area
+    while len(grid.bs) < grid.area:
+        grid.bs.append([])
+    for a in range(1, grid.area + 1):
+        per_area = []
+        bn = grid.bn[a - 1]
+        # bn follows the wrap convention bn[0] == bn[-1]
+        for k in range(len(bn) - 1):
+            n1, n2 = bn[k], bn[k + 1]
+            if n1 == 0 or n2 == 0:
+                continue
+            key = (n1, n2) if n1 < n2 else (n2, n1)
+            j = seg_index.get(key)
+            if j is not None:
+                per_area.append(j)
+                grid.seg_flag[j - 1] |= bndy_bit
+        grid.bs[a - 1] = per_area
 
 
 def read_raw_ascii_nprop(grid: Grid, path: str = "raw_ascii_nprop.dat"

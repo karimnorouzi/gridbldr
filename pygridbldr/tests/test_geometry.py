@@ -7,6 +7,7 @@ from gridbldr.core.geometry import (
     polygon_area,
     segment_length,
     segments_intersect,
+    intersect_polyline,
 )
 
 
@@ -75,3 +76,31 @@ class TestSegmentsIntersect:
     def test_chain_touch(self):
         # segments that share an endpoint do "intersect" (endpoint)
         assert segments_intersect(0, 0, 1, 1, 1, 1, 2, 0) is True
+
+
+class TestIntersectPolyline:
+    """Direct port of pnpoly.f90 ``intersect_polyline``."""
+
+    def test_segment_crosses_polyline(self):
+        polyx = [0.0, 4.0, 8.0]      # horizontal polyline y=2
+        polyy = [2.0, 2.0, 2.0]
+        # vertical segment from (4,0) to (4,4) crosses it
+        assert intersect_polyline(polyx, polyy, 4, 0, 4, 4) is True
+
+    def test_segment_away(self):
+        polyx = [0.0, 4.0, 8.0]
+        polyy = [2.0, 2.0, 2.0]
+        # horizontal segment far below does not cross
+        assert intersect_polyline(polyx, polyy, 0, -4, 8, -4) is False
+
+    def test_parallel_no_intersection(self):
+        polyx = [0.0, 4.0, 8.0]
+        polyy = [2.0, 2.0, 2.0]
+        # parallel horizontal segment at y=6: del = 0 -> no crossing
+        assert intersect_polyline(polyx, polyy, 0, 6, 8, 6) is False
+
+    def test_vertex_touch(self):
+        # segment endpoint exactly on the polyline vertex (4,2): rcut=1
+        polyx = [0.0, 4.0, 8.0]
+        polyy = [2.0, 2.0, 2.0]
+        assert intersect_polyline(polyx, polyy, 4, 2, 5, 3) is True

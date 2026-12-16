@@ -5,6 +5,8 @@ procedures:
 
 - ``node_connections``       neighbours of every node (shared element /
                              shared segment)
+- ``node_connections_from_quads``  quad-mesh connection graph, sorted
+                             counter-clockwise (basin.f90)
 - ``bandwidth``              current profile/bandwidth of the grid
 - ``optimize_bandwidth``     reverse Cuthill--McKee renumbering
 - ``write_connect_lst``      Edit/Node/Xtras -> "Save node connection
@@ -22,6 +24,7 @@ import math
 from typing import Dict, List, Sequence, Tuple
 
 from .grid import Grid
+from . import iofmt
 
 
 # ======================================================================
@@ -66,6 +69,100 @@ def connected_nodes(grid: Grid, node: int) -> List[int]:
             out.add(a)
             out.add(b)
     return sorted(out)
+
+
+# ======================================================================
+# quad-mesh node connections  (basin.f90 node_connections_from_quads)
+# ======================================================================
+def node_connections_from_quads(grid: Grid) -> List[List[int]]:
+    """Return the per-node neighbour lists for a *quad*-based mesh.
+
+    Mirrors ``node_connections_from_quads`` in basin.f90.  The element
+    table stores the quad as **two triangles per quad** (elements
+    ``2l-1`` and ``2l`` share the diagonal); each pair ``(in[2l-1],
+    in[2l])`` is a quadrilateral ``(i1,i2,i3,i4)``::
+
+        i1 = in[2l-1,1]      i2 = in[2l-1,2]
+        i3 = in[2l  ,2]      i4 = in[2l  ,3]
+
+    All six node pairs of the quad become edges of the connection
+    graph (``make_list``), so every node is connected to the three
+    other corners of its quad (plus, over shared edges, the
+    neighbouring quads).
+
+    The neighbours of each node are ordered **counter-clockwise** by
+    angle around the node.  For nodes on the outer boundary the first
+    neighbour is the *downstream* boundary node (``obn(k+1)`` after
+    ``obn(k) == node``), reproducing the Fortran's starting angle 0.
+
+    Returns a list of per-node neighbour lists (1-based).  The node
+    numbers in each list are sorted by the CCW angle, exactly like the
+    Fortran ``icon``.
+    """
+    from .geometry import int_angle
+
+    nn = grid.nn
+    ne = grid.ne
+    # neighbour set + the element each edge came from
+    nicon = [0] * nn
+    icon: List[List[int]] = [[] for _ in range(nn)]
+    eicon: List[List[int]] = [[] for _ in range(nn)]
+
+    def make_list(nel: int, node1: int, node2: int) -> None:
+        """make_list (nd.f90): add node2 to node1's list if absent;
+        otherwise record that nel shares the edge (eicon slot 2)."""
+        i = node1 - 1
+        if node2 in icon[i]:
+            j = icon[i].index(node2)
+            if eicon[i][j] != nel:
+                eicon[i][j] = nel
+        else:
+            nicon[i] += 1
+            icon[i].append(node2)
+            eicon[i].append(nel)
+
+    for l in range(0, ne, 2):            # loop over quads (pairs of els)
+        if l + 1 >= ne:
+            break
+        i1 = grid.in_[l][0]
+        i2 = grid.in_[l][1]
+        i3 = grid.in_[l + 1][1]
+        i4 = grid.in_[l + 1][2]
+        make_list(l + 1, i1, i2)
+        make_list(l + 1, i1, i3)
+        make_list(l + 1, i1, i4)
+        make_list(l + 1, i2, i1)
+        make_list(l + 1, i2, i3)
+        make_list(l + 1, i2, i4)
+        make_list(l + 1, i3, i1)
+        make_list(l + 1, i3, i2)
+        make_list(l + 1, i3, i4)
+        make_list(l + 1, i4, i1)
+        make_list(l + 1, i4, i2)
+        make_list(l + 1, i4, i3)
+
+    out: List[List[int]] = []
+    for i in range(nn):
+        if nicon[i] <= 2:
+            out.append(icon[i])
+            continue
+        # pick the starting neighbour: downstream outer-boundary node
+        i1 = icon[i][0]
+        if grid.obn and (i + 1) in grid.obn:
+            for nb in icon[i]:
+                if grid.node_flag[nb - 1] & (1 << iofmt.OUT_BNDY):
+                    for k in range(1, len(grid.obn) - 1):
+                        if grid.obn[k] == i + 1 and grid.obn[k + 1] == nb:
+                            i1 = nb
+                            break
+        # angle of each neighbour around node i (degrees CCW from i1)
+        angles = [0.0 if nb == i1 else int_angle(
+            grid.x[nb - 1], grid.y[nb - 1],
+            grid.x[i], grid.y[i],
+            grid.x[i1 - 1], grid.y[i1 - 1]) for nb in icon[i]]
+        order = sorted(range(nicon[i]), key=lambda k: angles[k])
+        out.append([icon[i][k] for k in order])
+    return out
 
 
 # ======================================================================

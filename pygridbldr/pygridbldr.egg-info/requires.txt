@@ -1,19 +1,25 @@
 numpy
+scipy
+pykrige
+shapely
+rasterio
+meshio
 
 [all]
 PyQt5
 gmsh
+triangle
 shapely
 meshio
 matplotlib
+pykrige
+scipy
+rasterio
 pytest
 
 [analysis]
 meshio
 matplotlib
-
-[export]
-shapely
 
 [gmsh]
 gmsh
@@ -25,3 +31,4 @@ PyQt5
 pytest
 
 [triangle]
+triangle

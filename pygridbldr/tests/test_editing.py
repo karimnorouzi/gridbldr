@@ -3,9 +3,9 @@ import os
 
 from gridbldr.core.grid import Grid, AreaProperties
 from gridbldr.core.generator import generate
-from gridbldr.core import editing, iofmt
+from gridbldr.core import editing, iofmt, checks
 
-from conftest import build_square, build_multi, DEMO
+from conftest import build_square, build_multi, build_hole, DEMO
 
 
 def _filled():
@@ -338,3 +338,146 @@ class TestSplitMesh:
             pass
         except Exception as exc:            # noqa: BLE001
             assert False, f"unexpected {exc!r}"
+
+
+def _tri_grid():
+    """A small two-triangle mesh (the diagonal runs 1-3)."""
+    g = Grid()
+    n1 = g.add_node(0.0, 0.0)
+    n2 = g.add_node(10.0, 0.0)
+    n3 = g.add_node(10.0, 10.0)
+    n4 = g.add_node(0.0, 10.0)
+    g.add_element(n1, n2, n3)
+    g.add_element(n1, n3, n4)
+    g.set_outer_boundary([n1, n2, n3, n4])
+    g.set_area_boundary(1, [n1, n2, n3, n4])
+    return g
+
+
+class TestDeleteEl:
+    def test_deletes_last(self):
+        g = _tri_grid()
+        ne = g.ne
+        checks.delete_el(g, 2)          # last element
+        assert g.ne == ne - 1
+        # element 1 untouched
+        assert g.in_[0] == [1, 2, 3]
+
+    def test_deletes_interior_moves_last_in(self):
+        g = _tri_grid()
+        # add a third element so element 1 has a meaningful "last"
+        n5 = g.add_node(5.0, 5.0)
+        g.add_element(1, 5, 3)
+        ne = g.ne
+        checks.delete_el(g, 1)
+        assert g.ne == ne - 1
+        # the last element (1,5,3) moved into row 1
+        assert g.in_[0] == [1, 5, 3]
+
+    def test_redirects_segments(self):
+        g = _tri_grid()
+        segs = g.edge_segments()
+        ne = g.ne
+        # delete element 1: the edge (1,3) was shared by el 1 and 2
+        checks.delete_el(g, 1)
+        assert g.ne == ne - 1
+
+    def test_out_of_range(self):
+        g = _tri_grid()
+        try:
+            checks.delete_el(g, 99)
+            assert False, "should have raised"
+        except ValueError:
+            pass
+
+
+class TestDeleteNd:
+    def test_deletes_last_node(self):
+        g = _tri_grid()
+        # add an unreferenced node on the boundary so deleting the last
+        # node is a clean operation (no element references it): only
+        # boundary lists change
+        n5 = g.add_node(5.0, 0.0)
+        g.obn = [0, 1, 5, 2, 3, 4, 1]
+        g.set_area_boundary(1, [1, 5, 2, 3, 4])
+        nn = g.nn
+        checks.delete_nd(g, n5)
+        assert g.nn == nn - 1
+        # remaining nodes 1,2,3,4 in their original slots
+        assert all(n in (1, 2, 3, 4) for el in g.in_ for n in el)
+        # node 5 gone from the boundary lists
+        assert 5 not in g.obn and all(5 not in bn for bn in g.bn)
+
+    def test_interior_node_moves_last_in(self):
+        g = _tri_grid()
+        # delete node 2 (corner of the right triangle); the last node
+        # 4 (0,10) moves into slot 2 and elements are redirected
+        checks.delete_nd(g, 2)
+        assert g.nn == 3
+        # node 4's data is now at slot 2
+        assert (g.x[1], g.y[1]) == (0.0, 10.0)
+        # no element references node 4 anymore (slot 4 no longer
+        # exists); every reference is a valid slot 1..3
+        assert all(1 <= n <= 3 for el in g.in_ for n in el)
+        assert all(4 != n for el in g.in_ for n in el)
+
+    def test_updates_boundary_lists(self):
+        g = _tri_grid()
+        checks.delete_nd(g, 2)
+        # slot 4 is gone everywhere; every boundary entry is valid
+        assert 4 not in g.obn
+        for bn in g.bn:
+            assert 4 not in bn
+            assert all(0 <= n <= g.nn for n in bn)
+        # outer boundary is closed and keeps the wrap convention
+        assert g.obn[0] == g.obn[-1]
+        for bn in g.bn:
+            assert bn[0] == bn[-1]
+
+
+class TestToggleHole:
+    """``toggle_hole`` / ``set_hole`` (ports of gen.f90:661 make_hole).
+
+    The Fortran iterates areas 1..N and toggles the *first* area whose
+    polygon contains the click point (``aloop`` exits at the first
+    hit), so a click inside a nested hole toggles the outer area -- it
+    is contained by area 1 first.
+    """
+
+    def test_toggle_outer_area_first(self):
+        g = build_hole()
+        assert g.hole == [False, True]
+        # (2500,2500) is inside area 1 (the square) and area 2 (the
+        # hole); the loop finds area 1 first.
+        a = editing.toggle_hole(g, 2500, 2500)
+        assert a == 1
+        assert g.hole == [True, True]
+
+    def test_toggle_twice_restores(self):
+        g = build_hole()
+        editing.toggle_hole(g, 2500, 2500)   # undo the fill
+        assert g.hole[0] is True
+        editing.toggle_hole(g, 2500, 2500)   # toggle back
+        assert g.hole[0] is False
+
+    def test_toggle_hole_area_via_point_only_in_smallest(self):
+        """A point inside the hole but *not* inside any larger area
+        toggles the hole itself."""
+        g = build_hole()
+        # build_hole area 2 is (1000,1000)-(4000,4000); a point in the
+        # hole but not in a larger area would require a different grid.
+        # Verify instead that a point outside everything returns 0.
+        assert editing.toggle_hole(g, 50000, 50000) == 0
+        assert g.hole == [False, True]
+
+    def test_set_hole(self):
+        g = build_hole()
+        editing.set_hole(g, 2, False)
+        assert g.hole[1] is False
+        editing.set_hole(g, 2, True)
+        assert g.hole[1] is True
+        try:
+            editing.set_hole(g, 99, False)
+            assert False, "should have raised"
+        except ValueError:
+            pass

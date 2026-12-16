@@ -7,6 +7,11 @@ Two-stage process, mirroring the design of the original GRID BUILDER:
      the area/outer boundaries so that every segment is shorter than the
      local target element length (honouring the stretching factor).
 
+   When grading is enabled (``gen_vari_bnodes``, port of
+   gen.f90:902) the local edge length is instead scaled by the kriged
+   value of ``field_data`` at each segment endpoint, so the node
+   spacing adapts to the interpolated field.
+
 2. Interior triangulation (``triangulate``)
    - the original Fortran uses a hand-rolled advancing-front scheme.
      Starting with pygridbldr 1.0 the interior is triangulated with a
@@ -35,9 +40,10 @@ import math
 import os
 import shutil
 import subprocess
-from typing import List
+from typing import List, Optional
 
 from . import geometry
+from . import iofmt
 from .grid import Grid, GridGenerationError
 
 
@@ -169,6 +175,101 @@ def generate_boundary_nodes(grid: Grid, progress=None):
         progress(int(done / nseg_old * 100), "Generating boundary nodes")
 
 
+def gen_vari_bnodes(grid: Grid, fd, npoints=None, variogram=None,
+                    drift_order=0, progress=None) -> int:
+    """Insert **graded** boundary nodes along the area boundaries.
+
+    Port of ``gen_vari_bnodes`` (gen.f90:902) -- the boundary-node
+    generator used when grading is enabled (``do_grade=True`` in the
+    plan-view and cross-section flows).  Unlike :func:`gen_uni_bnodes`
+    (``generate_boundary_nodes``), the local target edge length is
+    *scaled by the kriged field value*::
+
+        d1 = eleng * fac1      fac1 = kriged property at node 1
+        d2 = eleng * fac2      fac2 = kriged property at node 2
+
+    so the node spacing adapts to the interpolated field.  A closed-form
+    node count is derived per segment::
+
+        nd_new = 2 * nint(d / (d1+d2)) - 1     (>= 1 new node)
+
+    and the new nodes are placed at the parametric positions driven by
+    the linearly-varying sub-segment lengths (``duni - del_uni*k``),
+    then spliced into the area boundary lists and the outer boundary
+    list (forward in area1, reversed in area2) via
+    :func:`_insert_bnode_block`.
+
+    Kriging is done with the same :func:`gridbldr.krige.krige_point`
+    used elsewhere (the Fortran ``krig_point``); ``npoints``,
+    ``variogram`` and ``drift_order`` are passed straight through.
+
+    Returns the number of new nodes inserted.
+    """
+    from .krige import krige_point
+
+    if progress is None:
+        progress = lambda pct, msg: None   # noqa: E731
+
+    progress(0, "Calculating segment information...")
+    segs = grid.calc_segments()
+    nseg_old = len(segs)
+    done = 0
+    nn_add_total = 0
+    for i in range(nseg_old):
+        us1, ds1, a1, a2 = segs[i]
+        x1, y1 = grid.x[us1 - 1], grid.y[us1 - 1]
+        x2, y2 = grid.x[ds1 - 1], grid.y[ds1 - 1]
+
+        fac1, _, _ = krige_point(fd, x1, y1, npoints=npoints,
+                                 variogram=variogram, drift_order=drift_order)
+        fac2, _, _ = krige_point(fd, x2, y2, npoints=npoints,
+                                 variogram=variogram, drift_order=drift_order)
+
+        d = math.hypot(x2 - x1, y2 - y1)      # segment length
+
+        # target edge length / stretch of the sharing area(s)
+        eleng = grid.elength[a1 - 1]
+        if a2 != 0:
+            eleng = min(eleng, grid.elength[a2 - 1])
+
+        d1 = eleng * fac1                      # first element length
+        d2 = eleng * fac2                      # second element length
+        ds = min(d1, d2)
+        if d <= ds * 2.0:                      # no new node needed
+            done += 1
+            continue
+        dpair = d1 + d2                        # pair length
+        if dpair <= 0.0:
+            done += 1
+            continue
+        nd_new = 2 * int(d / dpair + 0.5) - 1  # # new nodes (Fortran nint)
+        nel_new = nd_new + 1                   # # sub-segments
+        if nel_new < 1:
+            done += 1
+            continue
+        duni = d / nel_new                     # uniform sub-seg length
+        del_uni = (d2 - d1) / nel_new
+
+        i1 = grid.nn + 1
+        k = nel_new // 2
+        rmu = 0.0
+        for j in range(1, nel_new):
+            rmu += (duni - del_uni * k) / d
+            grid.add_node(x1 * (1.0 - rmu) + x2 * rmu,
+                          y1 * (1.0 - rmu) + y2 * rmu)
+            k -= 1
+            if k == 0:
+                k -= 1
+        i2 = grid.nn
+
+        _insert_bnode_block(grid, us1, ds1, i1, i2)
+        nn_add_total += (i2 - i1) + 1
+        done += 1
+        progress(int(done / nseg_old * 100) if nseg_old else 100,
+                 f"Graded boundary nodes {done}/{nseg_old}")
+    return nn_add_total
+
+
 def _update_bnodes(grid: Grid, i1: int, i2: int, new: int) -> None:
     """Insert ``new`` between i1 and i2 in every area boundary and in the
     outer boundary list.  Port of ``update_bnodes`` (gen2.f90:1707)."""
@@ -198,6 +299,129 @@ def _update_bnodes(grid: Grid, i1: int, i2: int, new: int) -> None:
         if k is not None:
             bn.insert(k + 1, new)
             bn[0] = bn[-1]
+
+
+def _insert_bnode_block(grid: Grid, n1: int, n2: int, first: int,
+                        last: int) -> None:
+    """Splice the node-number block ``first..last`` (inclusive) into the
+    boundary lists where the segment ``(n1,n2)`` appears.
+
+    Port of the block-insertion inside ``refine_boundary``
+    (gen.f90:857-902).  Each boundary list that contains the edge
+    ``n1..n2`` (in either orientation) gets the new numbers inserted
+    between them: forward order ``first..last`` when the list runs
+    ``n1 -> n2``, reversed when it runs ``n2 -> n1``.  The Fortran
+    wrap-around convention (``bn[0] == bn[-1]``, ``obn[0] == obn[-1]``)
+    is preserved.
+    """
+
+    def insert_into(node_list: List[int]) -> None:
+        if len(node_list) < 2:
+            return
+        for k in range(len(node_list) - 1):
+            a, b = node_list[k], node_list[k + 1]
+            if a == n1 and b == n2:
+                block = list(range(first, last + 1))
+                node_list[k + 1:k + 1] = block
+                break
+            if a == n2 and b == n1:
+                block = list(range(last, first - 1, -1))
+                node_list[k + 1:k + 1] = block
+                break
+        node_list[0] = node_list[-1]
+
+    ob = grid.obn
+    if ob:
+        insert_into(ob)
+    for a in range(1, grid.area + 1):
+        insert_into(grid.bn[a - 1])
+
+
+def refine_boundary(grid: Grid,
+                    elength: Optional[float] = None,
+                    progress=None) -> int:
+    """Subdivide every **chosen** boundary segment to a target element
+    length (``refine_boundary``, gen.f90:762).
+
+    A unique list of boundary segment pairs is built from the area
+    boundaries (``calc_segments``).  For each segment whose two end
+    nodes both carry the CHOSEN flag, ``n = floor(d / elength)`` new
+    nodes are inserted at evenly spaced parametric positions; each new
+    node is spliced into the area boundary list(s) and the outer
+    boundary list that contain the segment.
+
+    ``elength`` defaults to the smallest ``elength`` of the areas
+    sharing the segment (the Fortran prompts for it; plan-view mode
+    uses ``d / eval``, x/y modes use max(dx/evalx, dy/evaly) + 1).
+
+    Returns the number of new nodes inserted.
+    """
+    if progress is None:
+        progress = lambda pct, msg: None   # noqa: E731
+
+    # ---- unique boundary segment pairs ------------------------------
+    segs = []
+    for k in range(1, grid.area + 1):
+        bn = grid.bn[k - 1]
+        # area list has wrap convention bn[0] == bn[-1]
+        for i in range(len(bn) - 1):
+            n1, n2 = bn[i], bn[i + 1]
+            if n1 == 0 or n2 == 0:
+                continue
+            placed = False
+            for s in segs:
+                if n1 == s[1] and n2 == s[0]:
+                    s[3] = k
+                    placed = True
+                    break
+            if not placed:
+                segs.append([n1, n2, k, 0])
+    nseg_old = len(segs)
+    done = 0
+    nn_add_total = 0
+    for i in range(nseg_old):
+        n1, n2, a1, a2 = segs[i]
+        ch = 1 << iofmt.CHOSEN
+        if not (grid.node_flag[n1 - 1] & ch) or \
+                not (grid.node_flag[n2 - 1] & ch):
+            done += 1
+            continue
+        x1, y1 = grid.x[n1 - 1], grid.y[n1 - 1]
+        x2, y2 = grid.x[n2 - 1], grid.y[n2 - 1]
+
+        # target element length for this segment
+        if elength is not None:
+            eval_ = elength
+        else:
+            eval_ = grid.elength[a1 - 1]
+            if a2 != 0:
+                eval_ = min(eval_, grid.elength[a2 - 1])
+
+        d = math.hypot(x2 - x1, y2 - y1)
+        if d == 0.0 or eval_ <= 0.0:
+            done += 1
+            continue
+        if grid.plan_view:
+            nels = int(d / eval_)
+        else:
+            nelsx = int(abs(x2 - x1) / eval_) + 1
+            nelsy = int(abs(y2 - y1) / eval_) + 1
+            nels = max(nelsx, nelsy)
+        if nels > 1:
+            nn_add = nels - 1
+            i1 = grid.nn + 1
+            rmu = 1.0 / nels
+            for _ in range(nels - 1):
+                grid.add_node((1.0 - rmu) * x1 + rmu * x2,
+                              (1.0 - rmu) * y1 + rmu * y2)
+                rmu += 1.0 / nels
+            i2 = grid.nn
+            _insert_bnode_block(grid, n1, n2, i1, i2)
+            nn_add_total += (i2 - i1) + 1
+        done += 1
+        progress(int(done / nseg_old * 100) if nseg_old else 100,
+                 f"Refining boundary {done}/{nseg_old}")
+    return nn_add_total
 
 
 # ======================================================================
@@ -1259,11 +1483,19 @@ def _int_angle_nng(grid, n1, n0, n2, crit_angle, des_angle,
 # ======================================================================
 # high-level
 # ======================================================================
-def generate(grid: Grid, progress=None, engine: str = "auto"):
+def generate(grid: Grid, progress=None, engine: str = "auto",
+             field_data=None, npoints=None, variogram=None,
+             drift_order=0):
     """Full generation: boundary nodes + triangulation.
 
     ``engine``: "auto" (gmsh -> triangle -> advancing_front),
     "gmsh", "triangle" or "advancing_front".
+
+    When ``field_data`` is given the graded boundary-node generator
+    (``gen_vari_bnodes``) is used instead of the uniform one, so the
+    boundary spacing is scaled by the kriged field values.  ``npoints``,
+    ``variogram`` and ``drift_order`` are forwarded to
+    :func:`gen_vari_bnodes`.
     """
     if grid.area == 0:
         raise GridGenerationError("Grid has no areas defined")
@@ -1273,6 +1505,11 @@ def generate(grid: Grid, progress=None, engine: str = "auto"):
         if len(grid.bn[a - 1]) < 4:
             raise GridGenerationError(
                 f"Area {a} has too few boundary nodes ({len(grid.bn[a-1])})")
-    generate_boundary_nodes(grid, progress)
+    if field_data is not None:
+        gen_vari_bnodes(grid, field_data, npoints=npoints,
+                        variogram=variogram, drift_order=drift_order,
+                        progress=progress)
+    else:
+        generate_boundary_nodes(grid, progress)
     triangulate(grid, progress, engine)
     return grid

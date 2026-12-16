@@ -20,7 +20,8 @@ import math
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .grid import Grid
-from .connections import node_connections
+from .connections import node_connections, node_connections_from_quads
+from . import iofmt
 
 
 # ======================================================================
@@ -293,3 +294,85 @@ def basin_summary(grid: Grid, basin_num: Sequence[int]) -> Dict[int, dict]:
     for b, s in stats.items():
         s["mean"] = s["sum"] / s["nn"] if s["nn"] else 0.0
     return stats
+
+
+# ======================================================================
+# remove plateaus  (basin.f90 remove_plateaus)
+# ======================================================================
+def remove_plateaus(grid: Grid,
+                    chosen: Optional[Sequence[int]] = None,
+                    nprop_fac: float = 1.0e-3,
+                    quad_mesh: bool = False) -> int:
+    """Remove nprop *plateaus* by nudging every node that shares its
+    nprop value with a neighbour.
+
+    Mirrors ``remove_plateaus`` (basin.f90).  The original is used to
+    make drainage work on flat DEM surfaces: nodes whose nprop equals a
+    neighbour's (i.e. horizontal plateaus) are flagged for adjustment -
+    except **chosen** nodes (system outlets).  Each flagged node then
+    gets
+
+    ``nprop(i) -= dc / size_normal * nprop_fac``
+
+    where ``dc`` is the distance from the grid centroid and
+    ``size_normal = sqrt((xmax-xmin)*(ymax-ymin))/2``.  The net effect
+    is a tiny inward slope towards the centre so no flat spots remain.
+
+    Parameters
+    ----------
+    grid : Grid
+        The grid whose ``nprop`` array is modified in place.
+    chosen : sequence of int, optional
+        1-based node numbers that must *not* be adjusted (outlets).
+    nprop_fac : float
+        The elevation adjustment factor (1e-3 = 1 mm if elevations in
+        metres).  Exposed for testing / tuning.
+    quad_mesh : bool
+        When True the node connections are built with
+        :func:`node_connections_from_quads` (rect_mesh in the Fortran).
+
+    Returns
+    -------
+    int
+        Number of nodes adjusted.
+    """
+    if not grid.nprop or len(grid.nprop) != grid.nn:
+        raise ValueError("remove_plateaus requires a nodal nprop surface")
+    if quad_mesh:
+        conn = node_connections_from_quads(grid)
+    else:
+        conn = node_connections(grid)
+
+    chosen_set = set(int(c) for c in (chosen or []))
+    adjust = [False] * grid.nn
+    min_x = min_y = 1.0e20
+    max_x = max_y = -1.0e20
+    sum_x = sum_y = 0.0
+    for i in range(grid.nn):
+        x, y = grid.x[i], grid.y[i]
+        sum_x += x
+        sum_y += y
+        min_x = min(min_x, x)
+        max_x = max(max_x, x)
+        min_y = min(min_y, y)
+        max_y = max(max_y, y)
+        v = grid.nprop[i]
+        for j in conn[i]:
+            if grid.nprop[j - 1] == v:
+                if (i + 1) not in chosen_set:
+                    adjust[i] = True
+                break
+
+    size_normal = math.sqrt((max_x - min_x) * (max_y - min_y)) / 2.0
+    if size_normal <= 0.0:
+        return 0
+    xc = sum_x / grid.nn
+    yc = sum_y / grid.nn
+    n_adj = 0
+    for i in range(grid.nn):
+        if not adjust[i]:
+            continue
+        dc = math.hypot(xc - grid.x[i], yc - grid.y[i])
+        grid.nprop[i] -= dc / size_normal * nprop_fac
+        n_adj += 1
+    return n_adj

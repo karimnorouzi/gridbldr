@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import math
 import struct as _struct
-from typing import List, Optional, Sequence
+from typing import List, Optional, Sequence, Tuple
 
 from .grid import Grid
 from .iofmt import (B_1ST_TYPE, B_2ND_TYPE, B_3RD_TYPE, CHOSEN,
@@ -123,6 +123,38 @@ def clear_chosen_bc(grid: Grid, chosen: Optional[Sequence[int]] = None) -> None:
         grid.bc_1[n - 1] = 0.0
         grid.bc_2[n - 1] = 0.0
         grid.bc_3[n - 1] = 0.0
+
+
+def set_bnode_types(grid: Grid) -> None:
+    """Set the boundary-node type flags from the boundary lists
+    (``set_bnode_types``, nd.f90:1832).
+
+    Every node becomes 2nd-type with zero flux; every *outer boundary*
+    node additionally gets the ``out_bndy`` and ``any_bndy`` flags;
+    every node on any area boundary gets ``any_bndy`` (and ``out_bndy``
+    when the area is a hole).
+
+    Used after loading a mesh so that boundary-selection helpers see
+    the correct boundary flags.
+    """
+    if not grid.node_flag:
+        grid.node_flag = [0] * grid.nn
+    for i in range(grid.nn):
+        _set(grid, i + 1, B_2ND_TYPE)
+        grid.bc_2[i] = 0.0
+    obn = grid.obn[1:]
+    for n in obn:
+        _set(grid, n, 10)          # out_bndy
+        _set(grid, n, 11)          # any_bndy
+    for a, bn in enumerate(grid.bn):
+        if not bn:
+            continue
+        seq = bn[:-1] if bn[0] == bn[-1] else bn[:]
+        hole = grid.hole[a] if a < len(grid.hole) else False
+        for n in seq:
+            if hole:
+                _set(grid, n, 10)       # out_bndy for holes
+            _set(grid, n, 11)           # any_bndy
 
 
 # ----------------------------------------------------------------------
@@ -345,35 +377,79 @@ def find_bel(grid: Grid, n1: int, n2: int) -> int:
     return 0
 
 
-def _direct(xv, yv, x1, y1, x2, y2) -> bool:
-    """True if the vector (x1,y1)->(xv,yv) points into (towards) the
-    segment n1-n2; port of ``direct`` (used with ``entering`` semantics
-    by the Fortran)."""
-    # sign of cross product of (n2-n1) x (xv - n1)
-    return (x2 - x1) * (yv - y1) - (y2 - y1) * (xv - x1) > 0.0
+def _vnorm(grid, nel, n1, n2, entering, velocity=None) -> float:
+    """Port of ``calc_vnorm`` / ``calc_vnorm_leaving`` (bnd.f90).
 
-
-def _vnorm(grid, nel, n1, n2, entering) -> float:
-    xv = grid.x[n1 - 1] + (grid.eprop[nel - 1]
-                           if nel and nel <= len(grid.eprop) else 1.0)
-    yv = grid.y[n1 - 1] + 1.0
+    ``velocity`` is the per-element velocity-vector list
+    ``[(vx, vy), ...]`` (one entry per element), i.e. the parallel of
+    the Fortran ``evx`` / ``evy`` arrays.  When it is ``None`` (the
+    program has not calculated velocities) the vectors are zero and the
+    computed vnorm is zero, exactly as in the Fortran program before
+    ``calc_vel`` has been run.
+    """
+    if velocity is None:
+        return 0.0
+    if not (1 <= nel <= len(velocity)):
+        return 0.0
+    vx, vy = velocity[nel - 1]
+    x1, y1 = grid.x[n1 - 1], grid.y[n1 - 1]
+    x2, y2 = grid.x[n2 - 1], grid.y[n2 - 1]
+    xv = x1 + vx
+    yv = y1 + vy
+    # direct(xv,yv,x1,y1,x2,y2): cross product > 0 == entering
+    f1 = (yv - y1) * (x2 - x1) - (xv - x1) * (y2 - y1)
     if entering:
-        if abs(grid.x[n2 - 1] - grid.x[n1 - 1]) > 0.0:
-            a = (grid.y[n2 - 1] - grid.y[n1 - 1]) / \
-                (grid.x[n2 - 1] - grid.x[n1 - 1])
-            b = -1.0
-            c = grid.y[n1 - 1] - a * grid.x[n1 - 1]
-            return abs((a * xv + b * yv + c) / math.sqrt(a * a + b * b))
-        return 1.0
-    return 0.0
+        if f1 <= 0.0:                      # not entering -> vnorm stays 0
+            return 0.0
+    else:
+        if f1 > 0.0:                       # entering -> vnorm stays 0
+            return 0.0
+    if abs(x2 - x1) > 0.0:
+        a = (y2 - y1) / (x2 - x1)
+        b = -1.0
+        c = y1 - a * x1
+        return abs((a * xv + b * yv + c) / math.sqrt(a * a + b * b))
+    return abs(vx)                          # vertical segment fallback
+
+
+def _velocity_list(grid, velocity) -> Optional[List[Tuple[float, float]]]:
+    """Return a per-element velocity-vector list usable by ``_vnorm``.
+
+    ``velocity`` may be ``None`` (use the element property ``eprop`` as
+    a single x-velocity per element -- a fallback for grids that do not
+    carry a velocity set) or a sequence of ``(vx, vy)`` tuples / pairs.
+    """
+    if velocity is not None:
+        out = []
+        for v in velocity:
+            if isinstance(v, (tuple, list)) and len(v) >= 2:
+                out.append((float(v[0]), float(v[1])))
+            else:
+                out.append((float(v), 0.0))
+        return out
+    # fall back to eprop interpreted as a scalar x-velocity (historical
+    # behaviour of this port before velocity vectors were available)
+    ev = grid.eprop if len(grid.eprop) == grid.ne else None
+    if ev is None:
+        return None
+    return [(float(v), 0.0) for v in ev]
 
 
 def ltg3(grid: Grid, path: str,
-         name: str = "Boundary conditions") -> None:
+         name: str = "Boundary conditions",
+         velocity=None) -> None:
     """Write ``.ltg3_bc.``: 3rd-type segments on the outer boundary with
-    positive outward normal velocity and their ``bc_3`` value."""
+    positive outward normal velocity and their ``bc_3`` value.
+
+    ``velocity`` is the optional per-element velocity-vector list
+    (``evx``/``evy``); when omitted the element property ``eprop`` is
+    interpreted as a scalar x-velocity.  Mirrors ``save_ltg3``
+    (bnd.f90), which uses ``calc_vnorm`` (velocity counted when it
+    *enters* the segment).
+    """
     if not grid.obn:
         raise ValueError("ltg3 requires an outer boundary")
+    vel = _velocity_list(grid, velocity)
     obn = grid.obn[1:]
     n = len(obn)
     rows = []
@@ -382,7 +458,7 @@ def ltg3(grid: Grid, path: str,
         n2 = obn[(i + 1) % n]
         if _check(grid, n1, B_3RD_TYPE) and _check(grid, n2, B_3RD_TYPE):
             nel = find_bel(grid, n1, n2)
-            vnorm = _vnorm(grid, nel, n1, n2, True)
+            vnorm = _vnorm(grid, nel, n1, n2, True, vel)
             if vnorm > 0.0:
                 rows.append((nel, n1, n2, vnorm, grid.bc_3[n1 - 1]))
     with open(path, "w") as f:
@@ -392,15 +468,19 @@ def ltg3(grid: Grid, path: str,
 
 
 def flux_leaving(grid: Grid, path: str,
-                 name: str = "Boundary conditions") -> float:
+                 name: str = "Boundary conditions",
+                 velocity=None) -> float:
     """Write ``.flux_leaving.`` for every 3rd-type segment whose outward
     normal component is positive; return the total flux.
 
     Port of ``flux_leaving`` (bnd.f90): over every area boundary
     segment, if both end nodes are 3rd-type and the element-velocity
     component leaving the domain is positive, the flux is
-    ``vnorm * length``.
+    ``vnorm * length``.  ``velocity`` is the optional per-element
+    velocity-vector list (``evx``/``evy``); when omitted the element
+    property ``eprop`` is interpreted as a scalar x-velocity.
     """
+    vel = _velocity_list(grid, velocity)
     rows = []
     total = 0.0
     for j in range(1, grid.area + 1):
@@ -411,7 +491,7 @@ def flux_leaving(grid: Grid, path: str,
             n2 = seq[(i + 1) % len(seq)]
             if _check(grid, n1, B_3RD_TYPE) and _check(grid, n2, B_3RD_TYPE):
                 nel = find_bel(grid, n1, n2)
-                vnorm = _vnorm(grid, nel, n1, n2, True)
+                vnorm = _vnorm(grid, nel, n1, n2, False, vel)
                 if vnorm > 0.0:
                     dist = math.hypot(grid.x[n1 - 1] - grid.x[n2 - 1],
                                       grid.y[n1 - 1] - grid.y[n2 - 1])

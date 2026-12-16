@@ -122,6 +122,32 @@ The **File** menu provides:
   read/save
 - **Quit** (Ctrl+Q)
 
+### Importing GIS shapefiles
+
+The **File → Import** submenu can read ESRI shapefiles (and any format
+GeoPandas supports, e.g. `.gpkg` / `.geojson` / `.json`):
+
+- **Shapefile boundary…** — loads a polygon shapefile.  The first
+  polygon's exterior ring becomes the outer boundary (area 1); any
+  interior rings become hole areas; each further polygon becomes an
+  internal area boundary (multi-area / annulus meshes).
+- **Shapefile stream/river…** — loads a line shapefile into the
+  *current* mesh.  Each polyline is interpolated onto the domain as a
+  **cut** — an internal mesh-refinement line (see `core.cuts`) that
+  splits the area boundaries, so the generated mesh conforms to the
+  stream.
+- **Shapefile boundary + stream…** — one step for both files.
+
+Coordinate handling: shapefiles are almost always in a geographic
+(lon/lat) or projected CRS while the mesh generators expect plain
+Cartesian metres.  The importer automatically **reprojects to the UTM
+zone nearest the data centroid** (or you can pass `target_epsg` in the
+API) so element lengths are in metres.  After importing, press
+**Ctrl+G** to generate the mesh; the stream lines act as internal
+refinement constraints (each crossing point is inserted into the area
+boundary).  The stream lines can also be written as a `.reach` file for
+the **River** analysis tools via `shp_io.write_reach_file`.
+
 ## Analysis menus
 
 The **Edit** menu groups the analysis tools ported from the Fortran
@@ -136,7 +162,10 @@ sources:
   summaries and exit/drainage elevations, and raise nprop to the basin
   exit elevation (ponding).
 - **River** — read/save `.reach` files, read HEC-RAS `.HEC2` cross
-  sections, and assemble a chain from selected stream segments.
+  sections, **project the cross sections onto a digitised reach** (the
+  chosen boundary nodes), **assign interpolated bed elevations to the
+  grid nprop** from the sections, and assemble a chain from selected
+  stream segments.
 - **Quality** — compute mesh-quality statistics (angles, aspect, skew,
   areas) and write a text report.
 
